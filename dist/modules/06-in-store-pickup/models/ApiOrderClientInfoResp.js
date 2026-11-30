@@ -22,6 +22,8 @@ const ApiOrderClientInfo_1 = require("./ApiOrderClientInfo");
  * Check if a given object implements the ApiOrderClientInfoResp interface.
  */
 function instanceOfApiOrderClientInfoResp(value) {
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 function ApiOrderClientInfoRespFromJSON(json) {
@@ -32,7 +34,7 @@ function ApiOrderClientInfoRespFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(ApiOrderClientInfo_1.ApiOrderClientInfoFromJSON)),
+        'orders': (json['orders'].map(ApiOrderClientInfo_1.ApiOrderClientInfoFromJSON)),
     };
 }
 function ApiOrderClientInfoRespToJSON(value) {
@@ -40,6 +42,6 @@ function ApiOrderClientInfoRespToJSON(value) {
         return value;
     }
     return {
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(ApiOrderClientInfo_1.ApiOrderClientInfoToJSON)),
+        'orders': (value['orders'].map(ApiOrderClientInfo_1.ApiOrderClientInfoToJSON)),
     };
 }

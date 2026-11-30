@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ApiCheckIdentityRequest, ApiCheckedIdentity, ApiMetaDetailsResponse, ApiNewOrders, ApiOrderClientInfoResp, ApiOrders, ApiOrdersRequest, ApiOrdersRequestV2, InStorePickupApiOrderStatusesV2, InStorePickupApiOrdersFinalPriceResponse, InStorePickupApiStatusSetResponses } from '../models/index';
+import type { ApiCheckIdentityRequest, ApiCheckedIdentity, ApiMetaDetailsResponse, ApiNewOrders, ApiOrderClientInfoResp, ApiOrders, ApiOrdersFinalPriceResponse, ApiOrdersRequest, ApiOrdersRequestV2, InStorePickupApiOrderStatusesV2, InStorePickupApiStatusSetResponses } from '../models/index';
 export interface SborochnyeZadaniyaSamovyvozApiGetV3ClickCollectOrdersRequest {
     limit: number;
     next: number;
@@ -92,12 +92,12 @@ export declare class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий Самовывоз</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  </div>
      * Получить цены продавца и суммы к оплате
      */
-    postV3ClickCollectOrdersFinalPriceRaw(requestParameters: SborochnyeZadaniyaSamovyvozApiPostV3ClickCollectOrdersFinalPriceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InStorePickupApiOrdersFinalPriceResponse>>;
+    postV3ClickCollectOrdersFinalPriceRaw(requestParameters: SborochnyeZadaniyaSamovyvozApiPostV3ClickCollectOrdersFinalPriceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApiOrdersFinalPriceResponse>>;
     /**
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий Самовывоз</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  </div>
      * Получить цены продавца и суммы к оплате
      */
-    postV3ClickCollectOrdersFinalPrice(apiOrdersRequest?: ApiOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InStorePickupApiOrdersFinalPriceResponse>;
+    postV3ClickCollectOrdersFinalPrice(apiOrdersRequest?: ApiOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiOrdersFinalPriceResponse>;
     /**
      * Переводит [сборочные задания](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) из [статусов](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusInfo) `new`, `confirm`, `prepare` в статус `cancel` — отменено продавцом.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочные задания

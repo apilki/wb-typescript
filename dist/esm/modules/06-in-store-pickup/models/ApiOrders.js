@@ -16,6 +16,10 @@ import { ApiOrderFromJSON, ApiOrderToJSON, } from './ApiOrder';
  * Check if a given object implements the ApiOrders interface.
  */
 export function instanceOfApiOrders(value) {
+    if (!('next' in value) || value['next'] === undefined)
+        return false;
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 export function ApiOrdersFromJSON(json) {
@@ -26,8 +30,8 @@ export function ApiOrdersFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'next': json['next'] == null ? undefined : json['next'],
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(ApiOrderFromJSON)),
+        'next': json['next'],
+        'orders': (json['orders'].map(ApiOrderFromJSON)),
     };
 }
 export function ApiOrdersToJSON(value) {
@@ -36,6 +40,6 @@ export function ApiOrdersToJSON(value) {
     }
     return {
         'next': value['next'],
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(ApiOrderToJSON)),
+        'orders': (value['orders'].map(ApiOrderToJSON)),
     };
 }

@@ -21,7 +21,7 @@ export interface ApiOrder {
      * @type {string}
      * @memberof ApiOrder
      */
-    article?: string;
+    article: string;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -31,19 +31,19 @@ export interface ApiOrder {
      * @type {number}
      * @memberof ApiOrder
      */
-    cargoType?: ApiOrderCargoTypeEnum;
+    cargoType: ApiOrderCargoTypeEnum;
     /**
      * ID размера товара в системе WB
      * @type {number}
      * @memberof ApiOrder
      */
-    chrtId?: number;
+    chrtId: number;
     /**
      * Дата и время создания сборочного задания
      * @type {Date}
      * @memberof ApiOrder
      */
-    createdAt?: Date;
+    createdAt: Date;
     /**
      * Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100.
      * Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
@@ -51,7 +51,7 @@ export interface ApiOrder {
      * @type {number}
      * @memberof ApiOrder
      */
-    price?: number;
+    price: number;
     /**
      * Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100.
      * <br>
@@ -64,13 +64,13 @@ export interface ApiOrder {
      * @type {number}
      * @memberof ApiOrder
      */
-    finalPrice?: number;
+    finalPrice: number;
     /**
      * Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      * @type {number}
      * @memberof ApiOrder
      */
-    convertedPrice?: number;
+    convertedPrice: number;
     /**
      * Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100.
      * <br>
@@ -81,25 +81,25 @@ export interface ApiOrder {
      * @type {number}
      * @memberof ApiOrder
      */
-    convertedFinalPrice?: number;
+    convertedFinalPrice: number;
     /**
      * Код валюты продажи
      * @type {number}
      * @memberof ApiOrder
      */
-    currencyCode?: number;
+    currencyCode: number;
     /**
      * Код валюты страны продавца
      * @type {number}
      * @memberof ApiOrder
      */
-    convertedCurrencyCode?: number;
+    convertedCurrencyCode: number;
     /**
      * ID сборочного задания
      * @type {number}
      * @memberof ApiOrder
      */
-    id?: number;
+    id: number;
     /**
      * Признак заказа товара с нулевым остатком:
      *   - `false` — заказ сделан на товар с ненулевым остатком
@@ -108,20 +108,20 @@ export interface ApiOrder {
      * @type {boolean}
      * @memberof ApiOrder
      */
-    isZeroOrder?: boolean;
+    isZeroOrder: boolean;
     /**
      * Артикул WB
      * @type {number}
      * @memberof ApiOrder
      */
-    nmId?: number;
+    nmId: number;
     /**
      * Уникальный ID заказа покупателя
      *
      * @type {string}
      * @memberof ApiOrder
      */
-    orderCode?: string;
+    orderCode: string;
     /**
      * Режим оплаты:
      *   - `prepaid` — предоплатный
@@ -131,7 +131,7 @@ export interface ApiOrder {
      * @type {string}
      * @memberof ApiOrder
      */
-    payMode?: string;
+    payMode: string;
     /**
      * Уникальный ID заказа. <br>
      * Примечание: `rid` — это `srid` в ответах методов:
@@ -148,25 +148,25 @@ export interface ApiOrder {
      * @type {string}
      * @memberof ApiOrder
      */
-    rid?: string;
+    rid: string;
     /**
      * Массив баркодов товара
      * @type {Array<string>}
      * @memberof ApiOrder
      */
-    skus?: Array<string>;
+    skus: Array<string>;
     /**
      * Адрес магазина (склада продавца), на который поступило сборочное задание
      * @type {string}
      * @memberof ApiOrder
      */
-    warehouseAddress?: string;
+    warehouseAddress: string;
     /**
      * ID склада продавца, на который поступило сборочное задание
      * @type {number}
      * @memberof ApiOrder
      */
-    warehouseId?: number;
+    warehouseId: number;
     /**
      * Указал ли покупатель, что ему требуется услуга шиномонтажа:
      *   - `false` — нет, услуга шиномонтажа не требуется
@@ -181,7 +181,7 @@ export interface ApiOrder {
      * @type {ApiOrderOptions}
      * @memberof ApiOrder
      */
-    options?: ApiOrderOptions;
+    options: ApiOrderOptions;
 }
 /**
  * @export

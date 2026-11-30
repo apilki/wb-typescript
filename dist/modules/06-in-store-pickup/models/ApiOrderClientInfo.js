@@ -21,6 +21,14 @@ exports.ApiOrderClientInfoToJSON = ApiOrderClientInfoToJSON;
  * Check if a given object implements the ApiOrderClientInfo interface.
  */
 function instanceOfApiOrderClientInfo(value) {
+    if (!('phone' in value) || value['phone'] === undefined)
+        return false;
+    if (!('firstName' in value) || value['firstName'] === undefined)
+        return false;
+    if (!('orderID' in value) || value['orderID'] === undefined)
+        return false;
+    if (!('phoneCode' in value) || value['phoneCode'] === undefined)
+        return false;
     return true;
 }
 function ApiOrderClientInfoFromJSON(json) {
@@ -31,10 +39,10 @@ function ApiOrderClientInfoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'phone': json['phone'] == null ? undefined : json['phone'],
-        'firstName': json['firstName'] == null ? undefined : json['firstName'],
-        'orderID': json['orderID'] == null ? undefined : json['orderID'],
-        'phoneCode': json['phoneCode'] == null ? undefined : json['phoneCode'],
+        'phone': json['phone'],
+        'firstName': json['firstName'],
+        'orderID': json['orderID'],
+        'phoneCode': json['phoneCode'],
     };
 }
 function ApiOrderClientInfoToJSON(value) {

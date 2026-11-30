@@ -23,7 +23,7 @@ export interface ApiCheckedIdentity {
      * @type {boolean}
      * @memberof ApiCheckedIdentity
      */
-    ok?: boolean;
+    ok: boolean;
 }
 /**
  * Check if a given object implements the ApiCheckedIdentity interface.

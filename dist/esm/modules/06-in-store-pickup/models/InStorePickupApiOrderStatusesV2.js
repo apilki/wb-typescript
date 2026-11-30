@@ -16,6 +16,8 @@ import { InStorePickupApiOrderStatusV2FromJSON, InStorePickupApiOrderStatusV2ToJ
  * Check if a given object implements the InStorePickupApiOrderStatusesV2 interface.
  */
 export function instanceOfInStorePickupApiOrderStatusesV2(value) {
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 export function InStorePickupApiOrderStatusesV2FromJSON(json) {
@@ -26,7 +28,7 @@ export function InStorePickupApiOrderStatusesV2FromJSONTyped(json, ignoreDiscrim
         return json;
     }
     return {
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(InStorePickupApiOrderStatusV2FromJSON)),
+        'orders': (json['orders'].map(InStorePickupApiOrderStatusV2FromJSON)),
     };
 }
 export function InStorePickupApiOrderStatusesV2ToJSON(value) {
@@ -34,6 +36,6 @@ export function InStorePickupApiOrderStatusesV2ToJSON(value) {
         return value;
     }
     return {
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(InStorePickupApiOrderStatusV2ToJSON)),
+        'orders': (value['orders'].map(InStorePickupApiOrderStatusV2ToJSON)),
     };
 }

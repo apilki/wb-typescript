@@ -1,4 +1,3 @@
-"use strict";
 /* tslint:disable */
 /* eslint-disable */
 /**
@@ -12,21 +11,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfInStorePickupApiOrderFinalPriceResultData = instanceOfInStorePickupApiOrderFinalPriceResultData;
-exports.InStorePickupApiOrderFinalPriceResultDataFromJSON = InStorePickupApiOrderFinalPriceResultDataFromJSON;
-exports.InStorePickupApiOrderFinalPriceResultDataFromJSONTyped = InStorePickupApiOrderFinalPriceResultDataFromJSONTyped;
-exports.InStorePickupApiOrderFinalPriceResultDataToJSON = InStorePickupApiOrderFinalPriceResultDataToJSON;
 /**
- * Check if a given object implements the InStorePickupApiOrderFinalPriceResultData interface.
+ * Check if a given object implements the ApiOrderFinalPriceResultData interface.
  */
-function instanceOfInStorePickupApiOrderFinalPriceResultData(value) {
+export function instanceOfApiOrderFinalPriceResultData(value) {
     return true;
 }
-function InStorePickupApiOrderFinalPriceResultDataFromJSON(json) {
-    return InStorePickupApiOrderFinalPriceResultDataFromJSONTyped(json, false);
+export function ApiOrderFinalPriceResultDataFromJSON(json) {
+    return ApiOrderFinalPriceResultDataFromJSONTyped(json, false);
 }
-function InStorePickupApiOrderFinalPriceResultDataFromJSONTyped(json, ignoreDiscriminator) {
+export function ApiOrderFinalPriceResultDataFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
@@ -39,7 +33,7 @@ function InStorePickupApiOrderFinalPriceResultDataFromJSONTyped(json, ignoreDisc
         'convertedCurrencyCode': json['convertedCurrencyCode'] == null ? undefined : json['convertedCurrencyCode'],
     };
 }
-function InStorePickupApiOrderFinalPriceResultDataToJSON(value) {
+export function ApiOrderFinalPriceResultDataToJSON(value) {
     if (value == null) {
         return value;
     }

@@ -15,6 +15,10 @@
  * Check if a given object implements the InStorePickupError interface.
  */
 export function instanceOfInStorePickupError(value) {
+    if (!('code' in value) || value['code'] === undefined)
+        return false;
+    if (!('message' in value) || value['message'] === undefined)
+        return false;
     return true;
 }
 export function InStorePickupErrorFromJSON(json) {
@@ -25,8 +29,8 @@ export function InStorePickupErrorFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'code': json['code'] == null ? undefined : json['code'],
-        'message': json['message'] == null ? undefined : json['message'],
+        'code': json['code'],
+        'message': json['message'],
         'data': json['data'] == null ? undefined : json['data'],
     };
 }

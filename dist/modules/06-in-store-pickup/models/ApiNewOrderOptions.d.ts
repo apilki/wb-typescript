@@ -23,7 +23,7 @@ export interface ApiNewOrderOptions {
      * @type {boolean}
      * @memberof ApiNewOrderOptions
      */
-    isB2b?: boolean;
+    isB2b: boolean;
 }
 /**
  * Check if a given object implements the ApiNewOrderOptions interface.

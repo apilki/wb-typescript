@@ -1,4 +1,3 @@
-"use strict";
 /* tslint:disable */
 /* eslint-disable */
 /**
@@ -12,45 +11,40 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfDbsApiOrderFinalPriceResult = instanceOfDbsApiOrderFinalPriceResult;
-exports.DbsApiOrderFinalPriceResultFromJSON = DbsApiOrderFinalPriceResultFromJSON;
-exports.DbsApiOrderFinalPriceResultFromJSONTyped = DbsApiOrderFinalPriceResultFromJSONTyped;
-exports.DbsApiOrderFinalPriceResultToJSON = DbsApiOrderFinalPriceResultToJSON;
-const ApiBatchErrorFinalPriceResponse_1 = require("./ApiBatchErrorFinalPriceResponse");
-const DbsApiOrderFinalPriceResultData_1 = require("./DbsApiOrderFinalPriceResultData");
+import { ApiBatchErrorFinalPriceResponseFromJSON, ApiBatchErrorFinalPriceResponseToJSON, } from './ApiBatchErrorFinalPriceResponse';
+import { ApiOrderFinalPriceResultDataFromJSON, ApiOrderFinalPriceResultDataToJSON, } from './ApiOrderFinalPriceResultData';
 /**
- * Check if a given object implements the DbsApiOrderFinalPriceResult interface.
+ * Check if a given object implements the ApiOrderFinalPriceResult interface.
  */
-function instanceOfDbsApiOrderFinalPriceResult(value) {
+export function instanceOfApiOrderFinalPriceResult(value) {
     if (!('orderId' in value) || value['orderId'] === undefined)
         return false;
     if (!('isError' in value) || value['isError'] === undefined)
         return false;
     return true;
 }
-function DbsApiOrderFinalPriceResultFromJSON(json) {
-    return DbsApiOrderFinalPriceResultFromJSONTyped(json, false);
+export function ApiOrderFinalPriceResultFromJSON(json) {
+    return ApiOrderFinalPriceResultFromJSONTyped(json, false);
 }
-function DbsApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
+export function ApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'orderId': json['orderId'],
-        'data': json['data'] == null ? undefined : (0, DbsApiOrderFinalPriceResultData_1.DbsApiOrderFinalPriceResultDataFromJSON)(json['data']),
-        'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiBatchErrorFinalPriceResponse_1.ApiBatchErrorFinalPriceResponseFromJSON)),
+        'data': json['data'] == null ? undefined : ApiOrderFinalPriceResultDataFromJSON(json['data']),
+        'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiBatchErrorFinalPriceResponseFromJSON)),
         'isError': json['isError'],
     };
 }
-function DbsApiOrderFinalPriceResultToJSON(value) {
+export function ApiOrderFinalPriceResultToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'orderId': value['orderId'],
-        'data': (0, DbsApiOrderFinalPriceResultData_1.DbsApiOrderFinalPriceResultDataToJSON)(value['data']),
-        'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiBatchErrorFinalPriceResponse_1.ApiBatchErrorFinalPriceResponseToJSON)),
+        'data': ApiOrderFinalPriceResultDataToJSON(value['data']),
+        'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiBatchErrorFinalPriceResponseToJSON)),
         'isError': value['isError'],
     };
 }

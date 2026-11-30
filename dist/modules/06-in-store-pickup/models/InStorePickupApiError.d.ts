@@ -20,7 +20,7 @@ export interface InStorePickupApiError {
      * @type {string}
      * @memberof InStorePickupApiError
      */
-    code?: string;
+    code: string;
     /**
      *
      * @type {object}

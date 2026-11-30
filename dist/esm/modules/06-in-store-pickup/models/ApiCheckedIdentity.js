@@ -15,6 +15,8 @@
  * Check if a given object implements the ApiCheckedIdentity interface.
  */
 export function instanceOfApiCheckedIdentity(value) {
+    if (!('ok' in value) || value['ok'] === undefined)
+        return false;
     return true;
 }
 export function ApiCheckedIdentityFromJSON(json) {
@@ -25,7 +27,7 @@ export function ApiCheckedIdentityFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'ok': json['ok'] == null ? undefined : json['ok'],
+        'ok': json['ok'],
     };
 }
 export function ApiCheckedIdentityToJSON(value) {

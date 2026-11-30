@@ -15,6 +15,10 @@
  * Check if a given object implements the InStorePickupApiBatchErrorResponse interface.
  */
 export function instanceOfInStorePickupApiBatchErrorResponse(value) {
+    if (!('code' in value) || value['code'] === undefined)
+        return false;
+    if (!('detail' in value) || value['detail'] === undefined)
+        return false;
     return true;
 }
 export function InStorePickupApiBatchErrorResponseFromJSON(json) {
@@ -25,8 +29,8 @@ export function InStorePickupApiBatchErrorResponseFromJSONTyped(json, ignoreDisc
         return json;
     }
     return {
-        'code': json['code'] == null ? undefined : json['code'],
-        'detail': json['detail'] == null ? undefined : json['detail'],
+        'code': json['code'],
+        'detail': json['detail'],
     };
 }
 export function InStorePickupApiBatchErrorResponseToJSON(value) {

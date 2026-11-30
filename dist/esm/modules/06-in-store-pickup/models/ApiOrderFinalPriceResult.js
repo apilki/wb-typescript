@@ -12,36 +12,38 @@
  * Do not edit the class manually.
  */
 import { ApiBatchErrorFinalPriceResponseFromJSON, ApiBatchErrorFinalPriceResponseToJSON, } from './ApiBatchErrorFinalPriceResponse';
-import { InStorePickupApiOrderFinalPriceResultDataFromJSON, InStorePickupApiOrderFinalPriceResultDataToJSON, } from './InStorePickupApiOrderFinalPriceResultData';
+import { ApiOrderFinalPriceResultDataFromJSON, ApiOrderFinalPriceResultDataToJSON, } from './ApiOrderFinalPriceResultData';
 /**
- * Check if a given object implements the InStorePickupApiOrderFinalPriceResult interface.
+ * Check if a given object implements the ApiOrderFinalPriceResult interface.
  */
-export function instanceOfInStorePickupApiOrderFinalPriceResult(value) {
+export function instanceOfApiOrderFinalPriceResult(value) {
     if (!('orderId' in value) || value['orderId'] === undefined)
+        return false;
+    if (!('isError' in value) || value['isError'] === undefined)
         return false;
     return true;
 }
-export function InStorePickupApiOrderFinalPriceResultFromJSON(json) {
-    return InStorePickupApiOrderFinalPriceResultFromJSONTyped(json, false);
+export function ApiOrderFinalPriceResultFromJSON(json) {
+    return ApiOrderFinalPriceResultFromJSONTyped(json, false);
 }
-export function InStorePickupApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
+export function ApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'orderId': json['orderId'],
-        'data': json['data'] == null ? undefined : InStorePickupApiOrderFinalPriceResultDataFromJSON(json['data']),
+        'data': json['data'] == null ? undefined : ApiOrderFinalPriceResultDataFromJSON(json['data']),
         'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiBatchErrorFinalPriceResponseFromJSON)),
-        'isError': json['isError'] == null ? undefined : json['isError'],
+        'isError': json['isError'],
     };
 }
-export function InStorePickupApiOrderFinalPriceResultToJSON(value) {
+export function ApiOrderFinalPriceResultToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'orderId': value['orderId'],
-        'data': InStorePickupApiOrderFinalPriceResultDataToJSON(value['data']),
+        'data': ApiOrderFinalPriceResultDataToJSON(value['data']),
         'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiBatchErrorFinalPriceResponseToJSON)),
         'isError': value['isError'],
     };

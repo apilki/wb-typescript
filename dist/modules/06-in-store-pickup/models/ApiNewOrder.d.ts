@@ -21,27 +21,27 @@ export interface ApiNewOrder {
      * @type {string}
      * @memberof ApiNewOrder
      */
-    ddate?: string;
+    ddate: string;
     /**
      * Цена продавца в валюте продажи с учётом скидки продавца, без учёта скидки WB Клуба, умноженная на 100. Предоставляется в информационных целях
      *
      * @type {number}
      * @memberof ApiNewOrder
      */
-    salePrice?: number | null;
+    salePrice: number | null;
     /**
      * Список идентификаторов маркировки, доступных для сборочного задания
      *
      * @type {Array<string>}
      * @memberof ApiNewOrder
      */
-    requiredMeta?: Array<string> | null;
+    requiredMeta: Array<string> | null;
     /**
      * Артикул продавца
      * @type {string}
      * @memberof ApiNewOrder
      */
-    article?: string;
+    article: string;
     /**
      * Уникальный ID заказа. <br>
      * Примечание: `rid` — это `srid` в ответах методов:
@@ -58,13 +58,13 @@ export interface ApiNewOrder {
      * @type {string}
      * @memberof ApiNewOrder
      */
-    rid?: string;
+    rid: string;
     /**
      * Дата и время создания сборочного задания
      * @type {Date}
      * @memberof ApiNewOrder
      */
-    createdAt?: Date;
+    createdAt: Date;
     /**
      * Адрес магазина (склада продавца), на который поступило сборочное
      * задание
@@ -72,14 +72,14 @@ export interface ApiNewOrder {
      * @type {string}
      * @memberof ApiNewOrder
      */
-    warehouseAddress?: string;
+    warehouseAddress: string;
     /**
      * Уникальный ID заказа покупателя
      *
      * @type {string}
      * @memberof ApiNewOrder
      */
-    orderCode?: string;
+    orderCode: string;
     /**
      * Режим оплаты:
      *   - `prepaid` — предоплатный
@@ -89,19 +89,19 @@ export interface ApiNewOrder {
      * @type {string}
      * @memberof ApiNewOrder
      */
-    payMode?: string;
+    payMode: string;
     /**
      * Массив баркодов товара
      * @type {Array<string>}
      * @memberof ApiNewOrder
      */
-    skus?: Array<string>;
+    skus: Array<string>;
     /**
      * ID сборочного задания
      * @type {number}
      * @memberof ApiNewOrder
      */
-    id?: number;
+    id: number;
     /**
      * ID склада продавца, на который поступило сборочное
      * задание
@@ -109,19 +109,19 @@ export interface ApiNewOrder {
      * @type {number}
      * @memberof ApiNewOrder
      */
-    warehouseId?: number;
+    warehouseId: number;
     /**
      * Артикул WB
      * @type {number}
      * @memberof ApiNewOrder
      */
-    nmId?: number;
+    nmId: number;
     /**
      * ID размера товара в системе WB
      * @type {number}
      * @memberof ApiNewOrder
      */
-    chrtId?: number;
+    chrtId: number;
     /**
      * Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100.
      * Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
@@ -129,7 +129,7 @@ export interface ApiNewOrder {
      * @type {number}
      * @memberof ApiNewOrder
      */
-    price?: number;
+    price: number;
     /**
      * Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100.
      * <br>
@@ -142,13 +142,13 @@ export interface ApiNewOrder {
      * @type {number}
      * @memberof ApiNewOrder
      */
-    finalPrice?: number;
+    finalPrice: number;
     /**
      * Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      * @type {number}
      * @memberof ApiNewOrder
      */
-    convertedPrice?: number;
+    convertedPrice: number;
     /**
      * Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100.
      * <br>
@@ -159,19 +159,19 @@ export interface ApiNewOrder {
      * @type {number}
      * @memberof ApiNewOrder
      */
-    convertedFinalPrice?: number;
+    convertedFinalPrice: number;
     /**
      * Код валюты продажи
      * @type {number}
      * @memberof ApiNewOrder
      */
-    currencyCode?: number;
+    currencyCode: number;
     /**
      * Код валюты страны продавца
      * @type {number}
      * @memberof ApiNewOrder
      */
-    convertedCurrencyCode?: number;
+    convertedCurrencyCode: number;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -181,7 +181,7 @@ export interface ApiNewOrder {
      * @type {number}
      * @memberof ApiNewOrder
      */
-    cargoType?: ApiNewOrderCargoTypeEnum;
+    cargoType: ApiNewOrderCargoTypeEnum;
     /**
      * Признак заказа товара с нулевым остатком:
      *   - `false` — заказ сделан на товар с ненулевым остатком
@@ -190,7 +190,7 @@ export interface ApiNewOrder {
      * @type {boolean}
      * @memberof ApiNewOrder
      */
-    isZeroOrder?: boolean;
+    isZeroOrder: boolean;
     /**
      * Указал ли покупатель, что ему требуется услуга шиномонтажа:
      *   - `false` — нет, услуга шиномонтажа не требуется
@@ -205,7 +205,7 @@ export interface ApiNewOrder {
      * @type {ApiNewOrderOptions}
      * @memberof ApiNewOrder
      */
-    options?: ApiNewOrderOptions;
+    options: ApiNewOrderOptions;
 }
 /**
  * @export

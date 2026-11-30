@@ -10,42 +10,42 @@
  * Do not edit the class manually.
  */
 import type { ApiBatchErrorFinalPriceResponse } from './ApiBatchErrorFinalPriceResponse';
-import type { InStorePickupApiOrderFinalPriceResultData } from './InStorePickupApiOrderFinalPriceResultData';
+import type { ApiOrderFinalPriceResultData } from './ApiOrderFinalPriceResultData';
 /**
  *
  * @export
- * @interface InStorePickupApiOrderFinalPriceResult
+ * @interface ApiOrderFinalPriceResult
  */
-export interface InStorePickupApiOrderFinalPriceResult {
+export interface ApiOrderFinalPriceResult {
     /**
      * ID сборочного задания
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResult
+     * @memberof ApiOrderFinalPriceResult
      */
     orderId: number;
     /**
      *
-     * @type {InStorePickupApiOrderFinalPriceResultData}
-     * @memberof InStorePickupApiOrderFinalPriceResult
+     * @type {ApiOrderFinalPriceResultData}
+     * @memberof ApiOrderFinalPriceResult
      */
-    data?: InStorePickupApiOrderFinalPriceResultData;
+    data?: ApiOrderFinalPriceResultData;
     /**
      * Детали ошибки
      * @type {Array<ApiBatchErrorFinalPriceResponse>}
-     * @memberof InStorePickupApiOrderFinalPriceResult
+     * @memberof ApiOrderFinalPriceResult
      */
     errors?: Array<ApiBatchErrorFinalPriceResponse>;
     /**
      * Есть ли ошибки
      * @type {boolean}
-     * @memberof InStorePickupApiOrderFinalPriceResult
+     * @memberof ApiOrderFinalPriceResult
      */
-    isError?: boolean;
+    isError: boolean;
 }
 /**
- * Check if a given object implements the InStorePickupApiOrderFinalPriceResult interface.
+ * Check if a given object implements the ApiOrderFinalPriceResult interface.
  */
-export declare function instanceOfInStorePickupApiOrderFinalPriceResult(value: object): value is InStorePickupApiOrderFinalPriceResult;
-export declare function InStorePickupApiOrderFinalPriceResultFromJSON(json: any): InStorePickupApiOrderFinalPriceResult;
-export declare function InStorePickupApiOrderFinalPriceResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): InStorePickupApiOrderFinalPriceResult;
-export declare function InStorePickupApiOrderFinalPriceResultToJSON(value?: InStorePickupApiOrderFinalPriceResult | null): any;
+export declare function instanceOfApiOrderFinalPriceResult(value: object): value is ApiOrderFinalPriceResult;
+export declare function ApiOrderFinalPriceResultFromJSON(json: any): ApiOrderFinalPriceResult;
+export declare function ApiOrderFinalPriceResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiOrderFinalPriceResult;
+export declare function ApiOrderFinalPriceResultToJSON(value?: ApiOrderFinalPriceResult | null): any;

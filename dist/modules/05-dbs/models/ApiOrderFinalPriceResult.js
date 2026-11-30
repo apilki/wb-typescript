@@ -1,3 +1,4 @@
+"use strict";
 /* tslint:disable */
 /* eslint-disable */
 /**
@@ -11,40 +12,45 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { ApiBatchErrorFinalPriceResponseFromJSON, ApiBatchErrorFinalPriceResponseToJSON, } from './ApiBatchErrorFinalPriceResponse';
-import { DbsApiOrderFinalPriceResultDataFromJSON, DbsApiOrderFinalPriceResultDataToJSON, } from './DbsApiOrderFinalPriceResultData';
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.instanceOfApiOrderFinalPriceResult = instanceOfApiOrderFinalPriceResult;
+exports.ApiOrderFinalPriceResultFromJSON = ApiOrderFinalPriceResultFromJSON;
+exports.ApiOrderFinalPriceResultFromJSONTyped = ApiOrderFinalPriceResultFromJSONTyped;
+exports.ApiOrderFinalPriceResultToJSON = ApiOrderFinalPriceResultToJSON;
+const ApiBatchErrorFinalPriceResponse_1 = require("./ApiBatchErrorFinalPriceResponse");
+const ApiOrderFinalPriceResultData_1 = require("./ApiOrderFinalPriceResultData");
 /**
- * Check if a given object implements the DbsApiOrderFinalPriceResult interface.
+ * Check if a given object implements the ApiOrderFinalPriceResult interface.
  */
-export function instanceOfDbsApiOrderFinalPriceResult(value) {
+function instanceOfApiOrderFinalPriceResult(value) {
     if (!('orderId' in value) || value['orderId'] === undefined)
         return false;
     if (!('isError' in value) || value['isError'] === undefined)
         return false;
     return true;
 }
-export function DbsApiOrderFinalPriceResultFromJSON(json) {
-    return DbsApiOrderFinalPriceResultFromJSONTyped(json, false);
+function ApiOrderFinalPriceResultFromJSON(json) {
+    return ApiOrderFinalPriceResultFromJSONTyped(json, false);
 }
-export function DbsApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
+function ApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'orderId': json['orderId'],
-        'data': json['data'] == null ? undefined : DbsApiOrderFinalPriceResultDataFromJSON(json['data']),
-        'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiBatchErrorFinalPriceResponseFromJSON)),
+        'data': json['data'] == null ? undefined : (0, ApiOrderFinalPriceResultData_1.ApiOrderFinalPriceResultDataFromJSON)(json['data']),
+        'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiBatchErrorFinalPriceResponse_1.ApiBatchErrorFinalPriceResponseFromJSON)),
         'isError': json['isError'],
     };
 }
-export function DbsApiOrderFinalPriceResultToJSON(value) {
+function ApiOrderFinalPriceResultToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'orderId': value['orderId'],
-        'data': DbsApiOrderFinalPriceResultDataToJSON(value['data']),
-        'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiBatchErrorFinalPriceResponseToJSON)),
+        'data': (0, ApiOrderFinalPriceResultData_1.ApiOrderFinalPriceResultDataToJSON)(value['data']),
+        'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiBatchErrorFinalPriceResponse_1.ApiBatchErrorFinalPriceResponseToJSON)),
         'isError': value['isError'],
     };
 }

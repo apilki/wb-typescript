@@ -13,39 +13,39 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfDbsApiOrdersFinalPriceResponse = instanceOfDbsApiOrdersFinalPriceResponse;
-exports.DbsApiOrdersFinalPriceResponseFromJSON = DbsApiOrdersFinalPriceResponseFromJSON;
-exports.DbsApiOrdersFinalPriceResponseFromJSONTyped = DbsApiOrdersFinalPriceResponseFromJSONTyped;
-exports.DbsApiOrdersFinalPriceResponseToJSON = DbsApiOrdersFinalPriceResponseToJSON;
-const DbsApiOrderFinalPriceResult_1 = require("./DbsApiOrderFinalPriceResult");
+exports.instanceOfApiOrdersFinalPriceResponse = instanceOfApiOrdersFinalPriceResponse;
+exports.ApiOrdersFinalPriceResponseFromJSON = ApiOrdersFinalPriceResponseFromJSON;
+exports.ApiOrdersFinalPriceResponseFromJSONTyped = ApiOrdersFinalPriceResponseFromJSONTyped;
+exports.ApiOrdersFinalPriceResponseToJSON = ApiOrdersFinalPriceResponseToJSON;
+const ApiOrderFinalPriceResult_1 = require("./ApiOrderFinalPriceResult");
 /**
- * Check if a given object implements the DbsApiOrdersFinalPriceResponse interface.
+ * Check if a given object implements the ApiOrdersFinalPriceResponse interface.
  */
-function instanceOfDbsApiOrdersFinalPriceResponse(value) {
+function instanceOfApiOrdersFinalPriceResponse(value) {
     if (!('requestId' in value) || value['requestId'] === undefined)
         return false;
     if (!('results' in value) || value['results'] === undefined)
         return false;
     return true;
 }
-function DbsApiOrdersFinalPriceResponseFromJSON(json) {
-    return DbsApiOrdersFinalPriceResponseFromJSONTyped(json, false);
+function ApiOrdersFinalPriceResponseFromJSON(json) {
+    return ApiOrdersFinalPriceResponseFromJSONTyped(json, false);
 }
-function DbsApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
+function ApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'requestId': json['requestId'],
-        'results': (json['results'].map(DbsApiOrderFinalPriceResult_1.DbsApiOrderFinalPriceResultFromJSON)),
+        'results': (json['results'].map(ApiOrderFinalPriceResult_1.ApiOrderFinalPriceResultFromJSON)),
     };
 }
-function DbsApiOrdersFinalPriceResponseToJSON(value) {
+function ApiOrdersFinalPriceResponseToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'requestId': value['requestId'],
-        'results': (value['results'].map(DbsApiOrderFinalPriceResult_1.DbsApiOrderFinalPriceResultToJSON)),
+        'results': (value['results'].map(ApiOrderFinalPriceResult_1.ApiOrderFinalPriceResultToJSON)),
     };
 }

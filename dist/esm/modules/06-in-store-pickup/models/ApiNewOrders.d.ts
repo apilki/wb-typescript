@@ -21,7 +21,7 @@ export interface ApiNewOrders {
      * @type {Array<ApiNewOrder>}
      * @memberof ApiNewOrders
      */
-    orders?: Array<ApiNewOrder>;
+    orders: Array<ApiNewOrder>;
 }
 /**
  * Check if a given object implements the ApiNewOrders interface.

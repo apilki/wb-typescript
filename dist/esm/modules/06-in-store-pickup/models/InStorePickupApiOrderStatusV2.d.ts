@@ -21,7 +21,7 @@ export interface InStorePickupApiOrderStatusV2 {
      * @type {Array<ApiOrdersErrorResponse>}
      * @memberof InStorePickupApiOrderStatusV2
      */
-    errors?: Array<ApiOrdersErrorResponse>;
+    errors: Array<ApiOrdersErrorResponse>;
     /**
      * ID сборочного задания
      * @type {number}
@@ -33,13 +33,13 @@ export interface InStorePickupApiOrderStatusV2 {
      * @type {string}
      * @memberof InStorePickupApiOrderStatusV2
      */
-    supplierStatus?: string;
+    supplierStatus: string;
     /**
      * Статус сборочного задания в системе Wildberries
      * @type {string}
      * @memberof InStorePickupApiOrderStatusV2
      */
-    wbStatus?: string;
+    wbStatus: string;
 }
 /**
  * Check if a given object implements the InStorePickupApiOrderStatusV2 interface.

@@ -24,7 +24,7 @@ export interface InStorePickupApiBatchErrorResponse {
      * @type {number}
      * @memberof InStorePickupApiBatchErrorResponse
      */
-    code?: number;
+    code: number;
     /**
      * - `NotFound` — сборочное задание не найдено
      * - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
@@ -35,7 +35,7 @@ export interface InStorePickupApiBatchErrorResponse {
      * @type {string}
      * @memberof InStorePickupApiBatchErrorResponse
      */
-    detail?: string;
+    detail: string;
 }
 /**
  * Check if a given object implements the InStorePickupApiBatchErrorResponse interface.

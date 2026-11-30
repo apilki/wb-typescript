@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ApiB2bClientInfoResponses, ApiOrderGroupInner, ApiOrderGroupsRequest, ApiOrdersCodeRequest, ApiOrdersRequestV2, ApiStatusSetDeliverResponses, DbsApiOrderStatusesV2, DbsApiOrdersFinalPriceResponse, DbsApiStatusSetResponses, DbsDeliveryDatesInfoResp, DbsOnlyClientInfoResp, DbsOrdersRequestAPI, DeliveryDatesRequest, GetV3DbsOrdersNewResponse200, GetV3DbsOrdersResponse200, PostV3DbsOrdersStatusReceiveResponse200, PostV3DbsOrdersStickersRequest, PostV3DbsOrdersStickersResponse200 } from '../models/index';
+import type { ApiB2bClientInfoResponses, ApiOrderGroupInner, ApiOrderGroupsRequest, ApiOrdersCodeRequest, ApiOrdersFinalPriceResponse, ApiOrdersRequestV2, ApiStatusSetDeliverResponses, DbsApiOrderStatusesV2, DbsApiStatusSetResponses, DbsDeliveryDatesInfoResp, DbsOnlyClientInfoResp, DbsOrdersRequestAPI, DeliveryDatesRequest, GetV3DbsOrdersNewResponse200, GetV3DbsOrdersResponse200, PostV3DbsOrdersStatusReceiveResponse200, PostV3DbsOrdersStickersRequest, PostV3DbsOrdersStickersResponse200 } from '../models/index';
 export interface SborochnyeZadaniyaDbsApiGetV3DbsOrdersRequest {
     limit: number;
     next: number;
@@ -124,12 +124,12 @@ export declare class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить цены продавца и суммы к оплате
      */
-    postV3DbsOrdersFinalPriceRaw(requestParameters: SborochnyeZadaniyaDbsApiPostV3DbsOrdersFinalPriceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DbsApiOrdersFinalPriceResponse>>;
+    postV3DbsOrdersFinalPriceRaw(requestParameters: SborochnyeZadaniyaDbsApiPostV3DbsOrdersFinalPriceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApiOrdersFinalPriceResponse>>;
     /**
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить цены продавца и суммы к оплате
      */
-    postV3DbsOrdersFinalPrice(dbsOrdersRequestAPI?: DbsOrdersRequestAPI, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiOrdersFinalPriceResponse>;
+    postV3DbsOrdersFinalPrice(dbsOrdersRequestAPI?: DbsOrdersRequestAPI, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiOrdersFinalPriceResponse>;
     /**
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статусов](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `new` и `confirm` в статус `cancel` — отменено продавцом. Отменить сборочные задания в статусе `deliver` невозможно.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочные задания

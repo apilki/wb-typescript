@@ -22,6 +22,8 @@ const ApiNewOrder_1 = require("./ApiNewOrder");
  * Check if a given object implements the ApiNewOrders interface.
  */
 function instanceOfApiNewOrders(value) {
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 function ApiNewOrdersFromJSON(json) {
@@ -32,7 +34,7 @@ function ApiNewOrdersFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(ApiNewOrder_1.ApiNewOrderFromJSON)),
+        'orders': (json['orders'].map(ApiNewOrder_1.ApiNewOrderFromJSON)),
     };
 }
 function ApiNewOrdersToJSON(value) {
@@ -40,6 +42,6 @@ function ApiNewOrdersToJSON(value) {
         return value;
     }
     return {
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(ApiNewOrder_1.ApiNewOrderToJSON)),
+        'orders': (value['orders'].map(ApiNewOrder_1.ApiNewOrderToJSON)),
     };
 }

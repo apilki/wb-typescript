@@ -21,7 +21,7 @@ export interface InStorePickupApiOrderStatusesV2 {
      * @type {Array<InStorePickupApiOrderStatusV2>}
      * @memberof InStorePickupApiOrderStatusesV2
      */
-    orders?: Array<InStorePickupApiOrderStatusV2>;
+    orders: Array<InStorePickupApiOrderStatusV2>;
 }
 /**
  * Check if a given object implements the InStorePickupApiOrderStatusesV2 interface.

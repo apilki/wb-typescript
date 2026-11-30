@@ -11,35 +11,35 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { InStorePickupApiOrderFinalPriceResultFromJSON, InStorePickupApiOrderFinalPriceResultToJSON, } from './InStorePickupApiOrderFinalPriceResult';
+import { ApiOrderFinalPriceResultFromJSON, ApiOrderFinalPriceResultToJSON, } from './ApiOrderFinalPriceResult';
 /**
- * Check if a given object implements the InStorePickupApiOrdersFinalPriceResponse interface.
+ * Check if a given object implements the ApiOrdersFinalPriceResponse interface.
  */
-export function instanceOfInStorePickupApiOrdersFinalPriceResponse(value) {
+export function instanceOfApiOrdersFinalPriceResponse(value) {
     if (!('requestId' in value) || value['requestId'] === undefined)
         return false;
     if (!('results' in value) || value['results'] === undefined)
         return false;
     return true;
 }
-export function InStorePickupApiOrdersFinalPriceResponseFromJSON(json) {
-    return InStorePickupApiOrdersFinalPriceResponseFromJSONTyped(json, false);
+export function ApiOrdersFinalPriceResponseFromJSON(json) {
+    return ApiOrdersFinalPriceResponseFromJSONTyped(json, false);
 }
-export function InStorePickupApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
+export function ApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'requestId': json['requestId'],
-        'results': (json['results'].map(InStorePickupApiOrderFinalPriceResultFromJSON)),
+        'results': (json['results'].map(ApiOrderFinalPriceResultFromJSON)),
     };
 }
-export function InStorePickupApiOrdersFinalPriceResponseToJSON(value) {
+export function ApiOrdersFinalPriceResponseToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'requestId': value['requestId'],
-        'results': (value['results'].map(InStorePickupApiOrderFinalPriceResultToJSON)),
+        'results': (value['results'].map(ApiOrderFinalPriceResultToJSON)),
     };
 }

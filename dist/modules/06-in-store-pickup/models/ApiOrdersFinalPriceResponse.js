@@ -13,39 +13,39 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfInStorePickupApiOrdersFinalPriceResponse = instanceOfInStorePickupApiOrdersFinalPriceResponse;
-exports.InStorePickupApiOrdersFinalPriceResponseFromJSON = InStorePickupApiOrdersFinalPriceResponseFromJSON;
-exports.InStorePickupApiOrdersFinalPriceResponseFromJSONTyped = InStorePickupApiOrdersFinalPriceResponseFromJSONTyped;
-exports.InStorePickupApiOrdersFinalPriceResponseToJSON = InStorePickupApiOrdersFinalPriceResponseToJSON;
-const InStorePickupApiOrderFinalPriceResult_1 = require("./InStorePickupApiOrderFinalPriceResult");
+exports.instanceOfApiOrdersFinalPriceResponse = instanceOfApiOrdersFinalPriceResponse;
+exports.ApiOrdersFinalPriceResponseFromJSON = ApiOrdersFinalPriceResponseFromJSON;
+exports.ApiOrdersFinalPriceResponseFromJSONTyped = ApiOrdersFinalPriceResponseFromJSONTyped;
+exports.ApiOrdersFinalPriceResponseToJSON = ApiOrdersFinalPriceResponseToJSON;
+const ApiOrderFinalPriceResult_1 = require("./ApiOrderFinalPriceResult");
 /**
- * Check if a given object implements the InStorePickupApiOrdersFinalPriceResponse interface.
+ * Check if a given object implements the ApiOrdersFinalPriceResponse interface.
  */
-function instanceOfInStorePickupApiOrdersFinalPriceResponse(value) {
+function instanceOfApiOrdersFinalPriceResponse(value) {
     if (!('requestId' in value) || value['requestId'] === undefined)
         return false;
     if (!('results' in value) || value['results'] === undefined)
         return false;
     return true;
 }
-function InStorePickupApiOrdersFinalPriceResponseFromJSON(json) {
-    return InStorePickupApiOrdersFinalPriceResponseFromJSONTyped(json, false);
+function ApiOrdersFinalPriceResponseFromJSON(json) {
+    return ApiOrdersFinalPriceResponseFromJSONTyped(json, false);
 }
-function InStorePickupApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
+function ApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'requestId': json['requestId'],
-        'results': (json['results'].map(InStorePickupApiOrderFinalPriceResult_1.InStorePickupApiOrderFinalPriceResultFromJSON)),
+        'results': (json['results'].map(ApiOrderFinalPriceResult_1.ApiOrderFinalPriceResultFromJSON)),
     };
 }
-function InStorePickupApiOrdersFinalPriceResponseToJSON(value) {
+function ApiOrdersFinalPriceResponseToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'requestId': value['requestId'],
-        'results': (value['results'].map(InStorePickupApiOrderFinalPriceResult_1.InStorePickupApiOrderFinalPriceResultToJSON)),
+        'results': (value['results'].map(ApiOrderFinalPriceResult_1.ApiOrderFinalPriceResultToJSON)),
     };
 }

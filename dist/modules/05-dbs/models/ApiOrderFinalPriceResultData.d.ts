@@ -19,50 +19,50 @@
  *   - [Получить информацию о завершенных сборочных заданиях](/docs/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrders)
  *
  * @export
- * @interface DbsApiOrderFinalPriceResultData
+ * @interface ApiOrderFinalPriceResultData
  */
-export interface DbsApiOrderFinalPriceResultData {
+export interface ApiOrderFinalPriceResultData {
     /**
      * Цена продавца в валюте продажи без учёта скидок, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     originalPrice?: number;
     /**
      * Цена продавца в валюте страны продавца без учёта скидок, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     convertedOriginalPrice?: number;
     /**
      * Сумма к оплате покупателем в валюте продажи с учетом всех скидок и кэшбека, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     originalFinalPrice?: number;
     /**
      * Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок и кэшбека, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     convertedOriginalFinalPrice?: number;
     /**
      * Код валюты продажи
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     currencyCode?: number;
     /**
      * Код валюты страны продавца
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     convertedCurrencyCode?: number;
 }
 /**
- * Check if a given object implements the DbsApiOrderFinalPriceResultData interface.
+ * Check if a given object implements the ApiOrderFinalPriceResultData interface.
  */
-export declare function instanceOfDbsApiOrderFinalPriceResultData(value: object): value is DbsApiOrderFinalPriceResultData;
-export declare function DbsApiOrderFinalPriceResultDataFromJSON(json: any): DbsApiOrderFinalPriceResultData;
-export declare function DbsApiOrderFinalPriceResultDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): DbsApiOrderFinalPriceResultData;
-export declare function DbsApiOrderFinalPriceResultDataToJSON(value?: DbsApiOrderFinalPriceResultData | null): any;
+export declare function instanceOfApiOrderFinalPriceResultData(value: object): value is ApiOrderFinalPriceResultData;
+export declare function ApiOrderFinalPriceResultDataFromJSON(json: any): ApiOrderFinalPriceResultData;
+export declare function ApiOrderFinalPriceResultDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiOrderFinalPriceResultData;
+export declare function ApiOrderFinalPriceResultDataToJSON(value?: ApiOrderFinalPriceResultData | null): any;

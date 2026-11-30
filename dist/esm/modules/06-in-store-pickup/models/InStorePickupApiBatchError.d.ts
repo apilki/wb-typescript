@@ -20,7 +20,7 @@ export interface InStorePickupApiBatchError {
      * @type {object}
      * @memberof InStorePickupApiBatchError
      */
-    detail?: object | null;
+    detail: object | null;
     /**
      * ID внутреннего сервиса WB
      * @type {string}

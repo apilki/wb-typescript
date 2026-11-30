@@ -21,7 +21,7 @@ export interface ApiOrderClientInfoResp {
      * @type {Array<ApiOrderClientInfo>}
      * @memberof ApiOrderClientInfoResp
      */
-    orders?: Array<ApiOrderClientInfo>;
+    orders: Array<ApiOrderClientInfo>;
 }
 /**
  * Check if a given object implements the ApiOrderClientInfoResp interface.

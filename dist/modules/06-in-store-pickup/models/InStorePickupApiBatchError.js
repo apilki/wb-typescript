@@ -21,6 +21,8 @@ exports.InStorePickupApiBatchErrorToJSON = InStorePickupApiBatchErrorToJSON;
  * Check if a given object implements the InStorePickupApiBatchError interface.
  */
 function instanceOfInStorePickupApiBatchError(value) {
+    if (!('detail' in value) || value['detail'] === undefined)
+        return false;
     if (!('origin' in value) || value['origin'] === undefined)
         return false;
     if (!('requestId' in value) || value['requestId'] === undefined)
@@ -37,7 +39,7 @@ function InStorePickupApiBatchErrorFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'detail': json['detail'] == null ? undefined : json['detail'],
+        'detail': json['detail'],
         'origin': json['origin'],
         'requestId': json['requestId'],
         'title': json['title'],

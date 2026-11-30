@@ -1,5 +1,3 @@
-/* tslint:disable */
-/* eslint-disable */
 /**
  * DBS
  * <div class=\"description_important\">   Узнать больше о модели DBS можно в <a href=\"https://seller.wildberries.ru/instructions/category/6572e024-7428-4db1-86a8-a4c7dbebbfcf?goBackOption=prevRoute&categoryId=5a8e1202-0865-45b7-acae-5d0afc7add56\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов раздела DBS (Delivery by Seller) вы можете:   - управлять [сборочными заданиями](/openapi/dbs#tag/dbsAssemblyOrders)   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/dbs#tag/dbsLabelIdentifiers)  Протестировать методы DBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceDbs) для эмуляции действий пользователя  </div>
@@ -11,35 +9,30 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { DbsApiOrderFinalPriceResultFromJSON, DbsApiOrderFinalPriceResultToJSON, } from './DbsApiOrderFinalPriceResult';
+import type { ApiOrderFinalPriceResult } from './ApiOrderFinalPriceResult';
 /**
- * Check if a given object implements the DbsApiOrdersFinalPriceResponse interface.
+ *
+ * @export
+ * @interface ApiOrdersFinalPriceResponse
  */
-export function instanceOfDbsApiOrdersFinalPriceResponse(value) {
-    if (!('requestId' in value) || value['requestId'] === undefined)
-        return false;
-    if (!('results' in value) || value['results'] === undefined)
-        return false;
-    return true;
+export interface ApiOrdersFinalPriceResponse {
+    /**
+     * Уникальный ID запроса
+     * @type {string}
+     * @memberof ApiOrdersFinalPriceResponse
+     */
+    requestId: string;
+    /**
+     *
+     * @type {Array<ApiOrderFinalPriceResult>}
+     * @memberof ApiOrdersFinalPriceResponse
+     */
+    results: Array<ApiOrderFinalPriceResult>;
 }
-export function DbsApiOrdersFinalPriceResponseFromJSON(json) {
-    return DbsApiOrdersFinalPriceResponseFromJSONTyped(json, false);
-}
-export function DbsApiOrdersFinalPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        'requestId': json['requestId'],
-        'results': (json['results'].map(DbsApiOrderFinalPriceResultFromJSON)),
-    };
-}
-export function DbsApiOrdersFinalPriceResponseToJSON(value) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        'requestId': value['requestId'],
-        'results': (value['results'].map(DbsApiOrderFinalPriceResultToJSON)),
-    };
-}
+/**
+ * Check if a given object implements the ApiOrdersFinalPriceResponse interface.
+ */
+export declare function instanceOfApiOrdersFinalPriceResponse(value: object): value is ApiOrdersFinalPriceResponse;
+export declare function ApiOrdersFinalPriceResponseFromJSON(json: any): ApiOrdersFinalPriceResponse;
+export declare function ApiOrdersFinalPriceResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiOrdersFinalPriceResponse;
+export declare function ApiOrdersFinalPriceResponseToJSON(value?: ApiOrdersFinalPriceResponse | null): any;

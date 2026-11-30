@@ -23,25 +23,25 @@ export interface ApiOrderClientInfo {
      * @type {string}
      * @memberof ApiOrderClientInfo
      */
-    phone?: string;
+    phone: string;
     /**
      * Имя покупателя
      * @type {string}
      * @memberof ApiOrderClientInfo
      */
-    firstName?: string;
+    firstName: string;
     /**
      * ID сборочного задания
      * @type {number}
      * @memberof ApiOrderClientInfo
      */
-    orderID?: number;
+    orderID: number;
     /**
      * Добавочный код
      * @type {number}
      * @memberof ApiOrderClientInfo
      */
-    phoneCode?: number;
+    phoneCode: number;
 }
 /**
  * Check if a given object implements the ApiOrderClientInfo interface.

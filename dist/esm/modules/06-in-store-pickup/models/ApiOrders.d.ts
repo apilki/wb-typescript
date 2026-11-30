@@ -23,13 +23,13 @@ export interface ApiOrders {
      * @type {number}
      * @memberof ApiOrders
      */
-    next?: number;
+    next: number;
     /**
      * Список сборочных заданий
      * @type {Array<ApiOrder>}
      * @memberof ApiOrders
      */
-    orders?: Array<ApiOrder>;
+    orders: Array<ApiOrder>;
 }
 /**
  * Check if a given object implements the ApiOrders interface.

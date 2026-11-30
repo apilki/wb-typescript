@@ -16,7 +16,13 @@ import { ApiOrdersErrorResponseFromJSON, ApiOrdersErrorResponseToJSON, } from '.
  * Check if a given object implements the InStorePickupApiOrderStatusV2 interface.
  */
 export function instanceOfInStorePickupApiOrderStatusV2(value) {
+    if (!('errors' in value) || value['errors'] === undefined)
+        return false;
     if (!('orderId' in value) || value['orderId'] === undefined)
+        return false;
+    if (!('supplierStatus' in value) || value['supplierStatus'] === undefined)
+        return false;
+    if (!('wbStatus' in value) || value['wbStatus'] === undefined)
         return false;
     return true;
 }
@@ -28,10 +34,10 @@ export function InStorePickupApiOrderStatusV2FromJSONTyped(json, ignoreDiscrimin
         return json;
     }
     return {
-        'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiOrdersErrorResponseFromJSON)),
+        'errors': (json['errors'].map(ApiOrdersErrorResponseFromJSON)),
         'orderId': json['orderId'],
-        'supplierStatus': json['supplierStatus'] == null ? undefined : json['supplierStatus'],
-        'wbStatus': json['wbStatus'] == null ? undefined : json['wbStatus'],
+        'supplierStatus': json['supplierStatus'],
+        'wbStatus': json['wbStatus'],
     };
 }
 export function InStorePickupApiOrderStatusV2ToJSON(value) {
@@ -39,7 +45,7 @@ export function InStorePickupApiOrderStatusV2ToJSON(value) {
         return value;
     }
     return {
-        'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiOrdersErrorResponseToJSON)),
+        'errors': (value['errors'].map(ApiOrdersErrorResponseToJSON)),
         'orderId': value['orderId'],
         'supplierStatus': value['supplierStatus'],
         'wbStatus': value['wbStatus'],

@@ -21,6 +21,8 @@ exports.InStorePickupApiErrorToJSON = InStorePickupApiErrorToJSON;
  * Check if a given object implements the InStorePickupApiError interface.
  */
 function instanceOfInStorePickupApiError(value) {
+    if (!('code' in value) || value['code'] === undefined)
+        return false;
     return true;
 }
 function InStorePickupApiErrorFromJSON(json) {
@@ -31,7 +33,7 @@ function InStorePickupApiErrorFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'code': json['code'] == null ? undefined : json['code'],
+        'code': json['code'],
         'data': json['data'] == null ? undefined : json['data'],
         'message': json['message'] == null ? undefined : json['message'],
     };

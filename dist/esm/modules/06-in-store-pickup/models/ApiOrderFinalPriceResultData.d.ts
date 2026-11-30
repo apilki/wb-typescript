@@ -19,50 +19,50 @@
  *   - [Получить информацию о завершенных сборочных заданиях](/docs/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrders)
  *
  * @export
- * @interface InStorePickupApiOrderFinalPriceResultData
+ * @interface ApiOrderFinalPriceResultData
  */
-export interface InStorePickupApiOrderFinalPriceResultData {
+export interface ApiOrderFinalPriceResultData {
     /**
      * Цена продавца в валюте продажи без учёта скидок, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     originalPrice?: number;
     /**
      * Цена продавца в валюте страны продавца без учёта скидок, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     convertedOriginalPrice?: number;
     /**
      * Сумма к оплате покупателем в валюте продажи с учетом всех скидок и кэшбека, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     originalFinalPrice?: number;
     /**
      * Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок и кэшбека, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     convertedOriginalFinalPrice?: number;
     /**
      * Код валюты продажи
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     currencyCode?: number;
     /**
      * Код валюты страны продавца
      * @type {number}
-     * @memberof InStorePickupApiOrderFinalPriceResultData
+     * @memberof ApiOrderFinalPriceResultData
      */
     convertedCurrencyCode?: number;
 }
 /**
- * Check if a given object implements the InStorePickupApiOrderFinalPriceResultData interface.
+ * Check if a given object implements the ApiOrderFinalPriceResultData interface.
  */
-export declare function instanceOfInStorePickupApiOrderFinalPriceResultData(value: object): value is InStorePickupApiOrderFinalPriceResultData;
-export declare function InStorePickupApiOrderFinalPriceResultDataFromJSON(json: any): InStorePickupApiOrderFinalPriceResultData;
-export declare function InStorePickupApiOrderFinalPriceResultDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): InStorePickupApiOrderFinalPriceResultData;
-export declare function InStorePickupApiOrderFinalPriceResultDataToJSON(value?: InStorePickupApiOrderFinalPriceResultData | null): any;
+export declare function instanceOfApiOrderFinalPriceResultData(value: object): value is ApiOrderFinalPriceResultData;
+export declare function ApiOrderFinalPriceResultDataFromJSON(json: any): ApiOrderFinalPriceResultData;
+export declare function ApiOrderFinalPriceResultDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiOrderFinalPriceResultData;
+export declare function ApiOrderFinalPriceResultDataToJSON(value?: ApiOrderFinalPriceResultData | null): any;

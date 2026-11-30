@@ -17,6 +17,8 @@
 export function instanceOfInStorePickupApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner(value) {
     if (!('key' in value) || value['key'] === undefined)
         return false;
+    if (!('value' in value) || value['value'] === undefined)
+        return false;
     if (!('decision' in value) || value['decision'] === undefined)
         return false;
     return true;
@@ -30,7 +32,7 @@ export function InStorePickupApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsI
     }
     return {
         'key': json['key'],
-        'value': json['value'] == null ? undefined : json['value'],
+        'value': json['value'],
         'decision': json['decision'],
     };
 }

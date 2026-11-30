@@ -9,30 +9,30 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { DbsApiOrderFinalPriceResult } from './DbsApiOrderFinalPriceResult';
+import type { ApiOrderFinalPriceResult } from './ApiOrderFinalPriceResult';
 /**
  *
  * @export
- * @interface DbsApiOrdersFinalPriceResponse
+ * @interface ApiOrdersFinalPriceResponse
  */
-export interface DbsApiOrdersFinalPriceResponse {
+export interface ApiOrdersFinalPriceResponse {
     /**
      * Уникальный ID запроса
      * @type {string}
-     * @memberof DbsApiOrdersFinalPriceResponse
+     * @memberof ApiOrdersFinalPriceResponse
      */
     requestId: string;
     /**
      *
-     * @type {Array<DbsApiOrderFinalPriceResult>}
-     * @memberof DbsApiOrdersFinalPriceResponse
+     * @type {Array<ApiOrderFinalPriceResult>}
+     * @memberof ApiOrdersFinalPriceResponse
      */
-    results: Array<DbsApiOrderFinalPriceResult>;
+    results: Array<ApiOrderFinalPriceResult>;
 }
 /**
- * Check if a given object implements the DbsApiOrdersFinalPriceResponse interface.
+ * Check if a given object implements the ApiOrdersFinalPriceResponse interface.
  */
-export declare function instanceOfDbsApiOrdersFinalPriceResponse(value: object): value is DbsApiOrdersFinalPriceResponse;
-export declare function DbsApiOrdersFinalPriceResponseFromJSON(json: any): DbsApiOrdersFinalPriceResponse;
-export declare function DbsApiOrdersFinalPriceResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DbsApiOrdersFinalPriceResponse;
-export declare function DbsApiOrdersFinalPriceResponseToJSON(value?: DbsApiOrdersFinalPriceResponse | null): any;
+export declare function instanceOfApiOrdersFinalPriceResponse(value: object): value is ApiOrdersFinalPriceResponse;
+export declare function ApiOrdersFinalPriceResponseFromJSON(json: any): ApiOrdersFinalPriceResponse;
+export declare function ApiOrdersFinalPriceResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiOrdersFinalPriceResponse;
+export declare function ApiOrdersFinalPriceResponseToJSON(value?: ApiOrdersFinalPriceResponse | null): any;

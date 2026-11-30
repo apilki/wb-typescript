@@ -31,6 +31,52 @@ exports.ApiNewOrderCargoTypeEnum = {
  * Check if a given object implements the ApiNewOrder interface.
  */
 function instanceOfApiNewOrder(value) {
+    if (!('ddate' in value) || value['ddate'] === undefined)
+        return false;
+    if (!('salePrice' in value) || value['salePrice'] === undefined)
+        return false;
+    if (!('requiredMeta' in value) || value['requiredMeta'] === undefined)
+        return false;
+    if (!('article' in value) || value['article'] === undefined)
+        return false;
+    if (!('rid' in value) || value['rid'] === undefined)
+        return false;
+    if (!('createdAt' in value) || value['createdAt'] === undefined)
+        return false;
+    if (!('warehouseAddress' in value) || value['warehouseAddress'] === undefined)
+        return false;
+    if (!('orderCode' in value) || value['orderCode'] === undefined)
+        return false;
+    if (!('payMode' in value) || value['payMode'] === undefined)
+        return false;
+    if (!('skus' in value) || value['skus'] === undefined)
+        return false;
+    if (!('id' in value) || value['id'] === undefined)
+        return false;
+    if (!('warehouseId' in value) || value['warehouseId'] === undefined)
+        return false;
+    if (!('nmId' in value) || value['nmId'] === undefined)
+        return false;
+    if (!('chrtId' in value) || value['chrtId'] === undefined)
+        return false;
+    if (!('price' in value) || value['price'] === undefined)
+        return false;
+    if (!('finalPrice' in value) || value['finalPrice'] === undefined)
+        return false;
+    if (!('convertedPrice' in value) || value['convertedPrice'] === undefined)
+        return false;
+    if (!('convertedFinalPrice' in value) || value['convertedFinalPrice'] === undefined)
+        return false;
+    if (!('currencyCode' in value) || value['currencyCode'] === undefined)
+        return false;
+    if (!('convertedCurrencyCode' in value) || value['convertedCurrencyCode'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
+        return false;
+    if (!('isZeroOrder' in value) || value['isZeroOrder'] === undefined)
+        return false;
+    if (!('options' in value) || value['options'] === undefined)
+        return false;
     return true;
 }
 function ApiNewOrderFromJSON(json) {
@@ -41,30 +87,30 @@ function ApiNewOrderFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'ddate': json['ddate'] == null ? undefined : json['ddate'],
-        'salePrice': json['salePrice'] == null ? undefined : json['salePrice'],
-        'requiredMeta': json['requiredMeta'] == null ? undefined : json['requiredMeta'],
-        'article': json['article'] == null ? undefined : json['article'],
-        'rid': json['rid'] == null ? undefined : json['rid'],
-        'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
-        'warehouseAddress': json['warehouseAddress'] == null ? undefined : json['warehouseAddress'],
-        'orderCode': json['orderCode'] == null ? undefined : json['orderCode'],
-        'payMode': json['payMode'] == null ? undefined : json['payMode'],
-        'skus': json['skus'] == null ? undefined : json['skus'],
-        'id': json['id'] == null ? undefined : json['id'],
-        'warehouseId': json['warehouseId'] == null ? undefined : json['warehouseId'],
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'chrtId': json['chrtId'] == null ? undefined : json['chrtId'],
-        'price': json['price'] == null ? undefined : json['price'],
-        'finalPrice': json['finalPrice'] == null ? undefined : json['finalPrice'],
-        'convertedPrice': json['convertedPrice'] == null ? undefined : json['convertedPrice'],
-        'convertedFinalPrice': json['convertedFinalPrice'] == null ? undefined : json['convertedFinalPrice'],
-        'currencyCode': json['currencyCode'] == null ? undefined : json['currencyCode'],
-        'convertedCurrencyCode': json['convertedCurrencyCode'] == null ? undefined : json['convertedCurrencyCode'],
-        'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
-        'isZeroOrder': json['isZeroOrder'] == null ? undefined : json['isZeroOrder'],
+        'ddate': json['ddate'],
+        'salePrice': json['salePrice'],
+        'requiredMeta': json['requiredMeta'],
+        'article': json['article'],
+        'rid': json['rid'],
+        'createdAt': (new Date(json['createdAt'])),
+        'warehouseAddress': json['warehouseAddress'],
+        'orderCode': json['orderCode'],
+        'payMode': json['payMode'],
+        'skus': json['skus'],
+        'id': json['id'],
+        'warehouseId': json['warehouseId'],
+        'nmId': json['nmId'],
+        'chrtId': json['chrtId'],
+        'price': json['price'],
+        'finalPrice': json['finalPrice'],
+        'convertedPrice': json['convertedPrice'],
+        'convertedFinalPrice': json['convertedFinalPrice'],
+        'currencyCode': json['currencyCode'],
+        'convertedCurrencyCode': json['convertedCurrencyCode'],
+        'cargoType': json['cargoType'],
+        'isZeroOrder': json['isZeroOrder'],
         'tireService': json['tireService'] == null ? undefined : json['tireService'],
-        'options': json['options'] == null ? undefined : (0, ApiNewOrderOptions_1.ApiNewOrderOptionsFromJSON)(json['options']),
+        'options': (0, ApiNewOrderOptions_1.ApiNewOrderOptionsFromJSON)(json['options']),
     };
 }
 function ApiNewOrderToJSON(value) {
@@ -77,7 +123,7 @@ function ApiNewOrderToJSON(value) {
         'requiredMeta': value['requiredMeta'],
         'article': value['article'],
         'rid': value['rid'],
-        'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
+        'createdAt': ((value['createdAt']).toISOString()),
         'warehouseAddress': value['warehouseAddress'],
         'orderCode': value['orderCode'],
         'payMode': value['payMode'],

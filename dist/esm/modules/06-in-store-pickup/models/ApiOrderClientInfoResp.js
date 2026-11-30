@@ -16,6 +16,8 @@ import { ApiOrderClientInfoFromJSON, ApiOrderClientInfoToJSON, } from './ApiOrde
  * Check if a given object implements the ApiOrderClientInfoResp interface.
  */
 export function instanceOfApiOrderClientInfoResp(value) {
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 export function ApiOrderClientInfoRespFromJSON(json) {
@@ -26,7 +28,7 @@ export function ApiOrderClientInfoRespFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(ApiOrderClientInfoFromJSON)),
+        'orders': (json['orders'].map(ApiOrderClientInfoFromJSON)),
     };
 }
 export function ApiOrderClientInfoRespToJSON(value) {
@@ -34,6 +36,6 @@ export function ApiOrderClientInfoRespToJSON(value) {
         return value;
     }
     return {
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(ApiOrderClientInfoToJSON)),
+        'orders': (value['orders'].map(ApiOrderClientInfoToJSON)),
     };
 }

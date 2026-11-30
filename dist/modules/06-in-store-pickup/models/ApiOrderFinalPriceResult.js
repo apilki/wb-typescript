@@ -13,41 +13,43 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfInStorePickupApiOrderFinalPriceResult = instanceOfInStorePickupApiOrderFinalPriceResult;
-exports.InStorePickupApiOrderFinalPriceResultFromJSON = InStorePickupApiOrderFinalPriceResultFromJSON;
-exports.InStorePickupApiOrderFinalPriceResultFromJSONTyped = InStorePickupApiOrderFinalPriceResultFromJSONTyped;
-exports.InStorePickupApiOrderFinalPriceResultToJSON = InStorePickupApiOrderFinalPriceResultToJSON;
+exports.instanceOfApiOrderFinalPriceResult = instanceOfApiOrderFinalPriceResult;
+exports.ApiOrderFinalPriceResultFromJSON = ApiOrderFinalPriceResultFromJSON;
+exports.ApiOrderFinalPriceResultFromJSONTyped = ApiOrderFinalPriceResultFromJSONTyped;
+exports.ApiOrderFinalPriceResultToJSON = ApiOrderFinalPriceResultToJSON;
 const ApiBatchErrorFinalPriceResponse_1 = require("./ApiBatchErrorFinalPriceResponse");
-const InStorePickupApiOrderFinalPriceResultData_1 = require("./InStorePickupApiOrderFinalPriceResultData");
+const ApiOrderFinalPriceResultData_1 = require("./ApiOrderFinalPriceResultData");
 /**
- * Check if a given object implements the InStorePickupApiOrderFinalPriceResult interface.
+ * Check if a given object implements the ApiOrderFinalPriceResult interface.
  */
-function instanceOfInStorePickupApiOrderFinalPriceResult(value) {
+function instanceOfApiOrderFinalPriceResult(value) {
     if (!('orderId' in value) || value['orderId'] === undefined)
+        return false;
+    if (!('isError' in value) || value['isError'] === undefined)
         return false;
     return true;
 }
-function InStorePickupApiOrderFinalPriceResultFromJSON(json) {
-    return InStorePickupApiOrderFinalPriceResultFromJSONTyped(json, false);
+function ApiOrderFinalPriceResultFromJSON(json) {
+    return ApiOrderFinalPriceResultFromJSONTyped(json, false);
 }
-function InStorePickupApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
+function ApiOrderFinalPriceResultFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
     return {
         'orderId': json['orderId'],
-        'data': json['data'] == null ? undefined : (0, InStorePickupApiOrderFinalPriceResultData_1.InStorePickupApiOrderFinalPriceResultDataFromJSON)(json['data']),
+        'data': json['data'] == null ? undefined : (0, ApiOrderFinalPriceResultData_1.ApiOrderFinalPriceResultDataFromJSON)(json['data']),
         'errors': json['errors'] == null ? undefined : (json['errors'].map(ApiBatchErrorFinalPriceResponse_1.ApiBatchErrorFinalPriceResponseFromJSON)),
-        'isError': json['isError'] == null ? undefined : json['isError'],
+        'isError': json['isError'],
     };
 }
-function InStorePickupApiOrderFinalPriceResultToJSON(value) {
+function ApiOrderFinalPriceResultToJSON(value) {
     if (value == null) {
         return value;
     }
     return {
         'orderId': value['orderId'],
-        'data': (0, InStorePickupApiOrderFinalPriceResultData_1.InStorePickupApiOrderFinalPriceResultDataToJSON)(value['data']),
+        'data': (0, ApiOrderFinalPriceResultData_1.ApiOrderFinalPriceResultDataToJSON)(value['data']),
         'errors': value['errors'] == null ? undefined : (value['errors'].map(ApiBatchErrorFinalPriceResponse_1.ApiBatchErrorFinalPriceResponseToJSON)),
         'isError': value['isError'],
     };

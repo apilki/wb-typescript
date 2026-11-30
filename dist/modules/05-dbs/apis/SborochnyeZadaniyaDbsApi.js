@@ -238,7 +238,7 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: (0, index_1.DbsOrdersRequestAPIToJSON)(requestParameters['dbsOrdersRequestAPI']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DbsApiOrdersFinalPriceResponseFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ApiOrdersFinalPriceResponseFromJSON)(jsonValue));
     }
     /**
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>

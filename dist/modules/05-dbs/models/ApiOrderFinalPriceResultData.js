@@ -1,3 +1,4 @@
+"use strict";
 /* tslint:disable */
 /* eslint-disable */
 /**
@@ -11,16 +12,21 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.instanceOfApiOrderFinalPriceResultData = instanceOfApiOrderFinalPriceResultData;
+exports.ApiOrderFinalPriceResultDataFromJSON = ApiOrderFinalPriceResultDataFromJSON;
+exports.ApiOrderFinalPriceResultDataFromJSONTyped = ApiOrderFinalPriceResultDataFromJSONTyped;
+exports.ApiOrderFinalPriceResultDataToJSON = ApiOrderFinalPriceResultDataToJSON;
 /**
- * Check if a given object implements the DbsApiOrderFinalPriceResultData interface.
+ * Check if a given object implements the ApiOrderFinalPriceResultData interface.
  */
-export function instanceOfDbsApiOrderFinalPriceResultData(value) {
+function instanceOfApiOrderFinalPriceResultData(value) {
     return true;
 }
-export function DbsApiOrderFinalPriceResultDataFromJSON(json) {
-    return DbsApiOrderFinalPriceResultDataFromJSONTyped(json, false);
+function ApiOrderFinalPriceResultDataFromJSON(json) {
+    return ApiOrderFinalPriceResultDataFromJSONTyped(json, false);
 }
-export function DbsApiOrderFinalPriceResultDataFromJSONTyped(json, ignoreDiscriminator) {
+function ApiOrderFinalPriceResultDataFromJSONTyped(json, ignoreDiscriminator) {
     if (json == null) {
         return json;
     }
@@ -33,7 +39,7 @@ export function DbsApiOrderFinalPriceResultDataFromJSONTyped(json, ignoreDiscrim
         'convertedCurrencyCode': json['convertedCurrencyCode'] == null ? undefined : json['convertedCurrencyCode'],
     };
 }
-export function DbsApiOrderFinalPriceResultDataToJSON(value) {
+function ApiOrderFinalPriceResultDataToJSON(value) {
     if (value == null) {
         return value;
     }

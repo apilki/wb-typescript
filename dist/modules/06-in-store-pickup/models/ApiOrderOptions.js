@@ -21,6 +21,8 @@ exports.ApiOrderOptionsToJSON = ApiOrderOptionsToJSON;
  * Check if a given object implements the ApiOrderOptions interface.
  */
 function instanceOfApiOrderOptions(value) {
+    if (!('isB2b' in value) || value['isB2b'] === undefined)
+        return false;
     return true;
 }
 function ApiOrderOptionsFromJSON(json) {
@@ -31,7 +33,7 @@ function ApiOrderOptionsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'isB2b': json['isB2b'] == null ? undefined : json['isB2b'],
+        'isB2b': json['isB2b'],
     };
 }
 function ApiOrderOptionsToJSON(value) {

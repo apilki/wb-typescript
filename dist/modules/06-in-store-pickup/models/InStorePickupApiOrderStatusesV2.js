@@ -22,6 +22,8 @@ const InStorePickupApiOrderStatusV2_1 = require("./InStorePickupApiOrderStatusV2
  * Check if a given object implements the InStorePickupApiOrderStatusesV2 interface.
  */
 function instanceOfInStorePickupApiOrderStatusesV2(value) {
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 function InStorePickupApiOrderStatusesV2FromJSON(json) {
@@ -32,7 +34,7 @@ function InStorePickupApiOrderStatusesV2FromJSONTyped(json, ignoreDiscriminator)
         return json;
     }
     return {
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(InStorePickupApiOrderStatusV2_1.InStorePickupApiOrderStatusV2FromJSON)),
+        'orders': (json['orders'].map(InStorePickupApiOrderStatusV2_1.InStorePickupApiOrderStatusV2FromJSON)),
     };
 }
 function InStorePickupApiOrderStatusesV2ToJSON(value) {
@@ -40,6 +42,6 @@ function InStorePickupApiOrderStatusesV2ToJSON(value) {
         return value;
     }
     return {
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(InStorePickupApiOrderStatusV2_1.InStorePickupApiOrderStatusV2ToJSON)),
+        'orders': (value['orders'].map(InStorePickupApiOrderStatusV2_1.InStorePickupApiOrderStatusV2ToJSON)),
     };
 }

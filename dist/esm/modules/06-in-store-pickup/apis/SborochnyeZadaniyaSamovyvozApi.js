@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { ApiCheckIdentityRequestToJSON, ApiCheckedIdentityFromJSON, ApiMetaDetailsResponseFromJSON, ApiNewOrdersFromJSON, ApiOrderClientInfoRespFromJSON, ApiOrdersFromJSON, ApiOrdersRequestToJSON, ApiOrdersRequestV2ToJSON, InStorePickupApiOrderStatusesV2FromJSON, InStorePickupApiOrdersFinalPriceResponseFromJSON, InStorePickupApiStatusSetResponsesFromJSON, } from '../models/index';
+import { ApiCheckIdentityRequestToJSON, ApiCheckedIdentityFromJSON, ApiMetaDetailsResponseFromJSON, ApiNewOrdersFromJSON, ApiOrderClientInfoRespFromJSON, ApiOrdersFromJSON, ApiOrdersFinalPriceResponseFromJSON, ApiOrdersRequestToJSON, ApiOrdersRequestV2ToJSON, InStorePickupApiOrderStatusesV2FromJSON, InStorePickupApiStatusSetResponsesFromJSON, } from '../models/index';
 /**
  *
  */
@@ -173,7 +173,7 @@ export class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             query: queryParameters,
             body: ApiOrdersRequestToJSON(requestParameters['apiOrdersRequest']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => InStorePickupApiOrdersFinalPriceResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiOrdersFinalPriceResponseFromJSON(jsonValue));
     }
     /**
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий Самовывоз</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  </div>

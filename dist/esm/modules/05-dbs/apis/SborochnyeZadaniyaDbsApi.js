@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { ApiB2bClientInfoResponsesFromJSON, ApiOrderGroupInnerFromJSON, ApiOrderGroupsRequestToJSON, ApiOrdersCodeRequestToJSON, ApiOrdersRequestV2ToJSON, ApiStatusSetDeliverResponsesFromJSON, DbsApiOrderStatusesV2FromJSON, DbsApiOrdersFinalPriceResponseFromJSON, DbsApiStatusSetResponsesFromJSON, DbsDeliveryDatesInfoRespFromJSON, DbsOnlyClientInfoRespFromJSON, DbsOrdersRequestAPIToJSON, DeliveryDatesRequestToJSON, GetV3DbsOrdersNewResponse200FromJSON, GetV3DbsOrdersResponse200FromJSON, PostV3DbsOrdersStatusReceiveResponse200FromJSON, PostV3DbsOrdersStickersRequestToJSON, PostV3DbsOrdersStickersResponse200FromJSON, } from '../models/index';
+import { ApiB2bClientInfoResponsesFromJSON, ApiOrderGroupInnerFromJSON, ApiOrderGroupsRequestToJSON, ApiOrdersCodeRequestToJSON, ApiOrdersFinalPriceResponseFromJSON, ApiOrdersRequestV2ToJSON, ApiStatusSetDeliverResponsesFromJSON, DbsApiOrderStatusesV2FromJSON, DbsApiStatusSetResponsesFromJSON, DbsDeliveryDatesInfoRespFromJSON, DbsOnlyClientInfoRespFromJSON, DbsOrdersRequestAPIToJSON, DeliveryDatesRequestToJSON, GetV3DbsOrdersNewResponse200FromJSON, GetV3DbsOrdersResponse200FromJSON, PostV3DbsOrdersStatusReceiveResponse200FromJSON, PostV3DbsOrdersStickersRequestToJSON, PostV3DbsOrdersStickersResponse200FromJSON, } from '../models/index';
 /**
  *
  */
@@ -235,7 +235,7 @@ export class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: DbsOrdersRequestAPIToJSON(requestParameters['dbsOrdersRequestAPI']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => DbsApiOrdersFinalPriceResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiOrdersFinalPriceResponseFromJSON(jsonValue));
     }
     /**
      * Метод возвращает:   - цены продавца без учёта скидок   - суммы к оплате покупателем с учетом всех скидок и кэшбека  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>

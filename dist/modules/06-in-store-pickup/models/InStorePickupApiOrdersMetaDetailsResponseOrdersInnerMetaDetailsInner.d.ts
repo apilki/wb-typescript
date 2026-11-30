@@ -33,7 +33,7 @@ export interface InStorePickupApiOrdersMetaDetailsResponseOrdersInnerMetaDetails
      * @type {string}
      * @memberof InStorePickupApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner
      */
-    value?: string | null;
+    value: string | null;
     /**
      * Статусы проверки идентификатора маркировки. <br>
      * - `imei`

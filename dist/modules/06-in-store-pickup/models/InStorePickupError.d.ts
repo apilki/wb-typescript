@@ -20,13 +20,13 @@ export interface InStorePickupError {
      * @type {string}
      * @memberof InStorePickupError
      */
-    code?: string;
+    code: string;
     /**
      * Описание ошибки
      * @type {string}
      * @memberof InStorePickupError
      */
-    message?: string;
+    message: string;
     /**
      * Дополнительные данные, обогащающие ошибку
      * @type {object}

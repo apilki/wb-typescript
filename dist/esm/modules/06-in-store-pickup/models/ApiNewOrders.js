@@ -16,6 +16,8 @@ import { ApiNewOrderFromJSON, ApiNewOrderToJSON, } from './ApiNewOrder';
  * Check if a given object implements the ApiNewOrders interface.
  */
 export function instanceOfApiNewOrders(value) {
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 export function ApiNewOrdersFromJSON(json) {
@@ -26,7 +28,7 @@ export function ApiNewOrdersFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'orders': json['orders'] == null ? undefined : (json['orders'].map(ApiNewOrderFromJSON)),
+        'orders': (json['orders'].map(ApiNewOrderFromJSON)),
     };
 }
 export function ApiNewOrdersToJSON(value) {
@@ -34,6 +36,6 @@ export function ApiNewOrdersToJSON(value) {
         return value;
     }
     return {
-        'orders': value['orders'] == null ? undefined : (value['orders'].map(ApiNewOrderToJSON)),
+        'orders': (value['orders'].map(ApiNewOrderToJSON)),
     };
 }

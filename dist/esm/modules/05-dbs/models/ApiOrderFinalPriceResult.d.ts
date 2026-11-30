@@ -10,42 +10,42 @@
  * Do not edit the class manually.
  */
 import type { ApiBatchErrorFinalPriceResponse } from './ApiBatchErrorFinalPriceResponse';
-import type { DbsApiOrderFinalPriceResultData } from './DbsApiOrderFinalPriceResultData';
+import type { ApiOrderFinalPriceResultData } from './ApiOrderFinalPriceResultData';
 /**
  *
  * @export
- * @interface DbsApiOrderFinalPriceResult
+ * @interface ApiOrderFinalPriceResult
  */
-export interface DbsApiOrderFinalPriceResult {
+export interface ApiOrderFinalPriceResult {
     /**
      * ID сборочного задания
      * @type {number}
-     * @memberof DbsApiOrderFinalPriceResult
+     * @memberof ApiOrderFinalPriceResult
      */
     orderId: number;
     /**
      *
-     * @type {DbsApiOrderFinalPriceResultData}
-     * @memberof DbsApiOrderFinalPriceResult
+     * @type {ApiOrderFinalPriceResultData}
+     * @memberof ApiOrderFinalPriceResult
      */
-    data?: DbsApiOrderFinalPriceResultData;
+    data?: ApiOrderFinalPriceResultData;
     /**
      * Детали ошибки
      * @type {Array<ApiBatchErrorFinalPriceResponse>}
-     * @memberof DbsApiOrderFinalPriceResult
+     * @memberof ApiOrderFinalPriceResult
      */
     errors?: Array<ApiBatchErrorFinalPriceResponse>;
     /**
      * Есть ли ошибки
      * @type {boolean}
-     * @memberof DbsApiOrderFinalPriceResult
+     * @memberof ApiOrderFinalPriceResult
      */
     isError: boolean;
 }
 /**
- * Check if a given object implements the DbsApiOrderFinalPriceResult interface.
+ * Check if a given object implements the ApiOrderFinalPriceResult interface.
  */
-export declare function instanceOfDbsApiOrderFinalPriceResult(value: object): value is DbsApiOrderFinalPriceResult;
-export declare function DbsApiOrderFinalPriceResultFromJSON(json: any): DbsApiOrderFinalPriceResult;
-export declare function DbsApiOrderFinalPriceResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): DbsApiOrderFinalPriceResult;
-export declare function DbsApiOrderFinalPriceResultToJSON(value?: DbsApiOrderFinalPriceResult | null): any;
+export declare function instanceOfApiOrderFinalPriceResult(value: object): value is ApiOrderFinalPriceResult;
+export declare function ApiOrderFinalPriceResultFromJSON(json: any): ApiOrderFinalPriceResult;
+export declare function ApiOrderFinalPriceResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiOrderFinalPriceResult;
+export declare function ApiOrderFinalPriceResultToJSON(value?: ApiOrderFinalPriceResult | null): any;
