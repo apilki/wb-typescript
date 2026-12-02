@@ -1,6 +1,6 @@
 /**
  * Маркетинг и продвижение
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div>
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div>
  *
  * The version of the OpenAPI document: promotion
  *
@@ -20,7 +20,7 @@ export interface V0GetNormQueryStatsItemStat {
      * @type {string}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    norm_query?: string;
+    norm_query: string;
     /**
      * Количество просмотров.
      *
@@ -35,19 +35,19 @@ export interface V0GetNormQueryStatsItemStat {
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    clicks?: number;
+    clicks: number;
     /**
      * Сколько раз товар добавили в корзину
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    atbs?: number;
+    atbs: number;
     /**
      * Количество заказов
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    orders?: number;
+    orders: number;
     /**
      * Кликабельность — отношение числа кликов к количеству показов, %.
      *
@@ -62,7 +62,7 @@ export interface V0GetNormQueryStatsItemStat {
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    cpc?: number;
+    cpc: number;
     /**
      * Средняя стоимость за тысячу показов в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      *
@@ -77,26 +77,26 @@ export interface V0GetNormQueryStatsItemStat {
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    avg_pos?: number;
+    avg_pos: number;
     /**
      * Количество заказанных товаров, шт.
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    shks?: number;
+    shks: number;
     /**
      * Затраты на продвижение товаров в конкретном поисковом кластере кампании
      *
      * @type {number}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    spend?: number;
+    spend: number;
     /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      * @type {string}
      * @memberof V0GetNormQueryStatsItemStat
      */
-    currency?: string;
+    currency: string;
 }
 /**
  * Check if a given object implements the V0GetNormQueryStatsItemStat interface.

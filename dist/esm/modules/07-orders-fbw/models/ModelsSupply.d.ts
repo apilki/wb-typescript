@@ -20,7 +20,7 @@ export interface ModelsSupply {
      * @type {string}
      * @memberof ModelsSupply
      */
-    phone?: string;
+    phone: string;
     /**
      * ID поставки. Если `null`, это заказ, тогда используйте значение поля `preorderID`
      * @type {number}
@@ -32,7 +32,7 @@ export interface ModelsSupply {
      * @type {number}
      * @memberof ModelsSupply
      */
-    preorderID?: number;
+    preorderID: number;
     /**
      * Дата и время создания поставки
      * @type {string}
@@ -69,7 +69,7 @@ export interface ModelsSupply {
      * @type {number}
      * @memberof ModelsSupply
      */
-    statusID?: ModelsSupplyStatusIDEnum;
+    statusID: ModelsSupplyStatusIDEnum;
     /**
      * ID типа поставки:
      *   - `0` — Без коробов (виртуальная поставка)
@@ -80,7 +80,7 @@ export interface ModelsSupply {
      * @type {any}
      * @memberof ModelsSupply
      */
-    boxTypeID?: any | null;
+    boxTypeID: any | null;
     /**
      * Тип поставки — **Поштучная палета**:
      *   - `true` — да

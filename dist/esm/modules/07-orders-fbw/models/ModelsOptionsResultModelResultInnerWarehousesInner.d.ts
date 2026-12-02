@@ -20,7 +20,7 @@ export interface ModelsOptionsResultModelResultInnerWarehousesInner {
      * @type {number}
      * @memberof ModelsOptionsResultModelResultInnerWarehousesInner
      */
-    warehouseID?: number;
+    warehouseID: number;
     /**
      * Тип упаковки **Короб**:
      *   - `true` — доступен
@@ -29,7 +29,7 @@ export interface ModelsOptionsResultModelResultInnerWarehousesInner {
      * @type {boolean}
      * @memberof ModelsOptionsResultModelResultInnerWarehousesInner
      */
-    canBox?: boolean;
+    canBox: boolean;
     /**
      * Тип упаковки **Монопаллета**:
      *   - `true` — доступен
@@ -38,7 +38,7 @@ export interface ModelsOptionsResultModelResultInnerWarehousesInner {
      * @type {boolean}
      * @memberof ModelsOptionsResultModelResultInnerWarehousesInner
      */
-    canMonopallet?: boolean;
+    canMonopallet: boolean;
     /**
      * Тип упаковки **Суперсейф**:
      *   - `true` — доступен
@@ -47,7 +47,7 @@ export interface ModelsOptionsResultModelResultInnerWarehousesInner {
      * @type {boolean}
      * @memberof ModelsOptionsResultModelResultInnerWarehousesInner
      */
-    canSupersafe?: boolean;
+    canSupersafe: boolean;
     /**
      * Тип поставки **Поштучная палета**:
      *   - `true` — доступен
@@ -56,7 +56,7 @@ export interface ModelsOptionsResultModelResultInnerWarehousesInner {
      * @type {boolean}
      * @memberof ModelsOptionsResultModelResultInnerWarehousesInner
      */
-    isBoxOnPallet?: boolean;
+    isBoxOnPallet: boolean;
 }
 /**
  * Check if a given object implements the ModelsOptionsResultModelResultInnerWarehousesInner interface.

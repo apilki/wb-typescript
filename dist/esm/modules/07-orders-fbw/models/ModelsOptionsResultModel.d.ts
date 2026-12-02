@@ -21,7 +21,7 @@ export interface ModelsOptionsResultModel {
      * @type {Array<ModelsOptionsResultModelResultInner>}
      * @memberof ModelsOptionsResultModel
      */
-    result?: Array<ModelsOptionsResultModelResultInner>;
+    result: Array<ModelsOptionsResultModelResultInner>;
     /**
      * ID запроса при наличии ошибок
      * @type {string}

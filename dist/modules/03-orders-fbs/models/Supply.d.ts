@@ -1,6 +1,6 @@
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -20,7 +20,7 @@ export interface Supply {
      * @type {string}
      * @memberof Supply
      */
-    id?: string;
+    id: string;
     /**
      * Признак B2B-продажи:
      *   - `true` — B2B-продажа
@@ -30,7 +30,7 @@ export interface Supply {
      * @type {boolean}
      * @memberof Supply
      */
-    isB2b?: boolean | null;
+    isB2b: boolean | null;
     /**
      * Можно ли отгрузить заказ на ПВЗ:
      *   - `false` — нет
@@ -39,7 +39,7 @@ export interface Supply {
      * @type {boolean}
      * @memberof Supply
      */
-    isPickupPointDispatchAllowed?: boolean;
+    isPickupPointShipmentAllowed: boolean;
     /**
      * Флаг закрытия поставки:
      *   - `true` — закрыта
@@ -48,31 +48,31 @@ export interface Supply {
      * @type {boolean}
      * @memberof Supply
      */
-    done?: boolean;
+    done: boolean;
     /**
      * Дата создания поставки (RFC3339)
      * @type {Date}
      * @memberof Supply
      */
-    createdAt?: Date;
+    createdAt: Date;
     /**
      * Дата закрытия поставки (RFC3339)
      * @type {Date}
      * @memberof Supply
      */
-    closedAt?: Date | null;
+    closedAt: Date | null;
     /**
      * Дата сканирования поставки (RFC3339).<br>Если `"scanDt":null`, поставка не сканировалась
      * @type {Date}
      * @memberof Supply
      */
-    scanDt?: Date | null;
+    scanDt: Date | null;
     /**
      * Наименование поставки
      * @type {string}
      * @memberof Supply
      */
-    name?: string;
+    name: string;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -82,7 +82,7 @@ export interface Supply {
      * @type {number}
      * @memberof Supply
      */
-    cargoType?: SupplyCargoTypeEnum;
+    cargoType: SupplyCargoTypeEnum;
     /**
      * Тип поставки:
      *   - `0` — внутренняя поставка
@@ -92,13 +92,13 @@ export interface Supply {
      * @type {number}
      * @memberof Supply
      */
-    crossBorderType?: SupplyCrossBorderTypeEnum | null;
+    crossBorderType: SupplyCrossBorderTypeEnum | null;
     /**
      * ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан
      * @type {number}
      * @memberof Supply
      */
-    destinationOfficeId?: number | null;
+    destinationOfficeId: number | null;
     /**
      * ID рекомендуемого склада для приёмки поставки для Москвы и МО. <br>
      * Рекомендуется ближайший к покупателям склад, который определяется автоматически при передаче поставки в доставку с учётом параметров всех сборочных заданий в поставке.<br>
@@ -107,19 +107,19 @@ export interface Supply {
      * @type {number}
      * @memberof Supply
      */
-    recommendedWhId?: number;
+    recommendedWhId: number;
     /**
      * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
      * @type {string}
      * @memberof Supply
      */
-    shippingDt?: string | null;
+    shippingDt: string | null;
     /**
      * ID пункта отгрузки. Можно получить в методе получения пунктов отгрузки поставок
      * @type {number}
      * @memberof Supply
      */
-    shippingPointId?: number | null;
+    shippingPointId: number | null;
     /**
      * Способ доставки до пункта отгрузки:
      *   - `selfShipping` — доставка силами продавца
@@ -128,13 +128,13 @@ export interface Supply {
      * @type {string}
      * @memberof Supply
      */
-    shippingType?: SupplyShippingTypeEnum | null;
+    shippingType: SupplyShippingTypeEnum | null;
     /**
      * ID ЭТрН — электронной транспортной накладной
      * @type {string}
      * @memberof Supply
      */
-    waybillUuid?: string | null;
+    waybillUuid: string | null;
     /**
      * Доступен ли СПОТ для этой поставки:
      *   - `true` — да

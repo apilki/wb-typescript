@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Маркетинг и продвижение
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div>
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div>
  *
  * The version of the OpenAPI document: promotion
  *
@@ -15,6 +15,24 @@
  * Check if a given object implements the V0GetNormQueryStatsItemStat interface.
  */
 export function instanceOfV0GetNormQueryStatsItemStat(value) {
+    if (!('norm_query' in value) || value['norm_query'] === undefined)
+        return false;
+    if (!('clicks' in value) || value['clicks'] === undefined)
+        return false;
+    if (!('atbs' in value) || value['atbs'] === undefined)
+        return false;
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
+    if (!('cpc' in value) || value['cpc'] === undefined)
+        return false;
+    if (!('avg_pos' in value) || value['avg_pos'] === undefined)
+        return false;
+    if (!('shks' in value) || value['shks'] === undefined)
+        return false;
+    if (!('spend' in value) || value['spend'] === undefined)
+        return false;
+    if (!('currency' in value) || value['currency'] === undefined)
+        return false;
     return true;
 }
 export function V0GetNormQueryStatsItemStatFromJSON(json) {
@@ -25,18 +43,18 @@ export function V0GetNormQueryStatsItemStatFromJSONTyped(json, ignoreDiscriminat
         return json;
     }
     return {
-        'norm_query': json['norm_query'] == null ? undefined : json['norm_query'],
+        'norm_query': json['norm_query'],
         'views': json['views'] == null ? undefined : json['views'],
-        'clicks': json['clicks'] == null ? undefined : json['clicks'],
-        'atbs': json['atbs'] == null ? undefined : json['atbs'],
-        'orders': json['orders'] == null ? undefined : json['orders'],
+        'clicks': json['clicks'],
+        'atbs': json['atbs'],
+        'orders': json['orders'],
         'ctr': json['ctr'] == null ? undefined : json['ctr'],
-        'cpc': json['cpc'] == null ? undefined : json['cpc'],
+        'cpc': json['cpc'],
         'cpm': json['cpm'] == null ? undefined : json['cpm'],
-        'avg_pos': json['avg_pos'] == null ? undefined : json['avg_pos'],
-        'shks': json['shks'] == null ? undefined : json['shks'],
-        'spend': json['spend'] == null ? undefined : json['spend'],
-        'currency': json['currency'] == null ? undefined : json['currency'],
+        'avg_pos': json['avg_pos'],
+        'shks': json['shks'],
+        'spend': json['spend'],
+        'currency': json['currency'],
     };
 }
 export function V0GetNormQueryStatsItemStatToJSON(value) {

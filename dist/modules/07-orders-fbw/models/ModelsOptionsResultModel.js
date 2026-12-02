@@ -22,6 +22,8 @@ const ModelsOptionsResultModelResultInner_1 = require("./ModelsOptionsResultMode
  * Check if a given object implements the ModelsOptionsResultModel interface.
  */
 function instanceOfModelsOptionsResultModel(value) {
+    if (!('result' in value) || value['result'] === undefined)
+        return false;
     return true;
 }
 function ModelsOptionsResultModelFromJSON(json) {
@@ -32,7 +34,7 @@ function ModelsOptionsResultModelFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'result': json['result'] == null ? undefined : (json['result'].map(ModelsOptionsResultModelResultInner_1.ModelsOptionsResultModelResultInnerFromJSON)),
+        'result': (json['result'].map(ModelsOptionsResultModelResultInner_1.ModelsOptionsResultModelResultInnerFromJSON)),
         'requestId': json['requestId'] == null ? undefined : json['requestId'],
     };
 }
@@ -41,7 +43,7 @@ function ModelsOptionsResultModelToJSON(value) {
         return value;
     }
     return {
-        'result': value['result'] == null ? undefined : (value['result'].map(ModelsOptionsResultModelResultInner_1.ModelsOptionsResultModelResultInnerToJSON)),
+        'result': (value['result'].map(ModelsOptionsResultModelResultInner_1.ModelsOptionsResultModelResultInnerToJSON)),
         'requestId': value['requestId'],
     };
 }

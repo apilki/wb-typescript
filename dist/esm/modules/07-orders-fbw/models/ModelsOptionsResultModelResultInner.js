@@ -17,6 +17,10 @@ import { ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON, ModelsOptio
  * Check if a given object implements the ModelsOptionsResultModelResultInner interface.
  */
 export function instanceOfModelsOptionsResultModelResultInner(value) {
+    if (!('barcode' in value) || value['barcode'] === undefined)
+        return false;
+    if (!('warehouses' in value) || value['warehouses'] === undefined)
+        return false;
     return true;
 }
 export function ModelsOptionsResultModelResultInnerFromJSON(json) {
@@ -27,10 +31,10 @@ export function ModelsOptionsResultModelResultInnerFromJSONTyped(json, ignoreDis
         return json;
     }
     return {
-        'barcode': json['barcode'] == null ? undefined : json['barcode'],
+        'barcode': json['barcode'],
         'error': json['error'] == null ? undefined : ModelsOptionsResultModelResultInnerErrorFromJSON(json['error']),
         'isError': json['isError'] == null ? undefined : json['isError'],
-        'warehouses': json['warehouses'] == null ? undefined : (json['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON)),
+        'warehouses': (json['warehouses'] == null ? null : json['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON)),
     };
 }
 export function ModelsOptionsResultModelResultInnerToJSON(value) {
@@ -41,6 +45,6 @@ export function ModelsOptionsResultModelResultInnerToJSON(value) {
         'barcode': value['barcode'],
         'error': ModelsOptionsResultModelResultInnerErrorToJSON(value['error']),
         'isError': value['isError'],
-        'warehouses': value['warehouses'] == null ? undefined : (value['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInnerToJSON)),
+        'warehouses': (value['warehouses'] == null ? null : value['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInnerToJSON)),
     };
 }

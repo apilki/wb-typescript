@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -37,6 +37,38 @@ export const SupplyShippingTypeEnum = {
  * Check if a given object implements the Supply interface.
  */
 export function instanceOfSupply(value) {
+    if (!('id' in value) || value['id'] === undefined)
+        return false;
+    if (!('isB2b' in value) || value['isB2b'] === undefined)
+        return false;
+    if (!('isPickupPointShipmentAllowed' in value) || value['isPickupPointShipmentAllowed'] === undefined)
+        return false;
+    if (!('done' in value) || value['done'] === undefined)
+        return false;
+    if (!('createdAt' in value) || value['createdAt'] === undefined)
+        return false;
+    if (!('closedAt' in value) || value['closedAt'] === undefined)
+        return false;
+    if (!('scanDt' in value) || value['scanDt'] === undefined)
+        return false;
+    if (!('name' in value) || value['name'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
+        return false;
+    if (!('crossBorderType' in value) || value['crossBorderType'] === undefined)
+        return false;
+    if (!('destinationOfficeId' in value) || value['destinationOfficeId'] === undefined)
+        return false;
+    if (!('recommendedWhId' in value) || value['recommendedWhId'] === undefined)
+        return false;
+    if (!('shippingDt' in value) || value['shippingDt'] === undefined)
+        return false;
+    if (!('shippingPointId' in value) || value['shippingPointId'] === undefined)
+        return false;
+    if (!('shippingType' in value) || value['shippingType'] === undefined)
+        return false;
+    if (!('waybillUuid' in value) || value['waybillUuid'] === undefined)
+        return false;
     if (!('spotAvailable' in value) || value['spotAvailable'] === undefined)
         return false;
     return true;
@@ -49,22 +81,22 @@ export function SupplyFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'id': json['id'] == null ? undefined : json['id'],
-        'isB2b': json['isB2b'] == null ? undefined : json['isB2b'],
-        'isPickupPointDispatchAllowed': json['isPickupPointDispatchAllowed'] == null ? undefined : json['isPickupPointDispatchAllowed'],
-        'done': json['done'] == null ? undefined : json['done'],
-        'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
-        'closedAt': json['closedAt'] == null ? undefined : (new Date(json['closedAt'])),
-        'scanDt': json['scanDt'] == null ? undefined : (new Date(json['scanDt'])),
-        'name': json['name'] == null ? undefined : json['name'],
-        'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
-        'crossBorderType': json['crossBorderType'] == null ? undefined : json['crossBorderType'],
-        'destinationOfficeId': json['destinationOfficeId'] == null ? undefined : json['destinationOfficeId'],
-        'recommendedWhId': json['recommendedWhId'] == null ? undefined : json['recommendedWhId'],
-        'shippingDt': json['shippingDt'] == null ? undefined : json['shippingDt'],
-        'shippingPointId': json['shippingPointId'] == null ? undefined : json['shippingPointId'],
-        'shippingType': json['shippingType'] == null ? undefined : json['shippingType'],
-        'waybillUuid': json['waybillUuid'] == null ? undefined : json['waybillUuid'],
+        'id': json['id'],
+        'isB2b': json['isB2b'],
+        'isPickupPointShipmentAllowed': json['isPickupPointShipmentAllowed'],
+        'done': json['done'],
+        'createdAt': (new Date(json['createdAt'])),
+        'closedAt': (json['closedAt'] == null ? null : new Date(json['closedAt'])),
+        'scanDt': (json['scanDt'] == null ? null : new Date(json['scanDt'])),
+        'name': json['name'],
+        'cargoType': json['cargoType'],
+        'crossBorderType': json['crossBorderType'],
+        'destinationOfficeId': json['destinationOfficeId'],
+        'recommendedWhId': json['recommendedWhId'],
+        'shippingDt': json['shippingDt'],
+        'shippingPointId': json['shippingPointId'],
+        'shippingType': json['shippingType'],
+        'waybillUuid': json['waybillUuid'],
         'spotAvailable': json['spotAvailable'],
     };
 }
@@ -75,11 +107,11 @@ export function SupplyToJSON(value) {
     return {
         'id': value['id'],
         'isB2b': value['isB2b'],
-        'isPickupPointDispatchAllowed': value['isPickupPointDispatchAllowed'],
+        'isPickupPointShipmentAllowed': value['isPickupPointShipmentAllowed'],
         'done': value['done'],
-        'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
-        'closedAt': value['closedAt'] == null ? undefined : (value['closedAt'].toISOString()),
-        'scanDt': value['scanDt'] == null ? undefined : (value['scanDt'].toISOString()),
+        'createdAt': ((value['createdAt']).toISOString()),
+        'closedAt': (value['closedAt'] == null ? null : value['closedAt'].toISOString()),
+        'scanDt': (value['scanDt'] == null ? null : value['scanDt'].toISOString()),
         'name': value['name'],
         'cargoType': value['cargoType'],
         'crossBorderType': value['crossBorderType'],

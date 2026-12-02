@@ -20,7 +20,7 @@ export interface ModelsSupplyDetails {
      * @type {string}
      * @memberof ModelsSupplyDetails
      */
-    phone?: string;
+    phone: string;
     /**
      * ID статуса поставки:
      *   - `1` — Не запланировано
@@ -33,7 +33,7 @@ export interface ModelsSupplyDetails {
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    statusID?: ModelsSupplyDetailsStatusIDEnum;
+    statusID: ModelsSupplyDetailsStatusIDEnum;
     /**
      * ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.
      *   - `0` — Перенос остатков
@@ -56,13 +56,13 @@ export interface ModelsSupplyDetails {
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    boxTypeID?: number;
+    boxTypeID: number;
     /**
      * Дата и время создания поставки
      * @type {string}
      * @memberof ModelsSupplyDetails
      */
-    createDate?: string;
+    createDate: string;
     /**
      * Плановая дата отгрузки поставки
      * @type {string}
@@ -86,13 +86,13 @@ export interface ModelsSupplyDetails {
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    warehouseID?: number;
+    warehouseID: number;
     /**
      * Название склада, на который планируется поставка
      * @type {string}
      * @memberof ModelsSupplyDetails
      */
-    warehouseName?: string;
+    warehouseName: string;
     /**
      * ID склада, на который поставка была привезена
      * @type {number}
@@ -104,7 +104,7 @@ export interface ModelsSupplyDetails {
      * @type {string}
      * @memberof ModelsSupplyDetails
      */
-    actualWarehouseName?: string;
+    actualWarehouseName: string;
     /**
      * ID транзитного склада
      * @type {number}
@@ -116,7 +116,7 @@ export interface ModelsSupplyDetails {
      * @type {string}
      * @memberof ModelsSupplyDetails
      */
-    transitWarehouseName?: string;
+    transitWarehouseName: string;
     /**
      * Предварительная стоимость приёмки, ₽
      * @type {number}
@@ -158,31 +158,31 @@ export interface ModelsSupplyDetails {
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    quantity?: number;
+    quantity: number;
     /**
      * Поступило в продажу, шт
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    readyForSaleQuantity?: number;
+    readyForSaleQuantity: number;
     /**
      * Принято, шт
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    acceptedQuantity?: number;
+    acceptedQuantity: number;
     /**
      * Количество товара, находящегося на раскладке, шт
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    unloadingQuantity?: number;
+    unloadingQuantity: number;
     /**
      * Количество обезличенного товара, шт
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    depersonalizedQuantity?: number | null;
+    depersonalizedQuantity: number | null;
     /**
      * Расхождения между заявленным и фактическим количеством товара в поставке.
      * <br>

@@ -22,7 +22,7 @@ export interface ModelsOptionsResultModelResultInner {
      * @type {string}
      * @memberof ModelsOptionsResultModelResultInner
      */
-    barcode?: string;
+    barcode: string;
     /**
      *
      * @type {ModelsOptionsResultModelResultInnerError}
@@ -43,7 +43,7 @@ export interface ModelsOptionsResultModelResultInner {
      * @type {Array<ModelsOptionsResultModelResultInnerWarehousesInner>}
      * @memberof ModelsOptionsResultModelResultInner
      */
-    warehouses?: Array<ModelsOptionsResultModelResultInnerWarehousesInner> | null;
+    warehouses: Array<ModelsOptionsResultModelResultInnerWarehousesInner> | null;
 }
 /**
  * Check if a given object implements the ModelsOptionsResultModelResultInner interface.

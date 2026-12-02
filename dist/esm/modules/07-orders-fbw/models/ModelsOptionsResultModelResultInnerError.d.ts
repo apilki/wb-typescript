@@ -20,13 +20,13 @@ export interface ModelsOptionsResultModelResultInnerError {
      * @type {string}
      * @memberof ModelsOptionsResultModelResultInnerError
      */
-    title?: string;
+    title: string;
     /**
      * Описание ошибки
      * @type {string}
      * @memberof ModelsOptionsResultModelResultInnerError
      */
-    detail?: string;
+    detail: string;
 }
 /**
  * Check if a given object implements the ModelsOptionsResultModelResultInnerError interface.

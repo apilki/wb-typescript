@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Маркетинг и продвижение
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div>
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div>
  *
  * The version of the OpenAPI document: promotion
  *
@@ -29,6 +29,14 @@ exports.V0BidsRecommendationsCpcResponse2PaymentTypeEnum = {
  * Check if a given object implements the V0BidsRecommendationsCpcResponse2 interface.
  */
 function instanceOfV0BidsRecommendationsCpcResponse2(value) {
+    if (!('advertId' in value) || value['advertId'] === undefined)
+        return false;
+    if (!('levels' in value) || value['levels'] === undefined)
+        return false;
+    if (!('nmId' in value) || value['nmId'] === undefined)
+        return false;
+    if (!('paymentType' in value) || value['paymentType'] === undefined)
+        return false;
     return true;
 }
 function V0BidsRecommendationsCpcResponse2FromJSON(json) {
@@ -39,10 +47,10 @@ function V0BidsRecommendationsCpcResponse2FromJSONTyped(json, ignoreDiscriminato
         return json;
     }
     return {
-        'advertId': json['advertId'] == null ? undefined : json['advertId'],
-        'levels': json['levels'] == null ? undefined : (json['levels'].map(V0BidRecommendationCPCLevels_1.V0BidRecommendationCPCLevelsFromJSON)),
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'paymentType': json['paymentType'] == null ? undefined : json['paymentType'],
+        'advertId': json['advertId'],
+        'levels': (json['levels'].map(V0BidRecommendationCPCLevels_1.V0BidRecommendationCPCLevelsFromJSON)),
+        'nmId': json['nmId'],
+        'paymentType': json['paymentType'],
     };
 }
 function V0BidsRecommendationsCpcResponse2ToJSON(value) {
@@ -51,7 +59,7 @@ function V0BidsRecommendationsCpcResponse2ToJSON(value) {
     }
     return {
         'advertId': value['advertId'],
-        'levels': value['levels'] == null ? undefined : (value['levels'].map(V0BidRecommendationCPCLevels_1.V0BidRecommendationCPCLevelsToJSON)),
+        'levels': (value['levels'].map(V0BidRecommendationCPCLevels_1.V0BidRecommendationCPCLevelsToJSON)),
         'nmId': value['nmId'],
         'paymentType': value['paymentType'],
     };

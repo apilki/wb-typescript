@@ -21,6 +21,16 @@ exports.ModelsOptionsResultModelResultInnerWarehousesInnerToJSON = ModelsOptions
  * Check if a given object implements the ModelsOptionsResultModelResultInnerWarehousesInner interface.
  */
 function instanceOfModelsOptionsResultModelResultInnerWarehousesInner(value) {
+    if (!('warehouseID' in value) || value['warehouseID'] === undefined)
+        return false;
+    if (!('canBox' in value) || value['canBox'] === undefined)
+        return false;
+    if (!('canMonopallet' in value) || value['canMonopallet'] === undefined)
+        return false;
+    if (!('canSupersafe' in value) || value['canSupersafe'] === undefined)
+        return false;
+    if (!('isBoxOnPallet' in value) || value['isBoxOnPallet'] === undefined)
+        return false;
     return true;
 }
 function ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON(json) {
@@ -31,11 +41,11 @@ function ModelsOptionsResultModelResultInnerWarehousesInnerFromJSONTyped(json, i
         return json;
     }
     return {
-        'warehouseID': json['warehouseID'] == null ? undefined : json['warehouseID'],
-        'canBox': json['canBox'] == null ? undefined : json['canBox'],
-        'canMonopallet': json['canMonopallet'] == null ? undefined : json['canMonopallet'],
-        'canSupersafe': json['canSupersafe'] == null ? undefined : json['canSupersafe'],
-        'isBoxOnPallet': json['isBoxOnPallet'] == null ? undefined : json['isBoxOnPallet'],
+        'warehouseID': json['warehouseID'],
+        'canBox': json['canBox'],
+        'canMonopallet': json['canMonopallet'],
+        'canSupersafe': json['canSupersafe'],
+        'isBoxOnPallet': json['isBoxOnPallet'],
     };
 }
 function ModelsOptionsResultModelResultInnerWarehousesInnerToJSON(value) {

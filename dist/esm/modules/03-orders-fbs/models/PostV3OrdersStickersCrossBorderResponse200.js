@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -16,6 +16,8 @@ import { PostV3OrdersStickersCrossBorderResponse200StickersInnerFromJSON, PostV3
  * Check if a given object implements the PostV3OrdersStickersCrossBorderResponse200 interface.
  */
 export function instanceOfPostV3OrdersStickersCrossBorderResponse200(value) {
+    if (!('stickers' in value) || value['stickers'] === undefined)
+        return false;
     return true;
 }
 export function PostV3OrdersStickersCrossBorderResponse200FromJSON(json) {
@@ -26,7 +28,7 @@ export function PostV3OrdersStickersCrossBorderResponse200FromJSONTyped(json, ig
         return json;
     }
     return {
-        'stickers': json['stickers'] == null ? undefined : (json['stickers'].map(PostV3OrdersStickersCrossBorderResponse200StickersInnerFromJSON)),
+        'stickers': (json['stickers'].map(PostV3OrdersStickersCrossBorderResponse200StickersInnerFromJSON)),
     };
 }
 export function PostV3OrdersStickersCrossBorderResponse200ToJSON(value) {
@@ -34,6 +36,6 @@ export function PostV3OrdersStickersCrossBorderResponse200ToJSON(value) {
         return value;
     }
     return {
-        'stickers': value['stickers'] == null ? undefined : (value['stickers'].map(PostV3OrdersStickersCrossBorderResponse200StickersInnerToJSON)),
+        'stickers': (value['stickers'].map(PostV3OrdersStickersCrossBorderResponse200StickersInnerToJSON)),
     };
 }

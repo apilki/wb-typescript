@@ -20,13 +20,13 @@ export interface ModelsWarehousesResultItems {
      * @type {number}
      * @memberof ModelsWarehousesResultItems
      */
-    ID?: number;
+    ID: number;
     /**
      * Название склада
      * @type {string}
      * @memberof ModelsWarehousesResultItems
      */
-    name?: string;
+    name: string;
     /**
      * Адрес склада
      * @type {string}
@@ -47,7 +47,7 @@ export interface ModelsWarehousesResultItems {
      * @type {boolean}
      * @memberof ModelsWarehousesResultItems
      */
-    isActive?: boolean;
+    isActive: boolean;
     /**
      * Доступен ли в качестве транзитного склада:
      * - `true` — да
@@ -56,7 +56,7 @@ export interface ModelsWarehousesResultItems {
      * @type {boolean}
      * @memberof ModelsWarehousesResultItems
      */
-    isTransitActive?: boolean;
+    isTransitActive: boolean;
 }
 /**
  * Check if a given object implements the ModelsWarehousesResultItems interface.

@@ -50,6 +50,7 @@ export * from './PostV3OrdersStatusResponse200OrdersInner';
 export * from './PostV3OrdersStickersCrossBorderRequest';
 export * from './PostV3OrdersStickersCrossBorderResponse200';
 export * from './PostV3OrdersStickersCrossBorderResponse200StickersInner';
+export * from './PostV3OrdersStickersRequest';
 export * from './PostV3OrdersStickersResponse200';
 export * from './PostV3OrdersStickersResponse200StickersInner';
 export * from './PostV3PassesRequest';

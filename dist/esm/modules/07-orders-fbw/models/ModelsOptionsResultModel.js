@@ -16,6 +16,8 @@ import { ModelsOptionsResultModelResultInnerFromJSON, ModelsOptionsResultModelRe
  * Check if a given object implements the ModelsOptionsResultModel interface.
  */
 export function instanceOfModelsOptionsResultModel(value) {
+    if (!('result' in value) || value['result'] === undefined)
+        return false;
     return true;
 }
 export function ModelsOptionsResultModelFromJSON(json) {
@@ -26,7 +28,7 @@ export function ModelsOptionsResultModelFromJSONTyped(json, ignoreDiscriminator)
         return json;
     }
     return {
-        'result': json['result'] == null ? undefined : (json['result'].map(ModelsOptionsResultModelResultInnerFromJSON)),
+        'result': (json['result'].map(ModelsOptionsResultModelResultInnerFromJSON)),
         'requestId': json['requestId'] == null ? undefined : json['requestId'],
     };
 }
@@ -35,7 +37,7 @@ export function ModelsOptionsResultModelToJSON(value) {
         return value;
     }
     return {
-        'result': value['result'] == null ? undefined : (value['result'].map(ModelsOptionsResultModelResultInnerToJSON)),
+        'result': (value['result'].map(ModelsOptionsResultModelResultInnerToJSON)),
         'requestId': value['requestId'],
     };
 }

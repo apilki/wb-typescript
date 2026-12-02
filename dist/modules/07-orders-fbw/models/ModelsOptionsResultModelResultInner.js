@@ -23,6 +23,10 @@ const ModelsOptionsResultModelResultInnerWarehousesInner_1 = require("./ModelsOp
  * Check if a given object implements the ModelsOptionsResultModelResultInner interface.
  */
 function instanceOfModelsOptionsResultModelResultInner(value) {
+    if (!('barcode' in value) || value['barcode'] === undefined)
+        return false;
+    if (!('warehouses' in value) || value['warehouses'] === undefined)
+        return false;
     return true;
 }
 function ModelsOptionsResultModelResultInnerFromJSON(json) {
@@ -33,10 +37,10 @@ function ModelsOptionsResultModelResultInnerFromJSONTyped(json, ignoreDiscrimina
         return json;
     }
     return {
-        'barcode': json['barcode'] == null ? undefined : json['barcode'],
+        'barcode': json['barcode'],
         'error': json['error'] == null ? undefined : (0, ModelsOptionsResultModelResultInnerError_1.ModelsOptionsResultModelResultInnerErrorFromJSON)(json['error']),
         'isError': json['isError'] == null ? undefined : json['isError'],
-        'warehouses': json['warehouses'] == null ? undefined : (json['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInner_1.ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON)),
+        'warehouses': (json['warehouses'] == null ? null : json['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInner_1.ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON)),
     };
 }
 function ModelsOptionsResultModelResultInnerToJSON(value) {
@@ -47,6 +51,6 @@ function ModelsOptionsResultModelResultInnerToJSON(value) {
         'barcode': value['barcode'],
         'error': (0, ModelsOptionsResultModelResultInnerError_1.ModelsOptionsResultModelResultInnerErrorToJSON)(value['error']),
         'isError': value['isError'],
-        'warehouses': value['warehouses'] == null ? undefined : (value['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInner_1.ModelsOptionsResultModelResultInnerWarehousesInnerToJSON)),
+        'warehouses': (value['warehouses'] == null ? null : value['warehouses'].map(ModelsOptionsResultModelResultInnerWarehousesInner_1.ModelsOptionsResultModelResultInnerWarehousesInnerToJSON)),
     };
 }

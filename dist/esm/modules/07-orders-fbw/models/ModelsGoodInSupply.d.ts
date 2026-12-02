@@ -20,19 +20,19 @@ export interface ModelsGoodInSupply {
      * @type {string}
      * @memberof ModelsGoodInSupply
      */
-    barcode?: string;
+    barcode: string;
     /**
      * Артикул продавца
      * @type {string}
      * @memberof ModelsGoodInSupply
      */
-    vendorCode?: string;
+    vendorCode: string;
     /**
      * Артикул WB
      * @type {number}
      * @memberof ModelsGoodInSupply
      */
-    nmID?: number;
+    nmID: number;
     /**
      * Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:
      *   - `false` — не нужен
@@ -41,7 +41,7 @@ export interface ModelsGoodInSupply {
      * @type {boolean}
      * @memberof ModelsGoodInSupply
      */
-    needKiz?: boolean;
+    needKiz: boolean;
     /**
      * Код ТНВЭД.
      * <br>
@@ -56,7 +56,7 @@ export interface ModelsGoodInSupply {
      * @type {string}
      * @memberof ModelsGoodInSupply
      */
-    techSize?: string;
+    techSize: string;
     /**
      * Цвет товара
      * @type {string}
@@ -74,25 +74,25 @@ export interface ModelsGoodInSupply {
      * @type {number}
      * @memberof ModelsGoodInSupply
      */
-    quantity?: number;
+    quantity: number;
     /**
      * Поступило в продажу, шт
      * @type {number}
      * @memberof ModelsGoodInSupply
      */
-    readyForSaleQuantity?: number | null;
+    readyForSaleQuantity: number | null;
     /**
      * Принято, шт
      * @type {number}
      * @memberof ModelsGoodInSupply
      */
-    acceptedQuantity?: number | null;
+    acceptedQuantity: number | null;
     /**
      * Количество товара на раскладке, шт
      * @type {number}
      * @memberof ModelsGoodInSupply
      */
-    unloadingQuantity?: number | null;
+    unloadingQuantity: number | null;
     /**
      * Количество товара по Акту корректировки, которое не входит в `acceptedQuantity`.<br>
      * Возвращается, если по товару есть расхождения, зафиксированные при приёмке

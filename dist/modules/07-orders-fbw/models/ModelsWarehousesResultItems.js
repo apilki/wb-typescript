@@ -21,6 +21,14 @@ exports.ModelsWarehousesResultItemsToJSON = ModelsWarehousesResultItemsToJSON;
  * Check if a given object implements the ModelsWarehousesResultItems interface.
  */
 function instanceOfModelsWarehousesResultItems(value) {
+    if (!('ID' in value) || value['ID'] === undefined)
+        return false;
+    if (!('name' in value) || value['name'] === undefined)
+        return false;
+    if (!('isActive' in value) || value['isActive'] === undefined)
+        return false;
+    if (!('isTransitActive' in value) || value['isTransitActive'] === undefined)
+        return false;
     return true;
 }
 function ModelsWarehousesResultItemsFromJSON(json) {
@@ -31,12 +39,12 @@ function ModelsWarehousesResultItemsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'ID': json['ID'] == null ? undefined : json['ID'],
-        'name': json['name'] == null ? undefined : json['name'],
+        'ID': json['ID'],
+        'name': json['name'],
         'address': json['address'] == null ? undefined : json['address'],
         'workTime': json['workTime'] == null ? undefined : json['workTime'],
-        'isActive': json['isActive'] == null ? undefined : json['isActive'],
-        'isTransitActive': json['isTransitActive'] == null ? undefined : json['isTransitActive'],
+        'isActive': json['isActive'],
+        'isTransitActive': json['isTransitActive'],
     };
 }
 function ModelsWarehousesResultItemsToJSON(value) {

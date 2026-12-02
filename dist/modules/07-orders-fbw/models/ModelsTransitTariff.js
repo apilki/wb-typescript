@@ -22,6 +22,14 @@ const ModelsVolumeTariff_1 = require("./ModelsVolumeTariff");
  * Check if a given object implements the ModelsTransitTariff interface.
  */
 function instanceOfModelsTransitTariff(value) {
+    if (!('transitWarehouseName' in value) || value['transitWarehouseName'] === undefined)
+        return false;
+    if (!('destinationWarehouseName' in value) || value['destinationWarehouseName'] === undefined)
+        return false;
+    if (!('boxTariff' in value) || value['boxTariff'] === undefined)
+        return false;
+    if (!('palletTariff' in value) || value['palletTariff'] === undefined)
+        return false;
     return true;
 }
 function ModelsTransitTariffFromJSON(json) {
@@ -32,11 +40,11 @@ function ModelsTransitTariffFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'transitWarehouseName': json['transitWarehouseName'] == null ? undefined : json['transitWarehouseName'],
-        'destinationWarehouseName': json['destinationWarehouseName'] == null ? undefined : json['destinationWarehouseName'],
+        'transitWarehouseName': json['transitWarehouseName'],
+        'destinationWarehouseName': json['destinationWarehouseName'],
         'activeFrom': json['activeFrom'] == null ? undefined : (new Date(json['activeFrom'])),
-        'boxTariff': json['boxTariff'] == null ? undefined : (json['boxTariff'].map(ModelsVolumeTariff_1.ModelsVolumeTariffFromJSON)),
-        'palletTariff': json['palletTariff'] == null ? undefined : json['palletTariff'],
+        'boxTariff': (json['boxTariff'] == null ? null : json['boxTariff'].map(ModelsVolumeTariff_1.ModelsVolumeTariffFromJSON)),
+        'palletTariff': json['palletTariff'],
     };
 }
 function ModelsTransitTariffToJSON(value) {
@@ -47,7 +55,7 @@ function ModelsTransitTariffToJSON(value) {
         'transitWarehouseName': value['transitWarehouseName'],
         'destinationWarehouseName': value['destinationWarehouseName'],
         'activeFrom': value['activeFrom'] == null ? undefined : ((value['activeFrom']).toISOString()),
-        'boxTariff': value['boxTariff'] == null ? undefined : (value['boxTariff'].map(ModelsVolumeTariff_1.ModelsVolumeTariffToJSON)),
+        'boxTariff': (value['boxTariff'] == null ? null : value['boxTariff'].map(ModelsVolumeTariff_1.ModelsVolumeTariffToJSON)),
         'palletTariff': value['palletTariff'],
     };
 }

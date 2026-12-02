@@ -26,6 +26,14 @@ export const ModelsSupplyStatusIDEnum = {
  * Check if a given object implements the ModelsSupply interface.
  */
 export function instanceOfModelsSupply(value) {
+    if (!('phone' in value) || value['phone'] === undefined)
+        return false;
+    if (!('preorderID' in value) || value['preorderID'] === undefined)
+        return false;
+    if (!('statusID' in value) || value['statusID'] === undefined)
+        return false;
+    if (!('boxTypeID' in value) || value['boxTypeID'] === undefined)
+        return false;
     return true;
 }
 export function ModelsSupplyFromJSON(json) {
@@ -36,15 +44,15 @@ export function ModelsSupplyFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'phone': json['phone'] == null ? undefined : json['phone'],
+        'phone': json['phone'],
         'supplyID': json['supplyID'] == null ? undefined : json['supplyID'],
-        'preorderID': json['preorderID'] == null ? undefined : json['preorderID'],
+        'preorderID': json['preorderID'],
         'createDate': json['createDate'] == null ? undefined : json['createDate'],
         'supplyDate': json['supplyDate'] == null ? undefined : json['supplyDate'],
         'factDate': json['factDate'] == null ? undefined : json['factDate'],
         'updatedDate': json['updatedDate'] == null ? undefined : json['updatedDate'],
-        'statusID': json['statusID'] == null ? undefined : json['statusID'],
-        'boxTypeID': json['boxTypeID'] == null ? undefined : json['boxTypeID'],
+        'statusID': json['statusID'],
+        'boxTypeID': json['boxTypeID'],
         'isBoxOnPallet': json['isBoxOnPallet'] == null ? undefined : json['isBoxOnPallet'],
     };
 }

@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -48,6 +48,16 @@ exports.PostV3OrdersStatusResponse200OrdersInnerWbStatusEnum = {
  * Check if a given object implements the PostV3OrdersStatusResponse200OrdersInner interface.
  */
 function instanceOfPostV3OrdersStatusResponse200OrdersInner(value) {
+    if (!('id' in value) || value['id'] === undefined)
+        return false;
+    if (!('isCancellable' in value) || value['isCancellable'] === undefined)
+        return false;
+    if (!('isTransferable' in value) || value['isTransferable'] === undefined)
+        return false;
+    if (!('supplierStatus' in value) || value['supplierStatus'] === undefined)
+        return false;
+    if (!('wbStatus' in value) || value['wbStatus'] === undefined)
+        return false;
     return true;
 }
 function PostV3OrdersStatusResponse200OrdersInnerFromJSON(json) {
@@ -58,11 +68,11 @@ function PostV3OrdersStatusResponse200OrdersInnerFromJSONTyped(json, ignoreDiscr
         return json;
     }
     return {
-        'id': json['id'] == null ? undefined : json['id'],
-        'isCancellable': json['isCancellable'] == null ? undefined : json['isCancellable'],
-        'isTransferable': json['isTransferable'] == null ? undefined : json['isTransferable'],
-        'supplierStatus': json['supplierStatus'] == null ? undefined : json['supplierStatus'],
-        'wbStatus': json['wbStatus'] == null ? undefined : json['wbStatus'],
+        'id': json['id'],
+        'isCancellable': json['isCancellable'],
+        'isTransferable': json['isTransferable'],
+        'supplierStatus': json['supplierStatus'],
+        'wbStatus': json['wbStatus'],
     };
 }
 function PostV3OrdersStatusResponse200OrdersInnerToJSON(value) {

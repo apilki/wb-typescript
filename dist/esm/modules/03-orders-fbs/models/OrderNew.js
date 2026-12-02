@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -38,6 +38,66 @@ export const OrderNewCrossBorderTypeEnum = {
  * Check if a given object implements the OrderNew interface.
  */
 export function instanceOfOrderNew(value) {
+    if (!('address' in value) || value['address'] === undefined)
+        return false;
+    if (!('salePrice' in value) || value['salePrice'] === undefined)
+        return false;
+    if (!('requiredMeta' in value) || value['requiredMeta'] === undefined)
+        return false;
+    if (!('optionalMeta' in value) || value['optionalMeta'] === undefined)
+        return false;
+    if (!('deliveryType' in value) || value['deliveryType'] === undefined)
+        return false;
+    if (!('comment' in value) || value['comment'] === undefined)
+        return false;
+    if (!('scanPrice' in value) || value['scanPrice'] === undefined)
+        return false;
+    if (!('orderUid' in value) || value['orderUid'] === undefined)
+        return false;
+    if (!('article' in value) || value['article'] === undefined)
+        return false;
+    if (!('colorCode' in value) || value['colorCode'] === undefined)
+        return false;
+    if (!('rid' in value) || value['rid'] === undefined)
+        return false;
+    if (!('createdAt' in value) || value['createdAt'] === undefined)
+        return false;
+    if (!('offices' in value) || value['offices'] === undefined)
+        return false;
+    if (!('skus' in value) || value['skus'] === undefined)
+        return false;
+    if (!('id' in value) || value['id'] === undefined)
+        return false;
+    if (!('warehouseId' in value) || value['warehouseId'] === undefined)
+        return false;
+    if (!('officeId' in value) || value['officeId'] === undefined)
+        return false;
+    if (!('nmId' in value) || value['nmId'] === undefined)
+        return false;
+    if (!('chrtId' in value) || value['chrtId'] === undefined)
+        return false;
+    if (!('price' in value) || value['price'] === undefined)
+        return false;
+    if (!('finalPrice' in value) || value['finalPrice'] === undefined)
+        return false;
+    if (!('convertedPrice' in value) || value['convertedPrice'] === undefined)
+        return false;
+    if (!('convertedFinalPrice' in value) || value['convertedFinalPrice'] === undefined)
+        return false;
+    if (!('currencyCode' in value) || value['currencyCode'] === undefined)
+        return false;
+    if (!('convertedCurrencyCode' in value) || value['convertedCurrencyCode'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
+        return false;
+    if (!('crossBorderType' in value) || value['crossBorderType'] === undefined)
+        return false;
+    if (!('isZeroOrder' in value) || value['isZeroOrder'] === undefined)
+        return false;
+    if (!('isPickupPointShipmentAllowed' in value) || value['isPickupPointShipmentAllowed'] === undefined)
+        return false;
+    if (!('options' in value) || value['options'] === undefined)
+        return false;
     return true;
 }
 export function OrderNewFromJSON(json) {
@@ -48,38 +108,38 @@ export function OrderNewFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'address': json['address'] == null ? undefined : OrderNewAddressFromJSON(json['address']),
+        'address': OrderNewAddressFromJSON(json['address']),
         'ddate': json['ddate'] == null ? undefined : json['ddate'],
         'sellerDate': json['sellerDate'] == null ? undefined : json['sellerDate'],
-        'salePrice': json['salePrice'] == null ? undefined : json['salePrice'],
-        'requiredMeta': json['requiredMeta'] == null ? undefined : json['requiredMeta'],
-        'optionalMeta': json['optionalMeta'] == null ? undefined : json['optionalMeta'],
-        'deliveryType': json['deliveryType'] == null ? undefined : json['deliveryType'],
-        'comment': json['comment'] == null ? undefined : json['comment'],
-        'scanPrice': json['scanPrice'] == null ? undefined : json['scanPrice'],
-        'orderUid': json['orderUid'] == null ? undefined : json['orderUid'],
-        'article': json['article'] == null ? undefined : json['article'],
-        'colorCode': json['colorCode'] == null ? undefined : json['colorCode'],
-        'rid': json['rid'] == null ? undefined : json['rid'],
-        'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
-        'offices': json['offices'] == null ? undefined : json['offices'],
-        'skus': json['skus'] == null ? undefined : json['skus'],
-        'id': json['id'] == null ? undefined : json['id'],
-        'warehouseId': json['warehouseId'] == null ? undefined : json['warehouseId'],
-        'officeId': json['officeId'] == null ? undefined : json['officeId'],
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'chrtId': json['chrtId'] == null ? undefined : json['chrtId'],
-        'price': json['price'] == null ? undefined : json['price'],
-        'finalPrice': json['finalPrice'] == null ? undefined : json['finalPrice'],
-        'convertedPrice': json['convertedPrice'] == null ? undefined : json['convertedPrice'],
-        'convertedFinalPrice': json['convertedFinalPrice'] == null ? undefined : json['convertedFinalPrice'],
-        'currencyCode': json['currencyCode'] == null ? undefined : json['currencyCode'],
-        'convertedCurrencyCode': json['convertedCurrencyCode'] == null ? undefined : json['convertedCurrencyCode'],
-        'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
-        'crossBorderType': json['crossBorderType'] == null ? undefined : json['crossBorderType'],
-        'isZeroOrder': json['isZeroOrder'] == null ? undefined : json['isZeroOrder'],
-        'isPickupPointDispatchAllowed': json['isPickupPointDispatchAllowed'] == null ? undefined : json['isPickupPointDispatchAllowed'],
-        'options': json['options'] == null ? undefined : OrdersFbsOrderOptionsFromJSON(json['options']),
+        'salePrice': json['salePrice'],
+        'requiredMeta': json['requiredMeta'],
+        'optionalMeta': json['optionalMeta'],
+        'deliveryType': json['deliveryType'],
+        'comment': json['comment'],
+        'scanPrice': json['scanPrice'],
+        'orderUid': json['orderUid'],
+        'article': json['article'],
+        'colorCode': json['colorCode'],
+        'rid': json['rid'],
+        'createdAt': (new Date(json['createdAt'])),
+        'offices': json['offices'],
+        'skus': json['skus'],
+        'id': json['id'],
+        'warehouseId': json['warehouseId'],
+        'officeId': json['officeId'],
+        'nmId': json['nmId'],
+        'chrtId': json['chrtId'],
+        'price': json['price'],
+        'finalPrice': json['finalPrice'],
+        'convertedPrice': json['convertedPrice'],
+        'convertedFinalPrice': json['convertedFinalPrice'],
+        'currencyCode': json['currencyCode'],
+        'convertedCurrencyCode': json['convertedCurrencyCode'],
+        'cargoType': json['cargoType'],
+        'crossBorderType': json['crossBorderType'],
+        'isZeroOrder': json['isZeroOrder'],
+        'isPickupPointShipmentAllowed': json['isPickupPointShipmentAllowed'],
+        'options': OrdersFbsOrderOptionsFromJSON(json['options']),
     };
 }
 export function OrderNewToJSON(value) {
@@ -100,7 +160,7 @@ export function OrderNewToJSON(value) {
         'article': value['article'],
         'colorCode': value['colorCode'],
         'rid': value['rid'],
-        'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
+        'createdAt': ((value['createdAt']).toISOString()),
         'offices': value['offices'],
         'skus': value['skus'],
         'id': value['id'],
@@ -117,7 +177,7 @@ export function OrderNewToJSON(value) {
         'cargoType': value['cargoType'],
         'crossBorderType': value['crossBorderType'],
         'isZeroOrder': value['isZeroOrder'],
-        'isPickupPointDispatchAllowed': value['isPickupPointDispatchAllowed'],
+        'isPickupPointShipmentAllowed': value['isPickupPointShipmentAllowed'],
         'options': OrdersFbsOrderOptionsToJSON(value['options']),
     };
 }

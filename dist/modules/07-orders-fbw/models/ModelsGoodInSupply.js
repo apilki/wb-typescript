@@ -21,6 +21,24 @@ exports.ModelsGoodInSupplyToJSON = ModelsGoodInSupplyToJSON;
  * Check if a given object implements the ModelsGoodInSupply interface.
  */
 function instanceOfModelsGoodInSupply(value) {
+    if (!('barcode' in value) || value['barcode'] === undefined)
+        return false;
+    if (!('vendorCode' in value) || value['vendorCode'] === undefined)
+        return false;
+    if (!('nmID' in value) || value['nmID'] === undefined)
+        return false;
+    if (!('needKiz' in value) || value['needKiz'] === undefined)
+        return false;
+    if (!('techSize' in value) || value['techSize'] === undefined)
+        return false;
+    if (!('quantity' in value) || value['quantity'] === undefined)
+        return false;
+    if (!('readyForSaleQuantity' in value) || value['readyForSaleQuantity'] === undefined)
+        return false;
+    if (!('acceptedQuantity' in value) || value['acceptedQuantity'] === undefined)
+        return false;
+    if (!('unloadingQuantity' in value) || value['unloadingQuantity'] === undefined)
+        return false;
     return true;
 }
 function ModelsGoodInSupplyFromJSON(json) {
@@ -31,18 +49,18 @@ function ModelsGoodInSupplyFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'barcode': json['barcode'] == null ? undefined : json['barcode'],
-        'vendorCode': json['vendorCode'] == null ? undefined : json['vendorCode'],
-        'nmID': json['nmID'] == null ? undefined : json['nmID'],
-        'needKiz': json['needKiz'] == null ? undefined : json['needKiz'],
+        'barcode': json['barcode'],
+        'vendorCode': json['vendorCode'],
+        'nmID': json['nmID'],
+        'needKiz': json['needKiz'],
         'tnved': json['tnved'] == null ? undefined : json['tnved'],
-        'techSize': json['techSize'] == null ? undefined : json['techSize'],
+        'techSize': json['techSize'],
         'color': json['color'] == null ? undefined : json['color'],
         'supplierBoxAmount': json['supplierBoxAmount'] == null ? undefined : json['supplierBoxAmount'],
-        'quantity': json['quantity'] == null ? undefined : json['quantity'],
-        'readyForSaleQuantity': json['readyForSaleQuantity'] == null ? undefined : json['readyForSaleQuantity'],
-        'acceptedQuantity': json['acceptedQuantity'] == null ? undefined : json['acceptedQuantity'],
-        'unloadingQuantity': json['unloadingQuantity'] == null ? undefined : json['unloadingQuantity'],
+        'quantity': json['quantity'],
+        'readyForSaleQuantity': json['readyForSaleQuantity'],
+        'acceptedQuantity': json['acceptedQuantity'],
+        'unloadingQuantity': json['unloadingQuantity'],
         'correctedQuantity': json['correctedQuantity'] == null ? undefined : json['correctedQuantity'],
     };
 }

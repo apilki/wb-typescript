@@ -15,6 +15,12 @@
  * Check if a given object implements the ModelsVolumeTariff interface.
  */
 export function instanceOfModelsVolumeTariff(value) {
+    if (!('from' in value) || value['from'] === undefined)
+        return false;
+    if (!('to' in value) || value['to'] === undefined)
+        return false;
+    if (!('value' in value) || value['value'] === undefined)
+        return false;
     return true;
 }
 export function ModelsVolumeTariffFromJSON(json) {
@@ -25,9 +31,9 @@ export function ModelsVolumeTariffFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'from': json['from'] == null ? undefined : json['from'],
-        'to': json['to'] == null ? undefined : json['to'],
-        'value': json['value'] == null ? undefined : json['value'],
+        'from': json['from'],
+        'to': json['to'],
+        'value': json['value'],
     };
 }
 export function ModelsVolumeTariffToJSON(value) {

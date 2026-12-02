@@ -21,13 +21,13 @@ export interface ModelsTransitTariff {
      * @type {string}
      * @memberof ModelsTransitTariff
      */
-    transitWarehouseName?: string;
+    transitWarehouseName: string;
     /**
      * Склад назначения
      * @type {string}
      * @memberof ModelsTransitTariff
      */
-    destinationWarehouseName?: string;
+    destinationWarehouseName: string;
     /**
      * С какого числа доступно транзитное направление
      * @type {Date}
@@ -39,13 +39,13 @@ export interface ModelsTransitTariff {
      * @type {Array<ModelsVolumeTariff>}
      * @memberof ModelsTransitTariff
      */
-    boxTariff?: Array<ModelsVolumeTariff> | null;
+    boxTariff: Array<ModelsVolumeTariff> | null;
     /**
      * Тариф за паллету, ₽
      * @type {number}
      * @memberof ModelsTransitTariff
      */
-    palletTariff?: number;
+    palletTariff: number;
 }
 /**
  * Check if a given object implements the ModelsTransitTariff interface.

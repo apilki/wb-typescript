@@ -15,6 +15,10 @@
  * Check if a given object implements the ModelsOptionsResultModelResultInnerError interface.
  */
 export function instanceOfModelsOptionsResultModelResultInnerError(value) {
+    if (!('title' in value) || value['title'] === undefined)
+        return false;
+    if (!('detail' in value) || value['detail'] === undefined)
+        return false;
     return true;
 }
 export function ModelsOptionsResultModelResultInnerErrorFromJSON(json) {
@@ -25,8 +29,8 @@ export function ModelsOptionsResultModelResultInnerErrorFromJSONTyped(json, igno
         return json;
     }
     return {
-        'title': json['title'] == null ? undefined : json['title'],
-        'detail': json['detail'] == null ? undefined : json['detail'],
+        'title': json['title'],
+        'detail': json['detail'],
     };
 }
 export function ModelsOptionsResultModelResultInnerErrorToJSON(value) {

@@ -33,6 +33,32 @@ exports.ModelsSupplyDetailsStatusIDEnum = {
  * Check if a given object implements the ModelsSupplyDetails interface.
  */
 function instanceOfModelsSupplyDetails(value) {
+    if (!('phone' in value) || value['phone'] === undefined)
+        return false;
+    if (!('statusID' in value) || value['statusID'] === undefined)
+        return false;
+    if (!('boxTypeID' in value) || value['boxTypeID'] === undefined)
+        return false;
+    if (!('createDate' in value) || value['createDate'] === undefined)
+        return false;
+    if (!('warehouseID' in value) || value['warehouseID'] === undefined)
+        return false;
+    if (!('warehouseName' in value) || value['warehouseName'] === undefined)
+        return false;
+    if (!('actualWarehouseName' in value) || value['actualWarehouseName'] === undefined)
+        return false;
+    if (!('transitWarehouseName' in value) || value['transitWarehouseName'] === undefined)
+        return false;
+    if (!('quantity' in value) || value['quantity'] === undefined)
+        return false;
+    if (!('readyForSaleQuantity' in value) || value['readyForSaleQuantity'] === undefined)
+        return false;
+    if (!('acceptedQuantity' in value) || value['acceptedQuantity'] === undefined)
+        return false;
+    if (!('unloadingQuantity' in value) || value['unloadingQuantity'] === undefined)
+        return false;
+    if (!('depersonalizedQuantity' in value) || value['depersonalizedQuantity'] === undefined)
+        return false;
     return true;
 }
 function ModelsSupplyDetailsFromJSON(json) {
@@ -43,31 +69,31 @@ function ModelsSupplyDetailsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'phone': json['phone'] == null ? undefined : json['phone'],
-        'statusID': json['statusID'] == null ? undefined : json['statusID'],
+        'phone': json['phone'],
+        'statusID': json['statusID'],
         'virtualTypeID': json['virtualTypeID'] == null ? undefined : json['virtualTypeID'],
-        'boxTypeID': json['boxTypeID'] == null ? undefined : json['boxTypeID'],
-        'createDate': json['createDate'] == null ? undefined : json['createDate'],
+        'boxTypeID': json['boxTypeID'],
+        'createDate': json['createDate'],
         'supplyDate': json['supplyDate'] == null ? undefined : json['supplyDate'],
         'factDate': json['factDate'] == null ? undefined : json['factDate'],
         'updatedDate': json['updatedDate'] == null ? undefined : json['updatedDate'],
-        'warehouseID': json['warehouseID'] == null ? undefined : json['warehouseID'],
-        'warehouseName': json['warehouseName'] == null ? undefined : json['warehouseName'],
+        'warehouseID': json['warehouseID'],
+        'warehouseName': json['warehouseName'],
         'actualWarehouseID': json['actualWarehouseID'] == null ? undefined : json['actualWarehouseID'],
-        'actualWarehouseName': json['actualWarehouseName'] == null ? undefined : json['actualWarehouseName'],
+        'actualWarehouseName': json['actualWarehouseName'],
         'transitWarehouseID': json['transitWarehouseID'] == null ? undefined : json['transitWarehouseID'],
-        'transitWarehouseName': json['transitWarehouseName'] == null ? undefined : json['transitWarehouseName'],
+        'transitWarehouseName': json['transitWarehouseName'],
         'acceptanceCost': json['acceptanceCost'] == null ? undefined : json['acceptanceCost'],
         'paidAcceptanceCoefficient': json['paidAcceptanceCoefficient'] == null ? undefined : json['paidAcceptanceCoefficient'],
         'rejectReason': json['rejectReason'] == null ? undefined : json['rejectReason'],
         'supplierAssignName': json['supplierAssignName'] == null ? undefined : json['supplierAssignName'],
         'storageCoef': json['storageCoef'] == null ? undefined : json['storageCoef'],
         'deliveryCoef': json['deliveryCoef'] == null ? undefined : json['deliveryCoef'],
-        'quantity': json['quantity'] == null ? undefined : json['quantity'],
-        'readyForSaleQuantity': json['readyForSaleQuantity'] == null ? undefined : json['readyForSaleQuantity'],
-        'acceptedQuantity': json['acceptedQuantity'] == null ? undefined : json['acceptedQuantity'],
-        'unloadingQuantity': json['unloadingQuantity'] == null ? undefined : json['unloadingQuantity'],
-        'depersonalizedQuantity': json['depersonalizedQuantity'] == null ? undefined : json['depersonalizedQuantity'],
+        'quantity': json['quantity'],
+        'readyForSaleQuantity': json['readyForSaleQuantity'],
+        'acceptedQuantity': json['acceptedQuantity'],
+        'unloadingQuantity': json['unloadingQuantity'],
+        'depersonalizedQuantity': json['depersonalizedQuantity'],
         'discrepancies': json['discrepancies'] == null ? undefined : json['discrepancies'],
         'isBoxOnPallet': json['isBoxOnPallet'] == null ? undefined : json['isBoxOnPallet'],
         'correctedQuantity': json['correctedQuantity'] == null ? undefined : json['correctedQuantity'],

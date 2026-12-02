@@ -20,19 +20,19 @@ export interface ModelsVolumeTariff {
      * @type {number}
      * @memberof ModelsVolumeTariff
      */
-    from?: number;
+    from: number;
     /**
      * Объём поставки до, литры
      * @type {number}
      * @memberof ModelsVolumeTariff
      */
-    to?: number;
+    to: number;
     /**
      * Тариф, ₽ за литр
      * @type {number}
      * @memberof ModelsVolumeTariff
      */
-    value?: number;
+    value: number;
 }
 /**
  * Check if a given object implements the ModelsVolumeTariff interface.

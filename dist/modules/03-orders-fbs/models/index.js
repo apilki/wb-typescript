@@ -68,6 +68,7 @@ __exportStar(require("./PostV3OrdersStatusResponse200OrdersInner"), exports);
 __exportStar(require("./PostV3OrdersStickersCrossBorderRequest"), exports);
 __exportStar(require("./PostV3OrdersStickersCrossBorderResponse200"), exports);
 __exportStar(require("./PostV3OrdersStickersCrossBorderResponse200StickersInner"), exports);
+__exportStar(require("./PostV3OrdersStickersRequest"), exports);
 __exportStar(require("./PostV3OrdersStickersResponse200"), exports);
 __exportStar(require("./PostV3OrdersStickersResponse200StickersInner"), exports);
 __exportStar(require("./PostV3PassesRequest"), exports);

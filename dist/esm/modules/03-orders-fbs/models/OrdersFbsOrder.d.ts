@@ -1,6 +1,6 @@
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -22,13 +22,13 @@ export interface OrdersFbsOrder {
      * @type {OrdersFbsOrderAddress}
      * @memberof OrdersFbsOrder
      */
-    address?: OrdersFbsOrderAddress | null;
+    address: OrdersFbsOrderAddress | null;
     /**
      * Цена приёмки в копейках. Отображается после фактической приёмки заказа
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    scanPrice?: number | null;
+    scanPrice: number | null;
     /**
      * Тип доставки:
      * - `fbs` — доставка на склад Wildberries (FBS)
@@ -36,31 +36,31 @@ export interface OrdersFbsOrder {
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    deliveryType?: OrdersFbsOrderDeliveryTypeEnum;
+    deliveryType: OrdersFbsOrderDeliveryTypeEnum;
     /**
      * ID поставки. Возвращается, если заказ закреплён за поставкой
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    supplyId?: string;
+    supplyId: string;
     /**
      * ID транзакции для группировки сборочных заданий. Сборочные задания в одной корзине покупателя будут иметь одинаковый `orderUid`
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    orderUid?: string;
+    orderUid: string;
     /**
      * Артикул продавца
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    article?: string;
+    article: string;
     /**
      * Код цвета (только для колеруемых товаров)
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    colorCode?: string;
+    colorCode: string;
     /**
      * Уникальный ID заказа. <br>
      * Примечание: `rid` — это `srid` в ответах методов:
@@ -77,80 +77,80 @@ export interface OrdersFbsOrder {
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    rid?: string;
+    rid: string;
     /**
      * Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
      * @type {Date}
      * @memberof OrdersFbsOrder
      */
-    createdAt?: Date;
+    createdAt: Date;
     /**
      * Список офисов, куда следует привезти товар
      * @type {Array<string>}
      * @memberof OrdersFbsOrder
      */
-    offices?: Array<string> | null;
+    offices: Array<string> | null;
     /**
      * Список баркодов
      * @type {Array<string>}
      * @memberof OrdersFbsOrder
      */
-    skus?: Array<string>;
+    skus: Array<string>;
     /**
      * ID сборочного задания
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    id?: number;
+    id: number;
     /**
      * ID склада продавца, на который поступило сборочное задание
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    warehouseId?: number;
+    warehouseId: number;
     /**
      * ID склада WB, к которому привязан склад продавца
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    officeId?: number;
+    officeId: number;
     /**
      * Артикул WB
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    nmId?: number;
+    nmId: number;
     /**
      * ID размера товара в системе WB
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    chrtId?: number;
+    chrtId: number;
     /**
      * Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
      *
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    price?: number;
+    price: number;
     /**
      * Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предоставляется в информационных целях
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    convertedPrice?: number;
+    convertedPrice: number;
     /**
      * Код валюты продажи
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    currencyCode?: number;
+    currencyCode: number;
     /**
      * Код валюты страны продавца
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    convertedCurrencyCode?: number;
+    convertedCurrencyCode: number;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -160,7 +160,7 @@ export interface OrdersFbsOrder {
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    cargoType?: OrdersFbsOrderCargoTypeEnum;
+    cargoType: OrdersFbsOrderCargoTypeEnum;
     /**
      * Тип сборочного задания:
      *   - `0` — внутренняя поставка
@@ -169,13 +169,13 @@ export interface OrdersFbsOrder {
      * @type {number}
      * @memberof OrdersFbsOrder
      */
-    crossBorderType?: OrdersFbsOrderCrossBorderTypeEnum;
+    crossBorderType: OrdersFbsOrderCrossBorderTypeEnum;
     /**
      * Комментарий покупателя
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    comment?: string;
+    comment: string;
     /**
      * Признак заказа товара с нулевым остатком:
      *   - `false` — заказ сделан на товар с ненулевым остатком
@@ -184,20 +184,20 @@ export interface OrdersFbsOrder {
      * @type {boolean}
      * @memberof OrdersFbsOrder
      */
-    isZeroOrder?: boolean;
+    isZeroOrder: boolean;
     /**
      * Трек-номер для трансграничной поставки
      *
      * @type {string}
      * @memberof OrdersFbsOrder
      */
-    trackNumber?: string;
+    trackNumber: string;
     /**
      *
      * @type {OrdersFbsOrderOptions}
      * @memberof OrdersFbsOrder
      */
-    options?: OrdersFbsOrderOptions;
+    options: OrdersFbsOrderOptions;
 }
 /**
  * @export

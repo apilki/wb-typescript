@@ -1,6 +1,6 @@
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div>
  *
  * The version of the OpenAPI document: order
  *
@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CrossborderTurkeyClientInfoResp, GetV3OrdersNewResponse200, GetV3OrdersResponse200, GetV3SuppliesOrdersReshipmentResponse200, OrdersFbsOrdersRequestAPI, PatchV3SuppliesSupplyIdOrdersRequest, PostV3OrdersStatusHistoryResponse200, PostV3OrdersStatusRequest, PostV3OrdersStatusResponse200, PostV3OrdersStickersCrossBorderRequest, PostV3OrdersStickersCrossBorderResponse200, PostV3OrdersStickersResponse200, V3ArchiveOrders } from '../models/index';
+import type { CrossborderTurkeyClientInfoResp, GetV3OrdersNewResponse200, GetV3OrdersResponse200, GetV3SuppliesOrdersReshipmentResponse200, OrdersFbsOrdersRequestAPI, PatchV3SuppliesSupplyIdOrdersRequest, PostV3OrdersStatusHistoryResponse200, PostV3OrdersStatusRequest, PostV3OrdersStatusResponse200, PostV3OrdersStickersCrossBorderRequest, PostV3OrdersStickersCrossBorderResponse200, PostV3OrdersStickersRequest, PostV3OrdersStickersResponse200, V3ArchiveOrders } from '../models/index';
 export interface SborochnyeZadaniyaFbsApiGetV3FbsOrdersArchiveRequest {
     year: number;
     month: number;
@@ -35,14 +35,14 @@ export interface SborochnyeZadaniyaFbsApiPostV3OrdersStatusOperationRequest {
 export interface SborochnyeZadaniyaFbsApiPostV3OrdersStatusHistoryRequest {
     patchV3SuppliesSupplyIdOrdersRequest?: PatchV3SuppliesSupplyIdOrdersRequest;
 }
-export interface SborochnyeZadaniyaFbsApiPostV3OrdersStickersRequest {
-    type: PostV3OrdersStickersTypeEnum;
-    width: PostV3OrdersStickersWidthEnum;
-    height: PostV3OrdersStickersHeightEnum;
-    postV3OrdersStickersCrossBorderRequest?: PostV3OrdersStickersCrossBorderRequest;
+export interface SborochnyeZadaniyaFbsApiPostV3OrdersStickersOperationRequest {
+    type: PostV3OrdersStickersOperationTypeEnum;
+    width: PostV3OrdersStickersOperationWidthEnum;
+    height: PostV3OrdersStickersOperationHeightEnum;
+    postV3OrdersStickersRequest?: PostV3OrdersStickersRequest;
 }
 export interface SborochnyeZadaniyaFbsApiPostV3OrdersStickersCrossBorderOperationRequest {
-    postV3OrdersStickersCrossBorderRequest?: PostV3OrdersStickersCrossBorderRequest;
+    postV3OrdersStickersCrossBorderRequest: PostV3OrdersStickersCrossBorderRequest;
 }
 /**
  *
@@ -89,12 +89,12 @@ export declare class SborochnyeZadaniyaFbsApi extends runtime.BaseAPI {
      */
     getV3SuppliesOrdersReshipment(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetV3SuppliesOrdersReshipmentResponse200>;
     /**
-     * Метод отменяет [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) и переводит в [статус](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `cancel` — отменено продавцом.  <div class=\"description_important\"> Сборочное задание можно отменить до его передачи Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href =\"/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus\">статусов сборочных заданий</a>, поле <code>isCancellable</code>. </div>  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 100 запросов | 600 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
+     * Метод отменяет [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) и переводит в [статус](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `cancel` — отменено продавцом.  <div class=\"description_important\"> Сборочное задание можно отменить до его передачи Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href =\"./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus\">статусов сборочных заданий</a>, поле <code>isCancellable</code>. </div>  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 100 запросов | 600 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочное задание
      */
     patchV3OrdersOrderIdCancelRaw(requestParameters: SborochnyeZadaniyaFbsApiPatchV3OrdersOrderIdCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * Метод отменяет [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) и переводит в [статус](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `cancel` — отменено продавцом.  <div class=\"description_important\"> Сборочное задание можно отменить до его передачи Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href =\"/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus\">статусов сборочных заданий</a>, поле <code>isCancellable</code>. </div>  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 100 запросов | 600 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
+     * Метод отменяет [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) и переводит в [статус](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `cancel` — отменено продавцом.  <div class=\"description_important\"> Сборочное задание можно отменить до его передачи Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href =\"./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus\">статусов сборочных заданий</a>, поле <code>isCancellable</code>. </div>  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 100 запросов | 600 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочное задание
      */
     patchV3OrdersOrderIdCancel(orderId: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
@@ -132,12 +132,12 @@ export declare class SborochnyeZadaniyaFbsApi extends runtime.BaseAPI {
      * Метод возвращает список стикеров для [сборочных заданий](/openapi/orders-fbs#tag/fbsAssemblyOrders) в [статусах](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `confirm` — на сборке и `complete` — в доставке. <br><br> Если за сборочным заданием не закреплён обязательный [номер декларации на товары (ДТ)](/openapi/orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaCustomsDeclaration), получить стикеры для этого сборочного задания невозможно.<br><br> За один запрос можно получить максимум 100 стикеров. <br> Можно получить стикер в форматах:   - SVG   - ZPLV (вертикальный)   - ZPLH (горизонтальный)   - PNG  Доступны размеры:   - 580x400 px при `width=58&height=40` в запросе   - 400x300 px при `width=40&height=30` в запросе  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Получить стикеры сборочных заданий
      */
-    postV3OrdersStickersRaw(requestParameters: SborochnyeZadaniyaFbsApiPostV3OrdersStickersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV3OrdersStickersResponse200>>;
+    postV3OrdersStickersRaw(requestParameters: SborochnyeZadaniyaFbsApiPostV3OrdersStickersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV3OrdersStickersResponse200>>;
     /**
      * Метод возвращает список стикеров для [сборочных заданий](/openapi/orders-fbs#tag/fbsAssemblyOrders) в [статусах](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `confirm` — на сборке и `complete` — в доставке. <br><br> Если за сборочным заданием не закреплён обязательный [номер декларации на товары (ДТ)](/openapi/orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaCustomsDeclaration), получить стикеры для этого сборочного задания невозможно.<br><br> За один запрос можно получить максимум 100 стикеров. <br> Можно получить стикер в форматах:   - SVG   - ZPLV (вертикальный)   - ZPLH (горизонтальный)   - PNG  Доступны размеры:   - 580x400 px при `width=58&height=40` в запросе   - 400x300 px при `width=40&height=30` в запросе  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Получить стикеры сборочных заданий
      */
-    postV3OrdersStickers(type: PostV3OrdersStickersTypeEnum, width: PostV3OrdersStickersWidthEnum, height: PostV3OrdersStickersHeightEnum, postV3OrdersStickersCrossBorderRequest?: PostV3OrdersStickersCrossBorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV3OrdersStickersResponse200>;
+    postV3OrdersStickers(type: PostV3OrdersStickersOperationTypeEnum, width: PostV3OrdersStickersOperationWidthEnum, height: PostV3OrdersStickersOperationHeightEnum, postV3OrdersStickersRequest?: PostV3OrdersStickersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV3OrdersStickersResponse200>;
     /**
      * Метод возвращает список стикеров [сборочных заданий](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) трансграничных поставок в формате PDF.<br><br>  Для каждого сборочного задания в ответе указывается статус генерации стикера:   - `awaitingTrackNumber` — стикер не готов. Ожидается трек-номер от перевозчика.   - `ready` — стикер готов  <div class=\"description_important\">   Стикер может генерироваться с задержкой. Повторяйте запрос, пока не получите статус <code>ready</code>. </div>  Ограничения:   - За один запрос можно получить максимум 100 стикеров.   - Можно получить стикеры только для сборочных заданий, находящихся на сборке или в доставке — [статусы](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `confirm`, `complete`.  В песочнице этот метод всегда возвращает ответ <code>200</code>.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить стикеры сборочных заданий трансграничных поставок
@@ -147,31 +147,31 @@ export declare class SborochnyeZadaniyaFbsApi extends runtime.BaseAPI {
      * Метод возвращает список стикеров [сборочных заданий](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) трансграничных поставок в формате PDF.<br><br>  Для каждого сборочного задания в ответе указывается статус генерации стикера:   - `awaitingTrackNumber` — стикер не готов. Ожидается трек-номер от перевозчика.   - `ready` — стикер готов  <div class=\"description_important\">   Стикер может генерироваться с задержкой. Повторяйте запрос, пока не получите статус <code>ready</code>. </div>  Ограничения:   - За один запрос можно получить максимум 100 стикеров.   - Можно получить стикеры только для сборочных заданий, находящихся на сборке или в доставке — [статусы](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `confirm`, `complete`.  В песочнице этот метод всегда возвращает ответ <code>200</code>.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить стикеры сборочных заданий трансграничных поставок
      */
-    postV3OrdersStickersCrossBorder(postV3OrdersStickersCrossBorderRequest?: PostV3OrdersStickersCrossBorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV3OrdersStickersCrossBorderResponse200>;
+    postV3OrdersStickersCrossBorder(postV3OrdersStickersCrossBorderRequest: PostV3OrdersStickersCrossBorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV3OrdersStickersCrossBorderResponse200>;
 }
 /**
  * @export
  */
-export declare const PostV3OrdersStickersTypeEnum: {
+export declare const PostV3OrdersStickersOperationTypeEnum: {
     readonly svg: "svg";
     readonly zplv: "zplv";
     readonly zplh: "zplh";
     readonly png: "png";
 };
-export type PostV3OrdersStickersTypeEnum = typeof PostV3OrdersStickersTypeEnum[keyof typeof PostV3OrdersStickersTypeEnum];
+export type PostV3OrdersStickersOperationTypeEnum = typeof PostV3OrdersStickersOperationTypeEnum[keyof typeof PostV3OrdersStickersOperationTypeEnum];
 /**
  * @export
  */
-export declare const PostV3OrdersStickersWidthEnum: {
+export declare const PostV3OrdersStickersOperationWidthEnum: {
     readonly V_58: 58;
     readonly V_40: 40;
 };
-export type PostV3OrdersStickersWidthEnum = typeof PostV3OrdersStickersWidthEnum[keyof typeof PostV3OrdersStickersWidthEnum];
+export type PostV3OrdersStickersOperationWidthEnum = typeof PostV3OrdersStickersOperationWidthEnum[keyof typeof PostV3OrdersStickersOperationWidthEnum];
 /**
  * @export
  */
-export declare const PostV3OrdersStickersHeightEnum: {
+export declare const PostV3OrdersStickersOperationHeightEnum: {
     readonly V_40: 40;
     readonly V_30: 30;
 };
-export type PostV3OrdersStickersHeightEnum = typeof PostV3OrdersStickersHeightEnum[keyof typeof PostV3OrdersStickersHeightEnum];
+export type PostV3OrdersStickersOperationHeightEnum = typeof PostV3OrdersStickersOperationHeightEnum[keyof typeof PostV3OrdersStickersOperationHeightEnum];
