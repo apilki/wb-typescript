@@ -123,14 +123,14 @@ export interface Supply {
     /**
      * Способ доставки до пункта отгрузки:
      *   - `selfShipping` — доставка силами продавца
-     *   - `transportCompany` — доставка через транспортную компанию
+     *   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
      *
      * @type {string}
      * @memberof Supply
      */
     shippingType: SupplyShippingTypeEnum | null;
     /**
-     * ID ЭТрН — электронной транспортной накладной
+     * ID ЭТрН — электронной транспортной накладной. Обязателен при `"shippingType":"transportCompany"`
      * @type {string}
      * @memberof Supply
      */

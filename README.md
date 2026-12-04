@@ -1,6 +1,6 @@
 # @apilki/wb — JavaScript/TypeScript client
 
-**Version: 0.12.0 · API as of 2026-12-02**
+**Version: 0.13.0 · API as of 2026-12-04**
 
 A **curated generated TypeScript client** for the Wildberries Seller API — generated from the official API specification, then brought to production quality: full coverage, always fresh, zero dependencies.
 

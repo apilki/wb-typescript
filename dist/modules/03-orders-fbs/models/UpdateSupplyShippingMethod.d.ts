@@ -30,7 +30,7 @@ export interface UpdateSupplyShippingMethod {
     /**
      * Способ доставки до пункта отгрузки:
      *   - `selfShipping` — доставка силами продавца
-     *   - `transportCompany` — доставка через транспортную компанию
+     *   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
      *
      * @type {string}
      * @memberof UpdateSupplyShippingMethod
