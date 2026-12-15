@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ApiB2bClientInfoResponses, ApiOrderGroupInner, ApiOrderGroupsRequest, ApiOrdersCodeRequest, ApiOrdersFinalPriceResponse, ApiOrdersRequestV2, ApiStatusSetDeliverResponses, DbsApiOrderStatusesV2, DbsApiStatusSetResponses, DbsDeliveryDatesInfoResp, DbsOnlyClientInfoResp, DbsOrdersRequestAPI, DeliveryDatesRequest, GetV3DbsOrdersNewResponse200, GetV3DbsOrdersResponse200, PostV3DbsOrdersStatusReceiveResponse200, PostV3DbsOrdersStickersRequest, PostV3DbsOrdersStickersResponse200 } from '../models/index';
+import type { ApiB2bClientInfoResponses, ApiOrderGroupInner, ApiOrderGroupsRequest, ApiOrdersCodeRequest, ApiOrdersFinalPriceResponse, DbsApiOrderStatusesV2, DbsApiOrdersRequestV2, DbsApiStatusSetDeliverResponses, DbsApiStatusSetResponses, DbsDeliveryDatesInfoResp, DbsOnlyClientInfoResp, DbsOrdersRequestAPI, DeliveryDatesRequest, GetV3DbsOrdersNewResponse200, GetV3DbsOrdersResponse200, PostV3DbsOrdersStatusReceiveResponse200, PostV3DbsOrdersStickersRequest, PostV3DbsOrdersStickersResponse200 } from '../models/index';
 export interface SborochnyeZadaniyaDbsApiGetV3DbsOrdersRequest {
     limit: number;
     next: number;
@@ -21,7 +21,7 @@ export interface SborochnyeZadaniyaDbsApiPostV3DbsGroupsInfoRequest {
     apiOrderGroupsRequest: ApiOrderGroupsRequest;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersB2bInfoRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    dbsApiOrdersRequestV2: DbsApiOrdersRequestV2;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersClientRequest {
     dbsOrdersRequestAPI: DbsOrdersRequestAPI;
@@ -33,16 +33,16 @@ export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersFinalPriceRequest {
     dbsOrdersRequestAPI?: DbsOrdersRequestAPI;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusCancelRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    dbsApiOrdersRequestV2: DbsApiOrdersRequestV2;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusConfirmRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    dbsApiOrdersRequestV2: DbsApiOrdersRequestV2;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusDeliverRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    dbsApiOrdersRequestV2: DbsApiOrdersRequestV2;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusInfoRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    dbsApiOrdersRequestV2: DbsApiOrdersRequestV2;
 }
 export interface SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusReceiveRequest {
     apiOrdersCodeRequest?: ApiOrdersCodeRequest;
@@ -99,7 +99,7 @@ export declare class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод возвращает данные B2B-покупателей по ID сборочных заданий:   - ИНН   - КПП   - Наименование организации  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Информация о покупателе B2B
      */
-    postV3DbsOrdersB2bInfo(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiB2bClientInfoResponses>;
+    postV3DbsOrdersB2bInfo(dbsApiOrdersRequestV2: DbsApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiB2bClientInfoResponses>;
     /**
      * Метод возвращает информацию о покупателе по ID сборочных заданий.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Информация о покупателе
@@ -139,7 +139,7 @@ export declare class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статусов](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `new` и `confirm` в статус `cancel` — отменено продавцом. Отменить сборочные задания в статусе `deliver` невозможно.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочные задания
      */
-    postV3DbsOrdersStatusCancel(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiStatusSetResponses>;
+    postV3DbsOrdersStatusCancel(dbsApiOrdersRequestV2: DbsApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiStatusSetResponses>;
     /**
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `new` в статус `confirm` — на сборке.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания на сборку
@@ -149,17 +149,17 @@ export declare class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `new` в статус `confirm` — на сборке.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания на сборку
      */
-    postV3DbsOrdersStatusConfirm(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiStatusSetResponses>;
+    postV3DbsOrdersStatusConfirm(dbsApiOrdersRequestV2: DbsApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiStatusSetResponses>;
     /**
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `confirm` в статус `deliver` — в доставке.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания в доставку
      */
-    postV3DbsOrdersStatusDeliverRaw(requestParameters: SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusDeliverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApiStatusSetDeliverResponses>>;
+    postV3DbsOrdersStatusDeliverRaw(requestParameters: SborochnyeZadaniyaDbsApiPostV3DbsOrdersStatusDeliverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DbsApiStatusSetDeliverResponses>>;
     /**
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `confirm` в статус `deliver` — в доставке.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания в доставку
      */
-    postV3DbsOrdersStatusDeliver(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiStatusSetDeliverResponses>;
+    postV3DbsOrdersStatusDeliver(dbsApiOrdersRequestV2: DbsApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiStatusSetDeliverResponses>;
     /**
      * Метод возвращает статусы [сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders) по их ID. <br><br> `supplierStatus` — статус сборочного задания. Триггер его изменения — действие самого продавца.  Возможные значения `supplierStatus`: | Статус   | Описание            | Как перевести сборочное задание в данный статус | | -------  | ---------           | --------------------------------------| | `new`      | **Новое сборочное задание** | | | `confirm`  | **На сборке**      |  [Перевести сборочное задание на сборку](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm) | `deliver`  | **В доставке**    | [Перевести сборочное задание в доставку](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver) | `receive`  | **Получено покупателем**       | [Сообщить, что заказ принят покупателем](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) <br> | `reject`   | **Отказ покупателя при получении**           |  [Сообщить, что покупатель отказался от заказа](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject) | `cancel`   | **Отменено продавцом**   |  [Отменить сборочное задание](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusCancel) | `cancel_missed_call` | **Отмена по причине недозвона** | Статус меняется автоматически |  <br><br> `wbStatus` — статус системы Wildberries.  Возможные значения `wbStatus`: - `waiting` — сборочное задание в работе - `sold` — заказ получен покупателем - `canceled` — отмена сборочного задания - `canceled_by_client` — покупатель отменил заказ при получении - `declined_by_client` — покупатель отменил заказ в первый чаc <br> Отмена доступна покупателю в первый час с момента заказа, если заказ не переведен на сборку - `defect` — отмена заказа по причине брака - `ready_for_pickup` — заказ прибыл на ПВЗ - `canceled_by_missed_call` — отмена по причине недозвона  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Получить статусы сборочных заданий
@@ -169,7 +169,7 @@ export declare class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод возвращает статусы [сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders) по их ID. <br><br> `supplierStatus` — статус сборочного задания. Триггер его изменения — действие самого продавца.  Возможные значения `supplierStatus`: | Статус   | Описание            | Как перевести сборочное задание в данный статус | | -------  | ---------           | --------------------------------------| | `new`      | **Новое сборочное задание** | | | `confirm`  | **На сборке**      |  [Перевести сборочное задание на сборку](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm) | `deliver`  | **В доставке**    | [Перевести сборочное задание в доставку](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver) | `receive`  | **Получено покупателем**       | [Сообщить, что заказ принят покупателем](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) <br> | `reject`   | **Отказ покупателя при получении**           |  [Сообщить, что покупатель отказался от заказа](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject) | `cancel`   | **Отменено продавцом**   |  [Отменить сборочное задание](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusCancel) | `cancel_missed_call` | **Отмена по причине недозвона** | Статус меняется автоматически |  <br><br> `wbStatus` — статус системы Wildberries.  Возможные значения `wbStatus`: - `waiting` — сборочное задание в работе - `sold` — заказ получен покупателем - `canceled` — отмена сборочного задания - `canceled_by_client` — покупатель отменил заказ при получении - `declined_by_client` — покупатель отменил заказ в первый чаc <br> Отмена доступна покупателю в первый час с момента заказа, если заказ не переведен на сборку - `defect` — отмена заказа по причине брака - `ready_for_pickup` — заказ прибыл на ПВЗ - `canceled_by_missed_call` — отмена по причине недозвона  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Получить статусы сборочных заданий
      */
-    postV3DbsOrdersStatusInfo(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiOrderStatusesV2>;
+    postV3DbsOrdersStatusInfo(dbsApiOrdersRequestV2: DbsApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiOrderStatusesV2>;
     /**
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `deliver` в статус `receive` — получено покупателем.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Сообщить о получении заказов

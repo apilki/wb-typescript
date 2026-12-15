@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ApiOrdersIMEISetRequest, ApiOrdersRequestV2, ApiOrdersSGTINsSetRequest, ApiOrdersUINSetRequest, DbsApiOrdersGTINSetRequest, DbsApiOrdersMetaDeleteRequest, DbsApiOrdersMetaDetailsResponse, DbsApiStatusSetResponses, PostV3DbsOrdersMetaCustomsDeclarationRequest } from '../models/index';
+import type { ApiOrdersIMEISetRequest, ApiOrdersSGTINsSetRequest, ApiOrdersUINSetRequest, DbsApiOrdersGTINSetRequest, DbsApiOrdersMetaDeleteRequest, DbsApiOrdersMetaDetailsResponse, DbsApiOrdersRequestV2, DbsApiStatusSetResponses, PostV3DbsOrdersMetaCustomsDeclarationRequest } from '../models/index';
 export interface IdentifikatoryMarkirovkiDbsApiPostV3DbsOrdersMetaCustomsDeclarationOperationRequest {
     postV3DbsOrdersMetaCustomsDeclarationRequest: PostV3DbsOrdersMetaCustomsDeclarationRequest;
 }
@@ -18,7 +18,7 @@ export interface IdentifikatoryMarkirovkiDbsApiPostV3DbsOrdersMetaDeleteRequest 
     dbsApiOrdersMetaDeleteRequest: DbsApiOrdersMetaDeleteRequest;
 }
 export interface IdentifikatoryMarkirovkiDbsApiPostV3DbsOrdersMetaDetailsRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    dbsApiOrdersRequestV2: DbsApiOrdersRequestV2;
 }
 export interface IdentifikatoryMarkirovkiDbsApiPostV3DbsOrdersMetaGtinRequest {
     dbsApiOrdersGTINSetRequest: DbsApiOrdersGTINSetRequest;
@@ -65,7 +65,7 @@ export declare class IdentifikatoryMarkirovkiDbsApi extends runtime.BaseAPI {
      * Метод возвращает идентификаторы маркировки [сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders) и статусы их проверки. <br><br> Перечень идентификаторов маркировки, доступных для сборочного задания, можно получить в [списке новых сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew), поле `requiredMeta`. Если поле `requiredMeta` не содержит какой-либо идентификатор маркировки, значит, у сборочного задания не может быть этого идентификатора — и добавить его нельзя.<br> Возможные идентификаторы маркировки:   - `imei` — [IMEI](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaImei)   - `uin` — [УИН](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaUin)   - `gtin` — [GTIN](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaGtin)   - `sgtin` — [код маркировки Честного знака](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin)   - `customsDeclaration` — [номер ДТ](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaCustomsDeclaration)   - `originCountryCode` — [числовой код страны происхождения товара](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaCustomsDeclaration) из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269)  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить идентификаторы маркировки сборочных заданий
      */
-    postV3DbsOrdersMetaDetails(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiOrdersMetaDetailsResponse>;
+    postV3DbsOrdersMetaDetails(dbsApiOrdersRequestV2: DbsApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DbsApiOrdersMetaDetailsResponse>;
     /**
      * Метод обновляет GTIN, уникальный ID товара в Беларуси, в [идентификаторах маркировки сборочных заданий](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails). У одного сборочного задания может быть только один GTIN. <br> Закрепить GTIN можно только за сборочным заданием в [статусе](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `confirm` и если в [идентификаторах маркировки сборочного задания](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails) есть поле `gtin`.<br>  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>закрепления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 500 запросов | 120 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Закрепить GTIN за сборочными заданиями

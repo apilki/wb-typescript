@@ -18,6 +18,8 @@ export * from './GetV3SuppliesOrdersReshipmentResponse200';
 export * from './GetV3SuppliesOrdersReshipmentResponse200OrdersInner';
 export * from './GetV3SuppliesResponse200';
 export * from './GetV3SuppliesSupplyIdBarcodeResponse200';
+export * from './GetV3SuppliesSupplyIdResponse200';
+export * from './GetV3SuppliesSupplyIdResponse200AllOf2';
 export * from './GetV3SuppliesSupplyIdTrbxResponse200';
 export * from './MetaDetailsInner';
 export * from './Model409SupplyDeliverError';

@@ -193,6 +193,13 @@ export interface OrdersFbsOrder {
      */
     trackNumber: string;
     /**
+     * Не используется
+     *
+     * @type {boolean}
+     * @memberof OrdersFbsOrder
+     */
+    isPickupPointShipmentAllowed?: boolean;
+    /**
      *
      * @type {OrdersFbsOrderOptions}
      * @memberof OrdersFbsOrder

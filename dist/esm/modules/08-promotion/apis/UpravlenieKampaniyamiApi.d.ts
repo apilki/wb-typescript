@@ -10,7 +10,10 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { GetV0BidsRecommendationsResponse200, PatchV0AuctionNmsRequest, PatchV0AuctionNmsResponse200, PatchV1BidsRequest, PatchV1BidsResponse200, PostV0RenameRequest, PutV0AuctionPlacementsRequest, V0GetDailyLimitsResponse, V0PutDailyLimitsRequest, V0PutDailyLimitsResponse, V2GetConfigResponse } from '../models/index';
+import type { GetV0BidsRecommendationsResponse200, PatchV0AuctionNmsRequest, PatchV0AuctionNmsResponse200, PatchV1BidsRequest, PatchV1BidsResponse200, PostV0RenameRequest, PutV0AuctionPlacementsRequest, V0GetAutobidResponse, V0GetDailyLimitsResponse, V0PutAutobidRequest, V0PutDailyLimitsRequest, V0PutDailyLimitsResponse, V2GetConfigResponse } from '../models/index';
+export interface UpravlenieKampaniyamiApiGetV0AutobidRequest {
+    advertIds: string;
+}
 export interface UpravlenieKampaniyamiApiGetV0BidsRecommendationsRequest {
     nmId: number;
     advertId: number;
@@ -42,6 +45,9 @@ export interface UpravlenieKampaniyamiApiPostV0RenameOperationRequest {
 export interface UpravlenieKampaniyamiApiPutV0AuctionPlacementsOperationRequest {
     putV0AuctionPlacementsRequest: PutV0AuctionPlacementsRequest;
 }
+export interface UpravlenieKampaniyamiApiPutV0AutobidRequest {
+    v0PutAutobidRequest: V0PutAutobidRequest;
+}
 export interface UpravlenieKampaniyamiApiPutV0DailyLimitsRequest {
     v0PutDailyLimitsRequest: V0PutDailyLimitsRequest;
 }
@@ -49,6 +55,16 @@ export interface UpravlenieKampaniyamiApiPutV0DailyLimitsRequest {
  *
  */
 export declare class UpravlenieKampaniyamiApi extends runtime.BaseAPI {
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос | </div>
+     * Получить настройки автобиддера
+     */
+    getV0AutobidRaw(requestParameters: UpravlenieKampaniyamiApiGetV0AutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V0GetAutobidResponse>>;
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос | </div>
+     * Получить настройки автобиддера
+     */
+    getV0Autobid(advertIds: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V0GetAutobidResponse>;
     /**
      * Метод возвращает рекомендуемые ставки для карточек товаров и поисковых кластеров кампании. Можно использовать для кампаний с типами оплаты `cpm` — за показы и `cpc` — за клики.   <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Базовый с секретом | 1 мин | 5 запросов | 12 сек | 5 запросов | | Базовый | 1 ч | 20 запросов | 3 мин | 1 запрос | </div>
      * Рекомендуемые ставки для карточек товаров и поисковых кластеров
@@ -159,6 +175,16 @@ export declare class UpravlenieKampaniyamiApi extends runtime.BaseAPI {
      * Изменение мест размещения в кампаниях с ручной ставкой
      */
     putV0AuctionPlacements(putV0AuctionPlacementsRequest: PutV0AuctionPlacementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики. <br> <br> Для кампаний в статусах `4`, `9` и `11`. <br> <br> Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос | </div>
+     * Управление автобиддером
+     */
+    putV0AutobidRaw(requestParameters: UpravlenieKampaniyamiApiPutV0AutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики. <br> <br> Для кампаний в статусах `4`, `9` и `11`. <br> <br> Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос | </div>
+     * Управление автобиддером
+     */
+    putV0Autobid(v0PutAutobidRequest: V0PutAutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
      *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод включает, выключает и обновляет дневной лимит кампаний.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов | </div>
      * Настройка дневных лимитов кампаний

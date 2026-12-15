@@ -132,8 +132,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Информация о покупателе B2B
      */
     async postV3DbsOrdersB2bInfoRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersB2bInfo().');
+        if (requestParameters['dbsApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('dbsApiOrdersRequestV2', 'Required parameter "dbsApiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersB2bInfo().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -146,7 +146,7 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.DbsApiOrdersRequestV2ToJSON)(requestParameters['dbsApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ApiB2bClientInfoResponsesFromJSON)(jsonValue));
     }
@@ -154,8 +154,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод возвращает данные B2B-покупателей по ID сборочных заданий:   - ИНН   - КПП   - Наименование организации  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Информация о покупателе B2B
      */
-    async postV3DbsOrdersB2bInfo(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbsOrdersB2bInfoRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbsOrdersB2bInfo(dbsApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbsOrdersB2bInfoRaw({ dbsApiOrdersRequestV2: dbsApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -253,8 +253,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Отменить сборочные задания
      */
     async postV3DbsOrdersStatusCancelRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusCancel().');
+        if (requestParameters['dbsApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('dbsApiOrdersRequestV2', 'Required parameter "dbsApiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusCancel().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -267,7 +267,7 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.DbsApiOrdersRequestV2ToJSON)(requestParameters['dbsApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DbsApiStatusSetResponsesFromJSON)(jsonValue));
     }
@@ -275,8 +275,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статусов](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `new` и `confirm` в статус `cancel` — отменено продавцом. Отменить сборочные задания в статусе `deliver` невозможно.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочные задания
      */
-    async postV3DbsOrdersStatusCancel(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbsOrdersStatusCancelRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbsOrdersStatusCancel(dbsApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbsOrdersStatusCancelRaw({ dbsApiOrdersRequestV2: dbsApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -284,8 +284,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Перевести сборочные задания на сборку
      */
     async postV3DbsOrdersStatusConfirmRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusConfirm().');
+        if (requestParameters['dbsApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('dbsApiOrdersRequestV2', 'Required parameter "dbsApiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusConfirm().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -298,7 +298,7 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.DbsApiOrdersRequestV2ToJSON)(requestParameters['dbsApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DbsApiStatusSetResponsesFromJSON)(jsonValue));
     }
@@ -306,8 +306,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `new` в статус `confirm` — на сборке.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания на сборку
      */
-    async postV3DbsOrdersStatusConfirm(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbsOrdersStatusConfirmRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbsOrdersStatusConfirm(dbsApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbsOrdersStatusConfirmRaw({ dbsApiOrdersRequestV2: dbsApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -315,8 +315,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Перевести сборочные задания в доставку
      */
     async postV3DbsOrdersStatusDeliverRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusDeliver().');
+        if (requestParameters['dbsApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('dbsApiOrdersRequestV2', 'Required parameter "dbsApiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusDeliver().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -329,16 +329,16 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.DbsApiOrdersRequestV2ToJSON)(requestParameters['dbsApiOrdersRequestV2']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ApiStatusSetDeliverResponsesFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DbsApiStatusSetDeliverResponsesFromJSON)(jsonValue));
     }
     /**
      * Метод переводит [сборочные задания](/openapi/dbs#tag/dbsAssemblyOrders) из [статуса](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `confirm` в статус `deliver` — в доставке.  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания в доставку
      */
-    async postV3DbsOrdersStatusDeliver(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbsOrdersStatusDeliverRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbsOrdersStatusDeliver(dbsApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbsOrdersStatusDeliverRaw({ dbsApiOrdersRequestV2: dbsApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -346,8 +346,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Получить статусы сборочных заданий
      */
     async postV3DbsOrdersStatusInfoRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusInfo().');
+        if (requestParameters['dbsApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('dbsApiOrdersRequestV2', 'Required parameter "dbsApiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersStatusInfo().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -360,7 +360,7 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.DbsApiOrdersRequestV2ToJSON)(requestParameters['dbsApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DbsApiOrderStatusesV2FromJSON)(jsonValue));
     }
@@ -368,8 +368,8 @@ class SborochnyeZadaniyaDbsApi extends runtime.BaseAPI {
      * Метод возвращает статусы [сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders) по их ID. <br><br> `supplierStatus` — статус сборочного задания. Триггер его изменения — действие самого продавца.  Возможные значения `supplierStatus`: | Статус   | Описание            | Как перевести сборочное задание в данный статус | | -------  | ---------           | --------------------------------------| | `new`      | **Новое сборочное задание** | | | `confirm`  | **На сборке**      |  [Перевести сборочное задание на сборку](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm) | `deliver`  | **В доставке**    | [Перевести сборочное задание в доставку](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver) | `receive`  | **Получено покупателем**       | [Сообщить, что заказ принят покупателем](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) <br> | `reject`   | **Отказ покупателя при получении**           |  [Сообщить, что покупатель отказался от заказа](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject) | `cancel`   | **Отменено продавцом**   |  [Отменить сборочное задание](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusCancel) | `cancel_missed_call` | **Отмена по причине недозвона** | Статус меняется автоматически |  <br><br> `wbStatus` — статус системы Wildberries.  Возможные значения `wbStatus`: - `waiting` — сборочное задание в работе - `sold` — заказ получен покупателем - `canceled` — отмена сборочного задания - `canceled_by_client` — покупатель отменил заказ при получении - `declined_by_client` — покупатель отменил заказ в первый чаc <br> Отмена доступна покупателю в первый час с момента заказа, если заказ не переведен на сборку - `defect` — отмена заказа по причине брака - `ready_for_pickup` — заказ прибыл на ПВЗ - `canceled_by_missed_call` — отмена по причине недозвона  <div class=\"description_limit\"> <a href=\'/docs/openapi/api-information#tag/introduction/Limity-zaprosov\'>Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Получить статусы сборочных заданий
      */
-    async postV3DbsOrdersStatusInfo(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbsOrdersStatusInfoRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbsOrdersStatusInfo(dbsApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbsOrdersStatusInfoRaw({ dbsApiOrdersRequestV2: dbsApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**

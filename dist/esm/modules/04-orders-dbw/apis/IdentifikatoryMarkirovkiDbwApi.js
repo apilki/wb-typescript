@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы DBW
- * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>
+ * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { ApiOrdersMetaDleteRequestV2ToJSON, ApiOrdersRequestV2ToJSON, ApiOrdersSGTINsSetRequestToJSON, OrdersDbwApiOrdersMetaDetailsResponseFromJSON, OrdersDbwApiStatusSetResponsesFromJSON, PostV3DbwOrdersMetaDeleteResponse200FromJSON, PutV3DbwOrdersOrderIdMetaGtinRequestToJSON, PutV3DbwOrdersOrderIdMetaImeiRequestToJSON, PutV3DbwOrdersOrderIdMetaUinRequestToJSON, } from '../models/index';
+import { ApiOrdersMetaDleteRequestV2ToJSON, ApiOrdersSGTINsSetRequestToJSON, OrdersDbwApiOrdersMetaDetailsResponseFromJSON, OrdersDbwApiOrdersRequestV2ToJSON, OrdersDbwApiStatusSetResponsesFromJSON, PostV3DbwOrdersMetaDeleteResponse200FromJSON, PutV3DbwOrdersOrderIdMetaGtinRequestToJSON, PutV3DbwOrdersOrderIdMetaImeiRequestToJSON, PutV3DbwOrdersOrderIdMetaUinRequestToJSON, } from '../models/index';
 /**
  *
  */
@@ -53,8 +53,8 @@ export class IdentifikatoryMarkirovkiDbwApi extends runtime.BaseAPI {
      * Получить идентификаторы маркировки сборочных заданий
      */
     async postV3DbwOrdersMetaDetailsRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbwOrdersMetaDetails().');
+        if (requestParameters['ordersDbwApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('ordersDbwApiOrdersRequestV2', 'Required parameter "ordersDbwApiOrdersRequestV2" was null or undefined when calling postV3DbwOrdersMetaDetails().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -67,7 +67,7 @@ export class IdentifikatoryMarkirovkiDbwApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: ApiOrdersRequestV2ToJSON(requestParameters['apiOrdersRequestV2']),
+            body: OrdersDbwApiOrdersRequestV2ToJSON(requestParameters['ordersDbwApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => OrdersDbwApiOrdersMetaDetailsResponseFromJSON(jsonValue));
     }
@@ -75,8 +75,8 @@ export class IdentifikatoryMarkirovkiDbwApi extends runtime.BaseAPI {
      * Метод возвращает идентификаторы маркировки [сборочных заданий](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) и статусы их проверки. <br><br> Перечень идентификаторов маркировки, доступных для сборочного задания, можно получить в [списке новых сборочных заданий](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew), поле `requiredMeta`. Если поле `requiredMeta` не содержит какой-либо идентификатор маркировки, значит, у сборочного задания не может быть этого идентификатора — и добавить его нельзя.<br> Возможные идентификаторы маркировки:   - `imei` — [IMEI](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaImei)   - `uin` — [УИН](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaUin)   - `gtin` — [GTIN](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaGtin)   - `sgtin` — [код маркировки Честного знака](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaSgtin)  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для следующих методов DBW: <ul>     <li>получение и обновление списка контактов</li>     <li>получение и удаление идентификаторов маркировки</li>     <li>методы сборочных заданий</li> </ul>   | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов </div>
      * Получить идентификаторы маркировки сборочных заданий
      */
-    async postV3DbwOrdersMetaDetails(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbwOrdersMetaDetailsRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbwOrdersMetaDetails(ordersDbwApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbwOrdersMetaDetailsRaw({ ordersDbwApiOrdersRequestV2: ordersDbwApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**

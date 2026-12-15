@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Заказы DBW
- * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>
+ * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -17,7 +17,6 @@ exports.instanceOfOrdersDbwApiBatchErrorResponse = instanceOfOrdersDbwApiBatchEr
 exports.OrdersDbwApiBatchErrorResponseFromJSON = OrdersDbwApiBatchErrorResponseFromJSON;
 exports.OrdersDbwApiBatchErrorResponseFromJSONTyped = OrdersDbwApiBatchErrorResponseFromJSONTyped;
 exports.OrdersDbwApiBatchErrorResponseToJSON = OrdersDbwApiBatchErrorResponseToJSON;
-const OrdersDbwApiBatchErrorResponseMetaDetailsInner_1 = require("./OrdersDbwApiBatchErrorResponseMetaDetailsInner");
 /**
  * Check if a given object implements the OrdersDbwApiBatchErrorResponse interface.
  */
@@ -38,7 +37,6 @@ function OrdersDbwApiBatchErrorResponseFromJSONTyped(json, ignoreDiscriminator) 
     return {
         'code': json['code'],
         'detail': json['detail'],
-        'metaDetails': json['metaDetails'] == null ? undefined : (json['metaDetails'].map(OrdersDbwApiBatchErrorResponseMetaDetailsInner_1.OrdersDbwApiBatchErrorResponseMetaDetailsInnerFromJSON)),
     };
 }
 function OrdersDbwApiBatchErrorResponseToJSON(value) {
@@ -48,6 +46,5 @@ function OrdersDbwApiBatchErrorResponseToJSON(value) {
     return {
         'code': value['code'],
         'detail': value['detail'],
-        'metaDetails': value['metaDetails'] == null ? undefined : (value['metaDetails'].map(OrdersDbwApiBatchErrorResponseMetaDetailsInner_1.OrdersDbwApiBatchErrorResponseMetaDetailsInnerToJSON)),
     };
 }

@@ -23,6 +23,8 @@ exports.SupplyTrbxToJSON = SupplyTrbxToJSON;
 function instanceOfSupplyTrbx(value) {
     if (!('id' in value) || value['id'] === undefined)
         return false;
+    if (!('orders' in value) || value['orders'] === undefined)
+        return false;
     return true;
 }
 function SupplyTrbxFromJSON(json) {
@@ -34,6 +36,7 @@ function SupplyTrbxFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'id': json['id'],
+        'orders': json['orders'],
     };
 }
 function SupplyTrbxToJSON(value) {
@@ -42,5 +45,6 @@ function SupplyTrbxToJSON(value) {
     }
     return {
         'id': value['id'],
+        'orders': value['orders'],
     };
 }

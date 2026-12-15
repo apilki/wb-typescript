@@ -15,17 +15,17 @@
  * Check if a given object implements the V2GetConfigResponse interface.
  */
 export function instanceOfV2GetConfigResponse(value) {
+    if (!('cpcStep' in value) || value['cpcStep'] === undefined)
+        return false;
+    if (!('cpmStep' in value) || value['cpmStep'] === undefined)
+        return false;
     if (!('currency' in value) || value['currency'] === undefined)
         return false;
     if (!('currencyCode' in value) || value['currencyCode'] === undefined)
         return false;
-    if (!('cpmStep' in value) || value['cpmStep'] === undefined)
-        return false;
-    if (!('cpcStep' in value) || value['cpcStep'] === undefined)
+    if (!('minDailyLimit' in value) || value['minDailyLimit'] === undefined)
         return false;
     if (!('minTopUp' in value) || value['minTopUp'] === undefined)
-        return false;
-    if (!('minDailyLimit' in value) || value['minDailyLimit'] === undefined)
         return false;
     return true;
 }
@@ -37,12 +37,14 @@ export function V2GetConfigResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'cpcMaxBid': json['cpcMaxBid'] == null ? undefined : json['cpcMaxBid'],
+        'cpcStep': json['cpcStep'],
+        'cpmMaxBid': json['cpmMaxBid'] == null ? undefined : json['cpmMaxBid'],
+        'cpmStep': json['cpmStep'],
         'currency': json['currency'],
         'currencyCode': json['currencyCode'],
-        'cpmStep': json['cpmStep'],
-        'cpcStep': json['cpcStep'],
-        'minTopUp': json['minTopUp'],
         'minDailyLimit': json['minDailyLimit'],
+        'minTopUp': json['minTopUp'],
     };
 }
 export function V2GetConfigResponseToJSON(value) {
@@ -50,11 +52,13 @@ export function V2GetConfigResponseToJSON(value) {
         return value;
     }
     return {
+        'cpcMaxBid': value['cpcMaxBid'],
+        'cpcStep': value['cpcStep'],
+        'cpmMaxBid': value['cpmMaxBid'],
+        'cpmStep': value['cpmStep'],
         'currency': value['currency'],
         'currencyCode': value['currencyCode'],
-        'cpmStep': value['cpmStep'],
-        'cpcStep': value['cpcStep'],
-        'minTopUp': value['minTopUp'],
         'minDailyLimit': value['minDailyLimit'],
+        'minTopUp': value['minTopUp'],
     };
 }

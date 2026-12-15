@@ -19,7 +19,7 @@ export interface GetV1PromotionCountResponse200AdvertsInner {
     /**
      * Тип кампании:
      *   - `8` — кампания с единой ставкой (**устаревший тип**)
-     *   - `9` — кампания с единой или ручной ставкой. Тип ставки вы можете получить с помощью метода Информация о кампаниях, поле `bid_type`
+     *   - `9` — кампания с единой или ручной ставкой
      *
      * @type {number}
      * @memberof GetV1PromotionCountResponse200AdvertsInner

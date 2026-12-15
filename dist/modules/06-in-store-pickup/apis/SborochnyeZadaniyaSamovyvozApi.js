@@ -202,7 +202,7 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InStorePickupApiStatusSetResponsesFromJSON)(jsonValue));
     }
@@ -210,8 +210,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Переводит [сборочные задания](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) из [статусов](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusInfo) `new`, `confirm`, `prepare` в статус `cancel` — отменено продавцом.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Отменить сборочные задания
      */
-    async postV3ClickCollectOrdersStatusCancel(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersStatusCancelRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersStatusCancel(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersStatusCancelRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -230,7 +230,7 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InStorePickupApiStatusSetResponsesFromJSON)(jsonValue));
     }
@@ -238,8 +238,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) из [статуса](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusInfo) `new` — новый — в статус `confirm` — на сборке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Перевести сборочные задания на сборку
      */
-    async postV3ClickCollectOrdersStatusConfirm(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersStatusConfirmRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersStatusConfirm(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersStatusConfirmRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -247,8 +247,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Получить статусы сборочных заданий
      */
     async postV3ClickCollectOrdersStatusInfoRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3ClickCollectOrdersStatusInfo().');
+        if (requestParameters['inStorePickupApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('inStorePickupApiOrdersRequestV2', 'Required parameter "inStorePickupApiOrdersRequestV2" was null or undefined when calling postV3ClickCollectOrdersStatusInfo().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -261,7 +261,7 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InStorePickupApiOrderStatusesV2FromJSON)(jsonValue));
     }
@@ -269,8 +269,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Метод возвращает статусы [сборочных заданий](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) по их ID. <br><br> `supplierStatus` — статус сборочного задания. Триггер его изменения - действие самого продавца.  Возможные значения `supplierStatus`: | Статус   | Описание            | Как перевести сборочное задание в данный статус | | -------  | ---------           | --------------------------------------| | `new`      | **Новое сборочное задание** | | `confirm`  | **На сборке**  |  [Перевести сборочное задание на сборку](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusConfirm) | `prepare`  | **Готов к выдаче** |  [Сообщить, что сборочное задание готово к выдаче](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusPrepare) | `receive`  | **Получено покупателем**   | [Сообщить, что заказ принят покупателем](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReceive) | `reject`  | **Отказ покупателя при получении**    |   [Сообщить, что покупатель отказался от заказа](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReject) | `cancel`   | **Отменено продавцом**    |   [Отменить сборочное задание](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusCancel) | `cancel_shelf_life` | **Отмена по истечении срока хранения**    |   Переводится автоматически по возникновению события  <br><br> `wbStatus` — статус системы Wildberries.  Возможные значения `wbStatus`: - `waiting` - сборочное задание в работе - `sold` - заказ получен покупателем - `canceled` - отмена сборочного задания - `canceled_by_client` - покупатель отменил заказ при получении - `declined_by_client` - покупатель отменил заказ в первый чаc <br> Отмена доступна покупателю в первый час с момента заказа, если заказ не переведён на сборку - `defect` - отмена заказа по причине брака - `ready_for_pickup` - заказ готов к выдаче  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Получить статусы сборочных заданий
      */
-    async postV3ClickCollectOrdersStatusInfo(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersStatusInfoRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersStatusInfo(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersStatusInfoRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -289,7 +289,7 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ApiMetaDetailsResponseFromJSON)(jsonValue));
     }
@@ -297,8 +297,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) из [статуса](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusInfo) `confirm` — на сборке — в статус `prepare` — готово к выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Сообщить, что сборочные задания готовы к выдаче
      */
-    async postV3ClickCollectOrdersStatusPrepare(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersStatusPrepareRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersStatusPrepare(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersStatusPrepareRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -317,7 +317,7 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InStorePickupApiStatusSetResponsesFromJSON)(jsonValue));
     }
@@ -325,8 +325,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) из [статуса](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusInfo) `prepare` — готово к выдаче — в статус `receive` — получено покупателем.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Сообщить, что заказы приняты покупателями
      */
-    async postV3ClickCollectOrdersStatusReceive(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersStatusReceiveRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersStatusReceive(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersStatusReceiveRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**
@@ -345,7 +345,7 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InStorePickupApiStatusSetResponsesFromJSON)(jsonValue));
     }
@@ -353,8 +353,8 @@ class SborochnyeZadaniyaSamovyvozApi extends runtime.BaseAPI {
      * Метод переводит [сборочные задания](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) из [статуса](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusInfo) `prepare` — готово к выдаче — в статус `reject` — отказ при получении.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 10 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>
      * Сообщить об отказе от заказов
      */
-    async postV3ClickCollectOrdersStatusReject(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersStatusRejectRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersStatusReject(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersStatusRejectRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
 }

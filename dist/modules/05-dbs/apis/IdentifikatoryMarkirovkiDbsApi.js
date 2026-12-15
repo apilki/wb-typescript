@@ -87,8 +87,8 @@ class IdentifikatoryMarkirovkiDbsApi extends runtime.BaseAPI {
      * Получить идентификаторы маркировки сборочных заданий
      */
     async postV3DbsOrdersMetaDetailsRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersMetaDetails().');
+        if (requestParameters['dbsApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('dbsApiOrdersRequestV2', 'Required parameter "dbsApiOrdersRequestV2" was null or undefined when calling postV3DbsOrdersMetaDetails().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -101,7 +101,7 @@ class IdentifikatoryMarkirovkiDbsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.DbsApiOrdersRequestV2ToJSON)(requestParameters['dbsApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DbsApiOrdersMetaDetailsResponseFromJSON)(jsonValue));
     }
@@ -109,8 +109,8 @@ class IdentifikatoryMarkirovkiDbsApi extends runtime.BaseAPI {
      * Метод возвращает идентификаторы маркировки [сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders) и статусы их проверки. <br><br> Перечень идентификаторов маркировки, доступных для сборочного задания, можно получить в [списке новых сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew), поле `requiredMeta`. Если поле `requiredMeta` не содержит какой-либо идентификатор маркировки, значит, у сборочного задания не может быть этого идентификатора — и добавить его нельзя.<br> Возможные идентификаторы маркировки:   - `imei` — [IMEI](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaImei)   - `uin` — [УИН](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaUin)   - `gtin` — [GTIN](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaGtin)   - `sgtin` — [код маркировки Честного знака](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin)   - `customsDeclaration` — [номер ДТ](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaCustomsDeclaration)   - `originCountryCode` — [числовой код страны происхождения товара](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaCustomsDeclaration) из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269)  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки DBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить идентификаторы маркировки сборочных заданий
      */
-    async postV3DbsOrdersMetaDetails(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3DbsOrdersMetaDetailsRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3DbsOrdersMetaDetails(dbsApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3DbsOrdersMetaDetailsRaw({ dbsApiOrdersRequestV2: dbsApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**

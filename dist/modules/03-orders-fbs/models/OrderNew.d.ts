@@ -165,6 +165,14 @@ export interface OrderNew {
      */
     chrtId: number;
     /**
+     * ID для группировки заказов одного покупателя в одну посылку.<br>
+     * Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+     *
+     * @type {number}
+     * @memberof OrderNew
+     */
+    userId?: number | null;
+    /**
      * Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
      *
      * @type {number}

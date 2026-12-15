@@ -34,6 +34,8 @@ __exportStar(require("./GetV3SuppliesOrdersReshipmentResponse200"), exports);
 __exportStar(require("./GetV3SuppliesOrdersReshipmentResponse200OrdersInner"), exports);
 __exportStar(require("./GetV3SuppliesResponse200"), exports);
 __exportStar(require("./GetV3SuppliesSupplyIdBarcodeResponse200"), exports);
+__exportStar(require("./GetV3SuppliesSupplyIdResponse200"), exports);
+__exportStar(require("./GetV3SuppliesSupplyIdResponse200AllOf2"), exports);
 __exportStar(require("./GetV3SuppliesSupplyIdTrbxResponse200"), exports);
 __exportStar(require("./MetaDetailsInner"), exports);
 __exportStar(require("./Model409SupplyDeliverError"), exports);

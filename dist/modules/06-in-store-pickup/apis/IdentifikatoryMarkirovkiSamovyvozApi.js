@@ -87,8 +87,8 @@ class IdentifikatoryMarkirovkiSamovyvozApi extends runtime.BaseAPI {
      * Получить идентификаторы маркировки сборочных заданий
      */
     async postV3ClickCollectOrdersMetaDetailsRaw(requestParameters, initOverrides) {
-        if (requestParameters['apiOrdersRequestV2'] == null) {
-            throw new runtime.RequiredError('apiOrdersRequestV2', 'Required parameter "apiOrdersRequestV2" was null or undefined when calling postV3ClickCollectOrdersMetaDetails().');
+        if (requestParameters['inStorePickupApiOrdersRequestV2'] == null) {
+            throw new runtime.RequiredError('inStorePickupApiOrdersRequestV2', 'Required parameter "inStorePickupApiOrdersRequestV2" was null or undefined when calling postV3ClickCollectOrdersMetaDetails().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -101,7 +101,7 @@ class IdentifikatoryMarkirovkiSamovyvozApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ApiOrdersRequestV2ToJSON)(requestParameters['apiOrdersRequestV2']),
+            body: (0, index_1.InStorePickupApiOrdersRequestV2ToJSON)(requestParameters['inStorePickupApiOrdersRequestV2']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InStorePickupApiOrdersMetaDetailsResponseFromJSON)(jsonValue));
     }
@@ -109,8 +109,8 @@ class IdentifikatoryMarkirovkiSamovyvozApi extends runtime.BaseAPI {
      * Метод возвращает идентификаторы маркировки [сборочных заданий ](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) и статусы их проверки.<br><br>  Перечень идентификаторов маркировки, доступных для сборочного задания, можно получить в [списке новых сборочных заданий](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrdersNew), поле `requiredMeta`. Если поле `requiredMeta` не содержит какой-либо идентификатор маркировки, значит, у сборочного задания не может быть этого идентификатора — и добавить его нельзя.<br> Возможные идентификаторы маркировки:   - `imei` — [IMEI](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaImei)   - `uin` — [УИН](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaUin)   - `gtin` — [GTIN](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaGtin)   - `sgtin` — [код маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaSgtin)   - `customsDeclaration` — [номер ДТ](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaCustomsDeclaration)   - `originCountryCode` — [числовой код страны происхождения товара](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaCustomsDeclaration) из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269)  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки Самовывоз</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 150 запросов | 400 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div>
      * Получить идентификаторы маркировки сборочных заданий
      */
-    async postV3ClickCollectOrdersMetaDetails(apiOrdersRequestV2, initOverrides) {
-        const response = await this.postV3ClickCollectOrdersMetaDetailsRaw({ apiOrdersRequestV2: apiOrdersRequestV2 }, initOverrides);
+    async postV3ClickCollectOrdersMetaDetails(inStorePickupApiOrdersRequestV2, initOverrides) {
+        const response = await this.postV3ClickCollectOrdersMetaDetailsRaw({ inStorePickupApiOrdersRequestV2: inStorePickupApiOrdersRequestV2 }, initOverrides);
         return await response.value();
     }
     /**

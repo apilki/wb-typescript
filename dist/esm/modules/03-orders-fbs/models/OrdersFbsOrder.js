@@ -125,6 +125,7 @@ export function OrdersFbsOrderFromJSONTyped(json, ignoreDiscriminator) {
         'comment': json['comment'],
         'isZeroOrder': json['isZeroOrder'],
         'trackNumber': json['trackNumber'],
+        'isPickupPointShipmentAllowed': json['isPickupPointShipmentAllowed'] == null ? undefined : json['isPickupPointShipmentAllowed'],
         'options': OrdersFbsOrderOptionsFromJSON(json['options']),
     };
 }
@@ -158,6 +159,7 @@ export function OrdersFbsOrderToJSON(value) {
         'comment': value['comment'],
         'isZeroOrder': value['isZeroOrder'],
         'trackNumber': value['trackNumber'],
+        'isPickupPointShipmentAllowed': value['isPickupPointShipmentAllowed'],
         'options': OrdersFbsOrderOptionsToJSON(value['options']),
     };
 }

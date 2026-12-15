@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { DeleteV3SuppliesSupplyIdTrbxRequestToJSON, GetSuppliesWaybillStatusRequestToJSON, GetSuppliesWaybillStatusResponseFromJSON, GetV3SuppliesResponse200FromJSON, GetV3SuppliesSupplyIdBarcodeResponse200FromJSON, GetV3SuppliesSupplyIdTrbxResponse200FromJSON, PatchV3FbsSuppliesShippingMethodRequestToJSON, PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSON, PatchV3FbsSuppliesWaybillRequestToJSON, PatchV3SuppliesSupplyIdOrdersRequestToJSON, PostV3SuppliesRequestToJSON, PostV3SuppliesResponse201FromJSON, PostV3SuppliesSupplyIdTrbxRequestToJSON, PostV3SuppliesSupplyIdTrbxResponse201FromJSON, PostV3SuppliesSupplyIdTrbxStickersResponse200FromJSON, SupplyFromJSON, SupplyDispatchPointsResponseFromJSON, UpdateSuppliesDispatchMethodResponseFromJSON, UpdateSuppliesWaybillResponseFromJSON, V3SupplyOrderIDsAPIFromJSON, V3TransferOrdersToAssemblyResponseFromJSON, } from '../models/index';
+import { DeleteV3SuppliesSupplyIdTrbxRequestToJSON, GetSuppliesWaybillStatusRequestToJSON, GetSuppliesWaybillStatusResponseFromJSON, GetV3SuppliesResponse200FromJSON, GetV3SuppliesSupplyIdBarcodeResponse200FromJSON, GetV3SuppliesSupplyIdResponse200FromJSON, GetV3SuppliesSupplyIdTrbxResponse200FromJSON, PatchV3FbsSuppliesShippingMethodRequestToJSON, PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSON, PatchV3FbsSuppliesWaybillRequestToJSON, PatchV3SuppliesSupplyIdOrdersRequestToJSON, PostV3SuppliesRequestToJSON, PostV3SuppliesResponse201FromJSON, PostV3SuppliesSupplyIdTrbxRequestToJSON, PostV3SuppliesSupplyIdTrbxResponse201FromJSON, PostV3SuppliesSupplyIdTrbxStickersResponse200FromJSON, SupplyDispatchPointsResponseFromJSON, UpdateSuppliesDispatchMethodResponseFromJSON, UpdateSuppliesWaybillResponseFromJSON, V3SupplyOrderIDsAPIFromJSON, V3TransferOrdersToAssemblyResponseFromJSON, } from '../models/index';
 /**
  *
  */
@@ -176,7 +176,7 @@ export class PostavkiFbsApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => SupplyFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetV3SuppliesSupplyIdResponse200FromJSON(jsonValue));
     }
     /**
      * Метод возвращает подробную информацию о поставке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div>

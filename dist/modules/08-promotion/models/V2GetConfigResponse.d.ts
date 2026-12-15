@@ -16,6 +16,30 @@
  */
 export interface V2GetConfigResponse {
     /**
+     * Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     * @type {number}
+     * @memberof V2GetConfigResponse
+     */
+    cpcMaxBid?: number;
+    /**
+     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+     * @type {number}
+     * @memberof V2GetConfigResponse
+     */
+    cpcStep: number;
+    /**
+     * Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     * @type {number}
+     * @memberof V2GetConfigResponse
+     */
+    cpmMaxBid?: number;
+    /**
+     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+     * @type {number}
+     * @memberof V2GetConfigResponse
+     */
+    cpmStep: number;
+    /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      * @type {string}
      * @memberof V2GetConfigResponse
@@ -28,17 +52,12 @@ export interface V2GetConfigResponse {
      */
     currencyCode: number;
     /**
-     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+     * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     *
      * @type {number}
      * @memberof V2GetConfigResponse
      */
-    cpmStep: number;
-    /**
-     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-     * @type {number}
-     * @memberof V2GetConfigResponse
-     */
-    cpcStep: number;
+    minDailyLimit: number;
     /**
      * Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      *  Например, минимальная сумма пополнения бюджета при `"minTopUp": 10000` и `"currency": "UZS"` — 100 узбекских сум
@@ -47,13 +66,6 @@ export interface V2GetConfigResponse {
      * @memberof V2GetConfigResponse
      */
     minTopUp: number;
-    /**
-     * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-     *
-     * @type {number}
-     * @memberof V2GetConfigResponse
-     */
-    minDailyLimit: number;
 }
 /**
  * Check if a given object implements the V2GetConfigResponse interface.

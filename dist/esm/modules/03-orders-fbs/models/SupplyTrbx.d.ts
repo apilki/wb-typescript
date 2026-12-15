@@ -21,6 +21,12 @@ export interface SupplyTrbx {
      * @memberof SupplyTrbx
      */
     id: string;
+    /**
+     * ID сборочных заданий грузоместа
+     * @type {Array<number>}
+     * @memberof SupplyTrbx
+     */
+    orders: Array<number>;
 }
 /**
  * Check if a given object implements the SupplyTrbx interface.

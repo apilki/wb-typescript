@@ -1,6 +1,6 @@
 /**
  * Заказы DBW
- * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>
+ * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -10,12 +10,12 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ApiOrdersMetaDleteRequestV2, ApiOrdersRequestV2, ApiOrdersSGTINsSetRequest, OrdersDbwApiOrdersMetaDetailsResponse, OrdersDbwApiStatusSetResponses, PostV3DbwOrdersMetaDeleteResponse200, PutV3DbwOrdersOrderIdMetaGtinRequest, PutV3DbwOrdersOrderIdMetaImeiRequest, PutV3DbwOrdersOrderIdMetaUinRequest } from '../models/index';
+import type { ApiOrdersMetaDleteRequestV2, ApiOrdersSGTINsSetRequest, OrdersDbwApiOrdersMetaDetailsResponse, OrdersDbwApiOrdersRequestV2, OrdersDbwApiStatusSetResponses, PostV3DbwOrdersMetaDeleteResponse200, PutV3DbwOrdersOrderIdMetaGtinRequest, PutV3DbwOrdersOrderIdMetaImeiRequest, PutV3DbwOrdersOrderIdMetaUinRequest } from '../models/index';
 export interface IdentifikatoryMarkirovkiDbwApiPostV3DbwOrdersMetaDeleteRequest {
     apiOrdersMetaDleteRequestV2: ApiOrdersMetaDleteRequestV2;
 }
 export interface IdentifikatoryMarkirovkiDbwApiPostV3DbwOrdersMetaDetailsRequest {
-    apiOrdersRequestV2: ApiOrdersRequestV2;
+    ordersDbwApiOrdersRequestV2: OrdersDbwApiOrdersRequestV2;
 }
 export interface IdentifikatoryMarkirovkiDbwApiPostV3DbwOrdersMetaSgtinRequest {
     apiOrdersSGTINsSetRequest: ApiOrdersSGTINsSetRequest;
@@ -55,7 +55,7 @@ export declare class IdentifikatoryMarkirovkiDbwApi extends runtime.BaseAPI {
      * Метод возвращает идентификаторы маркировки [сборочных заданий](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) и статусы их проверки. <br><br> Перечень идентификаторов маркировки, доступных для сборочного задания, можно получить в [списке новых сборочных заданий](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew), поле `requiredMeta`. Если поле `requiredMeta` не содержит какой-либо идентификатор маркировки, значит, у сборочного задания не может быть этого идентификатора — и добавить его нельзя.<br> Возможные идентификаторы маркировки:   - `imei` — [IMEI](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaImei)   - `uin` — [УИН](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaUin)   - `gtin` — [GTIN](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaGtin)   - `sgtin` — [код маркировки Честного знака](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaSgtin)  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для следующих методов DBW: <ul>     <li>получение и обновление списка контактов</li>     <li>получение и удаление идентификаторов маркировки</li>     <li>методы сборочных заданий</li> </ul>   | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов </div>
      * Получить идентификаторы маркировки сборочных заданий
      */
-    postV3DbwOrdersMetaDetails(apiOrdersRequestV2: ApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OrdersDbwApiOrdersMetaDetailsResponse>;
+    postV3DbwOrdersMetaDetails(ordersDbwApiOrdersRequestV2: OrdersDbwApiOrdersRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OrdersDbwApiOrdersMetaDetailsResponse>;
     /**
      * Метод обновляет код маркировки [Честного знака](https://честныйзнак.рф/) в [идентификаторах маркировки сборочных заданий](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaDetails).<br> Закрепить код маркировки можно только за сборочным заданием в [статусе](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `confirm` и если в [идентификаторах маркировки сборочного задания](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaDetails) есть поле `sgtin`. <br><br> Получить загруженные маркировки можно в [идентификаторах маркировки сборочного задания](/openapi/orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaDetails).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для следующих методов DBW: <ul>     <li>получение и обновление списка контактов</li>     <li>получение и удаление идентификаторов маркировки</li>     <li>методы сборочных заданий</li> </ul>   | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов </div>
      * Закрепить коды маркировки Честного знака за сборочными заданиями
