@@ -15,6 +15,18 @@
  * Check if a given object implements the ModelsExciseReportResponseDataInner interface.
  */
 export function instanceOfModelsExciseReportResponseDataInner(value) {
+    if (!('currency_name_short' in value) || value['currency_name_short'] === undefined)
+        return false;
+    if (!('excise_short' in value) || value['excise_short'] === undefined)
+        return false;
+    if (!('fiscal_dt' in value) || value['fiscal_dt'] === undefined)
+        return false;
+    if (!('name' in value) || value['name'] === undefined)
+        return false;
+    if (!('price' in value) || value['price'] === undefined)
+        return false;
+    if (!('srid' in value) || value['srid'] === undefined)
+        return false;
     return true;
 }
 export function ModelsExciseReportResponseDataInnerFromJSON(json) {
@@ -26,17 +38,17 @@ export function ModelsExciseReportResponseDataInnerFromJSONTyped(json, ignoreDis
     }
     return {
         'barcode': json['barcode'] == null ? undefined : json['barcode'],
-        'currency_name_short': json['currency_name_short'] == null ? undefined : json['currency_name_short'],
-        'excise_short': json['excise_short'] == null ? undefined : json['excise_short'],
+        'currency_name_short': json['currency_name_short'],
+        'excise_short': json['excise_short'],
         'fiscal_doc_number': json['fiscal_doc_number'] == null ? undefined : json['fiscal_doc_number'],
         'fiscal_drive_number': json['fiscal_drive_number'] == null ? undefined : json['fiscal_drive_number'],
-        'fiscal_dt': json['fiscal_dt'] == null ? undefined : json['fiscal_dt'],
-        'name': json['name'] == null ? undefined : json['name'],
+        'fiscal_dt': json['fiscal_dt'],
+        'name': json['name'],
         'nm_id': json['nm_id'] == null ? undefined : json['nm_id'],
         'operation_type_id': json['operation_type_id'] == null ? undefined : json['operation_type_id'],
-        'price': json['price'] == null ? undefined : json['price'],
+        'price': json['price'],
         'rid': json['rid'] == null ? undefined : json['rid'],
-        'srid': json['srid'] == null ? undefined : json['srid'],
+        'srid': json['srid'],
     };
 }
 export function ModelsExciseReportResponseDataInnerToJSON(value) {

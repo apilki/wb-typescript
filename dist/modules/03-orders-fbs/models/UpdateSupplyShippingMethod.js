@@ -29,8 +29,6 @@ exports.UpdateSupplyShippingMethodShippingTypeEnum = {
  * Check if a given object implements the UpdateSupplyShippingMethod interface.
  */
 function instanceOfUpdateSupplyShippingMethod(value) {
-    if (!('shippingDt' in value) || value['shippingDt'] === undefined)
-        return false;
     if (!('shippingPointId' in value) || value['shippingPointId'] === undefined)
         return false;
     if (!('shippingType' in value) || value['shippingType'] === undefined)
@@ -47,7 +45,7 @@ function UpdateSupplyShippingMethodFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'shippingDt': json['shippingDt'],
+        'shippingDt': json['shippingDt'] == null ? undefined : json['shippingDt'],
         'shippingPointId': json['shippingPointId'],
         'shippingType': json['shippingType'],
         'supplyId': json['supplyId'],

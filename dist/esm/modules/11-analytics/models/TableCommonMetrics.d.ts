@@ -86,13 +86,13 @@ export interface TableCommonMetrics {
      */
     avgStockTurnover: TableCommonMetricsAvgStockTurnover;
     /**
-     * В пути к клиенту, шт.
+     * В пути к покупателю, шт.
      * @type {number}
      * @memberof TableCommonMetrics
      */
     toClientCount: number;
     /**
-     * В пути от клиента, шт.
+     * В пути от покупателя, шт.
      * @type {number}
      * @memberof TableCommonMetrics
      */

@@ -16,11 +16,11 @@
  */
 export interface UpdateSupplyShippingMethod {
     /**
-     * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+     * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ ("cargoType":1) и КГТ+ ("cargoType":3)
      * @type {string}
      * @memberof UpdateSupplyShippingMethod
      */
-    shippingDt: string;
+    shippingDt?: string;
     /**
      * ID пункта отгрузки. Можно получить с помощью отдельного метода
      * @type {number}

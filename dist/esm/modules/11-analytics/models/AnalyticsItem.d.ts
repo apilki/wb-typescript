@@ -66,7 +66,7 @@ export interface AnalyticsItem {
      */
     productRating: number;
     /**
-     * Оценка пользователей
+     * Оценка покупателей
      * @type {number}
      * @memberof AnalyticsItem
      */

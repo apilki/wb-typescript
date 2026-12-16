@@ -29,11 +29,11 @@ function instanceOfItemReturns200ResponseReportInner(value) {
         return false;
     if (!('dstOfficeAddress' in value) || value['dstOfficeAddress'] === undefined)
         return false;
-    if (!('kiz' in value) || value['kiz'] === undefined)
-        return false;
     if (!('dstOfficeId' in value) || value['dstOfficeId'] === undefined)
         return false;
     if (!('expiredDt' in value) || value['expiredDt'] === undefined)
+        return false;
+    if (!('kiz' in value) || value['kiz'] === undefined)
         return false;
     if (!('nmId' in value) || value['nmId'] === undefined)
         return false;
@@ -71,9 +71,9 @@ function ItemReturns200ResponseReportInnerFromJSONTyped(json, ignoreDiscriminato
         'brand': json['brand'],
         'completedDt': json['completedDt'],
         'dstOfficeAddress': json['dstOfficeAddress'],
-        'kiz': json['kiz'],
         'dstOfficeId': json['dstOfficeId'],
         'expiredDt': json['expiredDt'],
+        'kiz': json['kiz'],
         'nmId': json['nmId'],
         'orderDt': (new Date(json['orderDt'])),
         'orderId': json['orderId'],
@@ -86,6 +86,8 @@ function ItemReturns200ResponseReportInnerFromJSONTyped(json, ignoreDiscriminato
         'stickerId': json['stickerId'],
         'subjectName': json['subjectName'],
         'techSize': json['techSize'],
+        'repaymentMethod': json['repaymentMethod'] == null ? undefined : json['repaymentMethod'],
+        'trackingNumber': json['trackingNumber'] == null ? undefined : json['trackingNumber'],
     };
 }
 function ItemReturns200ResponseReportInnerToJSON(value) {
@@ -97,9 +99,9 @@ function ItemReturns200ResponseReportInnerToJSON(value) {
         'brand': value['brand'],
         'completedDt': value['completedDt'],
         'dstOfficeAddress': value['dstOfficeAddress'],
-        'kiz': value['kiz'],
         'dstOfficeId': value['dstOfficeId'],
         'expiredDt': value['expiredDt'],
+        'kiz': value['kiz'],
         'nmId': value['nmId'],
         'orderDt': ((value['orderDt']).toISOString().substring(0, 10)),
         'orderId': value['orderId'],
@@ -112,5 +114,7 @@ function ItemReturns200ResponseReportInnerToJSON(value) {
         'stickerId': value['stickerId'],
         'subjectName': value['subjectName'],
         'techSize': value['techSize'],
+        'repaymentMethod': value['repaymentMethod'],
+        'trackingNumber': value['trackingNumber'],
     };
 }

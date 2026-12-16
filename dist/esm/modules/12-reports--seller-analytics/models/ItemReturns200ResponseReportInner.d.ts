@@ -40,12 +40,6 @@ export interface ItemReturns200ResponseReportInner {
      */
     dstOfficeAddress: string;
     /**
-     * Код маркировки [Честного знака](https://честныйзнак.рф/)
-     * @type {string}
-     * @memberof ItemReturns200ResponseReportInner
-     */
-    kiz: string | null;
-    /**
      * ID ПВЗ для выдачи возврата продавцу
      * @type {number}
      * @memberof ItemReturns200ResponseReportInner
@@ -57,6 +51,12 @@ export interface ItemReturns200ResponseReportInner {
      * @memberof ItemReturns200ResponseReportInner
      */
     expiredDt: string | null;
+    /**
+     * Код маркировки [Честного знака](https://честныйзнак.рф/)
+     * @type {string}
+     * @memberof ItemReturns200ResponseReportInner
+     */
+    kiz: string | null;
     /**
      * Артикул WB
      * @type {number}
@@ -129,6 +129,18 @@ export interface ItemReturns200ResponseReportInner {
      * @memberof ItemReturns200ResponseReportInner
      */
     techSize: string;
+    /**
+     * Способ возврата. Только для трансграничных возвратов
+     * @type {string}
+     * @memberof ItemReturns200ResponseReportInner
+     */
+    repaymentMethod?: string;
+    /**
+     * Трек-номер. Только для трансграничных возвратов
+     * @type {string}
+     * @memberof ItemReturns200ResponseReportInner
+     */
+    trackingNumber?: string;
 }
 /**
  * Check if a given object implements the ItemReturns200ResponseReportInner interface.

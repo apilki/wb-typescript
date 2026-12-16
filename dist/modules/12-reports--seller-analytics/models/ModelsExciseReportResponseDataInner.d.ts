@@ -26,13 +26,13 @@ export interface ModelsExciseReportResponseDataInner {
      * @type {string}
      * @memberof ModelsExciseReportResponseDataInner
      */
-    currency_name_short?: string;
+    currency_name_short: string;
     /**
      * Код маркировки
      * @type {string}
      * @memberof ModelsExciseReportResponseDataInner
      */
-    excise_short?: string;
+    excise_short: string;
     /**
      * Номер фискального документа (чека полного расчёта), если есть
      * @type {number}
@@ -50,13 +50,13 @@ export interface ModelsExciseReportResponseDataInner {
      * @type {string}
      * @memberof ModelsExciseReportResponseDataInner
      */
-    fiscal_dt?: string;
+    fiscal_dt: string;
     /**
      * Страна покупателя
      * @type {string}
      * @memberof ModelsExciseReportResponseDataInner
      */
-    name?: string;
+    name: string;
     /**
      * Артикул WB
      * @type {number}
@@ -78,7 +78,7 @@ export interface ModelsExciseReportResponseDataInner {
      * @type {number}
      * @memberof ModelsExciseReportResponseDataInner
      */
-    price?: number;
+    price: number;
     /**
      * `Rid`
      *
@@ -92,7 +92,7 @@ export interface ModelsExciseReportResponseDataInner {
      * @type {string}
      * @memberof ModelsExciseReportResponseDataInner
      */
-    srid?: string;
+    srid: string;
 }
 /**
  * Check if a given object implements the ModelsExciseReportResponseDataInner interface.

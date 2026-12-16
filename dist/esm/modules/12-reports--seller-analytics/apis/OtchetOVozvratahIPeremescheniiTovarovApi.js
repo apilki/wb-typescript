@@ -44,6 +44,9 @@ export class OtchetOVozvratahIPeremescheniiTovarovApi extends runtime.BaseAPI {
         if (requestParameters['offset'] != null) {
             queryParameters['offset'] = requestParameters['offset'];
         }
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
+        }
         const headerParameters = {};
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
@@ -60,8 +63,8 @@ export class OtchetOVozvratahIPeremescheniiTovarovApi extends runtime.BaseAPI {
      * Метод возвращает отчёт о [возвратах товаров продавцу](https://seller.wildberries.ru/return-transfer-reports).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 1 запрос | 1 мин | 10 запросов | | Сервисный | 1 мин | 1 запрос | 1 мин | 10 запросов | | Базовый с секретом | 1 мин | 1 запрос | 1 мин | 10 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос | </div>
      * Получить отчёт
      */
-    async getV1ItemReturns(dateFrom, dateTo, status, limit, offset, initOverrides) {
-        const response = await this.getV1ItemReturnsRaw({ dateFrom: dateFrom, dateTo: dateTo, status: status, limit: limit, offset: offset }, initOverrides);
+    async getV1ItemReturns(dateFrom, dateTo, status, limit, offset, locale, initOverrides) {
+        const response = await this.getV1ItemReturnsRaw({ dateFrom: dateFrom, dateTo: dateTo, status: status, limit: limit, offset: offset, locale: locale }, initOverrides);
         switch (response.raw.status) {
             case 200:
                 return await response.value();

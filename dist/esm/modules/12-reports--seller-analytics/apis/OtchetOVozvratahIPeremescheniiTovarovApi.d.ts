@@ -17,6 +17,7 @@ export interface OtchetOVozvratahIPeremescheniiTovarovApiGetV1ItemReturnsRequest
     status?: GetV1ItemReturnsStatusEnum;
     limit?: number;
     offset?: number;
+    locale?: string;
 }
 /**
  *
@@ -31,7 +32,7 @@ export declare class OtchetOVozvratahIPeremescheniiTovarovApi extends runtime.Ba
      * Метод возвращает отчёт о [возвратах товаров продавцу](https://seller.wildberries.ru/return-transfer-reports).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 1 запрос | 1 мин | 10 запросов | | Сервисный | 1 мин | 1 запрос | 1 мин | 10 запросов | | Базовый с секретом | 1 мин | 1 запрос | 1 мин | 10 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос | </div>
      * Получить отчёт
      */
-    getV1ItemReturns(dateFrom: Date, dateTo: Date, status?: GetV1ItemReturnsStatusEnum, limit?: number, offset?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ItemReturns200Response | null | undefined>;
+    getV1ItemReturns(dateFrom: Date, dateTo: Date, status?: GetV1ItemReturnsStatusEnum, limit?: number, offset?: number, locale?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ItemReturns200Response | null | undefined>;
 }
 /**
  * @export
