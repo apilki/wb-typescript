@@ -31,7 +31,7 @@ function OrderDBSOptionsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'isB2b': json['isB2b'] == null ? undefined : json['isB2b'],
+        'isB2B': json['isB2B'] == null ? undefined : json['isB2B'],
     };
 }
 function OrderDBSOptionsToJSON(value) {
@@ -39,6 +39,6 @@ function OrderDBSOptionsToJSON(value) {
         return value;
     }
     return {
-        'isB2b': value['isB2b'],
+        'isB2B': value['isB2B'],
     };
 }

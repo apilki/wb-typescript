@@ -23,7 +23,7 @@ export interface OrderDBSOptions {
      * @type {boolean}
      * @memberof OrderDBSOptions
      */
-    isB2b?: boolean;
+    isB2B?: boolean;
 }
 /**
  * Check if a given object implements the OrderDBSOptions interface.

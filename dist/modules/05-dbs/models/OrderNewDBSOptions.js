@@ -21,7 +21,7 @@ exports.OrderNewDBSOptionsToJSON = OrderNewDBSOptionsToJSON;
  * Check if a given object implements the OrderNewDBSOptions interface.
  */
 function instanceOfOrderNewDBSOptions(value) {
-    if (!('isB2b' in value) || value['isB2b'] === undefined)
+    if (!('isB2B' in value) || value['isB2B'] === undefined)
         return false;
     return true;
 }
@@ -33,7 +33,7 @@ function OrderNewDBSOptionsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'isB2b': json['isB2b'],
+        'isB2B': json['isB2B'],
     };
 }
 function OrderNewDBSOptionsToJSON(value) {
@@ -41,6 +41,6 @@ function OrderNewDBSOptionsToJSON(value) {
         return value;
     }
     return {
-        'isB2b': value['isB2b'],
+        'isB2B': value['isB2B'],
     };
 }

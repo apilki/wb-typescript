@@ -207,7 +207,7 @@ export interface OrderNewDBS {
      * @type {number}
      * @memberof OrderNewDBS
      */
-    wbStickerId: number;
+    wbStickerId: number | null;
 }
 /**
  * @export
