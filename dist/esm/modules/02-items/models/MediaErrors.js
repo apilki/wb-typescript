@@ -15,6 +15,14 @@
  * Check if a given object implements the MediaErrors interface.
  */
 export function instanceOfMediaErrors(value) {
+    if (!('additionalErrors' in value) || value['additionalErrors'] === undefined)
+        return false;
+    if (!('data' in value) || value['data'] === undefined)
+        return false;
+    if (!('error' in value) || value['error'] === undefined)
+        return false;
+    if (!('errorText' in value) || value['errorText'] === undefined)
+        return false;
     return true;
 }
 export function MediaErrorsFromJSON(json) {
@@ -25,10 +33,10 @@ export function MediaErrorsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'additionalErrors': json['additionalErrors'] == null ? undefined : json['additionalErrors'],
-        'data': json['data'] == null ? undefined : json['data'],
-        'error': json['error'] == null ? undefined : json['error'],
-        'errorText': json['errorText'] == null ? undefined : json['errorText'],
+        'additionalErrors': json['additionalErrors'],
+        'data': json['data'],
+        'error': json['error'],
+        'errorText': json['errorText'],
     };
 }
 export function MediaErrorsToJSON(value) {

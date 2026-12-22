@@ -79,7 +79,7 @@ export interface OrdersFbsOrder {
      */
     rid: string;
     /**
-     * Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
+     * Дата и время создания
      * @type {Date}
      * @memberof OrdersFbsOrder
      */

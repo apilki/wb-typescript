@@ -13,12 +13,21 @@
  */
 import { TableDispatchOfficeMetricsFromJSON, TableDispatchOfficeMetricsToJSON, } from './TableDispatchOfficeMetrics';
 /**
+ * @export
+ */
+export const TableDispatchOfficeItemOfficesInnerCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
+/**
  * Check if a given object implements the TableDispatchOfficeItemOfficesInner interface.
  */
 export function instanceOfTableDispatchOfficeItemOfficesInner(value) {
     if (!('officeID' in value) || value['officeID'] === undefined)
         return false;
     if (!('officeName' in value) || value['officeName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('metrics' in value) || value['metrics'] === undefined)
         return false;
@@ -34,6 +43,7 @@ export function TableDispatchOfficeItemOfficesInnerFromJSONTyped(json, ignoreDis
     return {
         'officeID': json['officeID'],
         'officeName': json['officeName'],
+        'cargoType': json['cargoType'],
         'metrics': TableDispatchOfficeMetricsFromJSON(json['metrics']),
     };
 }
@@ -44,6 +54,7 @@ export function TableDispatchOfficeItemOfficesInnerToJSON(value) {
     return {
         'officeID': value['officeID'],
         'officeName': value['officeName'],
+        'cargoType': value['cargoType'],
         'metrics': TableDispatchOfficeMetricsToJSON(value['metrics']),
     };
 }

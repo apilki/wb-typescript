@@ -13,20 +13,32 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.TableOfficeItemCargoTypeEnum = void 0;
 exports.instanceOfTableOfficeItem = instanceOfTableOfficeItem;
 exports.TableOfficeItemFromJSON = TableOfficeItemFromJSON;
 exports.TableOfficeItemFromJSONTyped = TableOfficeItemFromJSONTyped;
 exports.TableOfficeItemToJSON = TableOfficeItemToJSON;
 const TableCommonMetrics_1 = require("./TableCommonMetrics");
 /**
+ * @export
+ */
+exports.TableOfficeItemCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
+/**
  * Check if a given object implements the TableOfficeItem interface.
  */
 function instanceOfTableOfficeItem(value) {
     if (!('regionName' in value) || value['regionName'] === undefined)
         return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
     if (!('officeID' in value) || value['officeID'] === undefined)
         return false;
     if (!('officeName' in value) || value['officeName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('metrics' in value) || value['metrics'] === undefined)
         return false;
@@ -41,8 +53,10 @@ function TableOfficeItemFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
         'officeID': json['officeID'],
         'officeName': json['officeName'],
+        'cargoType': json['cargoType'],
         'metrics': (0, TableCommonMetrics_1.TableCommonMetricsFromJSON)(json['metrics']),
     };
 }
@@ -52,8 +66,10 @@ function TableOfficeItemToJSON(value) {
     }
     return {
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
         'officeID': value['officeID'],
         'officeName': value['officeName'],
+        'cargoType': value['cargoType'],
         'metrics': (0, TableCommonMetrics_1.TableCommonMetricsToJSON)(value['metrics']),
     };
 }

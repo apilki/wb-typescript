@@ -17,10 +17,7 @@ import type { OrdersDbwApiBatchErrorDeliverResponseMetaDetailsInner } from './Or
  */
 export interface OrdersDbwApiBatchErrorDeliverResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     *
+     * Внутренний код ошибки
      * @type {number}
      * @memberof OrdersDbwApiBatchErrorDeliverResponse
      */

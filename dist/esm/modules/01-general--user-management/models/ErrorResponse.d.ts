@@ -34,7 +34,7 @@ export interface ErrorResponse {
      */
     requestId: string;
     /**
-     * Название внутреннего сервиса
+     * ID внутреннего сервиса WB
      * @type {string}
      * @memberof ErrorResponse
      */

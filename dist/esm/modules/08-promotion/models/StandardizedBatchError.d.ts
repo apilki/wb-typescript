@@ -28,7 +28,7 @@ export interface StandardizedBatchError {
      */
     origin: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof StandardizedBatchError
      */

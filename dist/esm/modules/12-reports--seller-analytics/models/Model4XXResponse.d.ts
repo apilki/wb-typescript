@@ -28,7 +28,7 @@ export interface Model4XXResponse {
      */
     origin?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof Model4XXResponse
      */

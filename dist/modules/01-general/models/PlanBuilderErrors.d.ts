@@ -34,7 +34,7 @@ export interface PlanBuilderErrors {
      */
     code?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof PlanBuilderErrors
      */

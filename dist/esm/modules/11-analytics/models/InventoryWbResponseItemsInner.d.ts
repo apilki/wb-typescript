@@ -28,26 +28,41 @@ export interface InventoryWbResponseItemsInner {
      */
     chrtId: number;
     /**
-     * [ID склада](/release-notes?id=605)
+     * [ID склада](/release-notes?id=628)
      *
      * @type {number}
      * @memberof InventoryWbResponseItemsInner
      */
     warehouseId: number;
     /**
-     * [Название склада](/release-notes?id=605)
+     * [Название склада](/release-notes?id=628)
      *
      * @type {string}
      * @memberof InventoryWbResponseItemsInner
      */
     warehouseName: string;
     /**
-     * [Страна отгрузки](/release-notes?id=605)
+     * [Регион отгрузки](/release-notes?id=628)
      *
      * @type {string}
      * @memberof InventoryWbResponseItemsInner
      */
     regionName: string;
+    /**
+     * Страна отгрузки
+     * @type {string}
+     * @memberof InventoryWbResponseItemsInner
+     */
+    countryName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     *
+     * @type {string}
+     * @memberof InventoryWbResponseItemsInner
+     */
+    cargoType: InventoryWbResponseItemsInnerCargoTypeEnum;
     /**
      * Количество товара на складе, доступное покупателям для добавления в корзину
      * @type {number}
@@ -67,6 +82,14 @@ export interface InventoryWbResponseItemsInner {
      */
     inWayFromClient: number;
 }
+/**
+ * @export
+ */
+export declare const InventoryWbResponseItemsInnerCargoTypeEnum: {
+    readonly Empty: "";
+    readonly xlrg: "XLRG";
+};
+export type InventoryWbResponseItemsInnerCargoTypeEnum = typeof InventoryWbResponseItemsInnerCargoTypeEnum[keyof typeof InventoryWbResponseItemsInnerCargoTypeEnum];
 /**
  * Check if a given object implements the InventoryWbResponseItemsInner interface.
  */

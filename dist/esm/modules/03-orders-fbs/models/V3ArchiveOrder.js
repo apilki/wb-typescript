@@ -68,7 +68,7 @@ export function V3ArchiveOrderFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'cargoType': json['cargoType'],
         'colorCode': json['colorCode'],
-        'createdAt': json['createdAt'],
+        'createdAt': (new Date(json['createdAt'])),
         'crossBorder': V3ArchiveOrderCrossBorderFromJSON(json['crossBorder']),
         'crossBorderType': json['crossBorderType'],
         'id': json['id'],
@@ -93,7 +93,7 @@ export function V3ArchiveOrderToJSON(value) {
     return {
         'cargoType': value['cargoType'],
         'colorCode': value['colorCode'],
-        'createdAt': value['createdAt'],
+        'createdAt': ((value['createdAt']).toISOString()),
         'crossBorder': V3ArchiveOrderCrossBorderToJSON(value['crossBorder']),
         'crossBorderType': value['crossBorderType'],
         'id': value['id'],

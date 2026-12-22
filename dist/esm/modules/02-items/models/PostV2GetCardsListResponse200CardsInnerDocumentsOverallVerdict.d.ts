@@ -52,10 +52,10 @@ export interface PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict 
     reason?: string | null;
     /**
      * Дата и время проверки карточки товара
-     * @type {Date}
+     * @type {any}
      * @memberof PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict
      */
-    createdAt?: Date;
+    createdAt?: any | null;
 }
 /**
  * Check if a given object implements the PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict interface.

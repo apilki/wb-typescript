@@ -22,7 +22,7 @@ export interface UpdateBlocked {
      */
     code: string;
     /**
-     * Детали ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof UpdateBlocked
      */

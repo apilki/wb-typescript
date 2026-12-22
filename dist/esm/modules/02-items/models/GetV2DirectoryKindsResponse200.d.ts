@@ -35,10 +35,10 @@ export interface GetV2DirectoryKindsResponse200 {
     errorText?: string;
     /**
      * Дополнительные ошибки
-     * @type {string}
+     * @type {any}
      * @memberof GetV2DirectoryKindsResponse200
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null;
 }
 /**
  * Check if a given object implements the GetV2DirectoryKindsResponse200 interface.

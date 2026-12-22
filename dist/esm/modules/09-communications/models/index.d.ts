@@ -6,7 +6,6 @@ export * from './DomainReviewState';
 export * from './GetV1FeedbackResponse200';
 export * from './GetV1FeedbackResponse200Data';
 export * from './GetV1FeedbackResponse200DataAnswer';
-export * from './GetV1FeedbackResponse200DataProductDetails';
 export * from './GetV1FeedbackResponse200DataVideo';
 export * from './GetV1FeedbacksArchiveResponse200';
 export * from './GetV1FeedbacksArchiveResponse200Data';

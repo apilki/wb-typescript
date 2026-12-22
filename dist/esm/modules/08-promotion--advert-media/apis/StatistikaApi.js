@@ -18,7 +18,7 @@ import { MediaStatsBaseRequestToJSON, PostV1MediaCampaignsStatsResponse200FromJS
  */
 export class StatistikaApi extends runtime.BaseAPI {
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
      * Статистика медиакампаний
      */
     async postV1MediaCampaignsStatsRaw(requestParameters, initOverrides) {
@@ -47,7 +47,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => PostV1MediaCampaignsStatsResponse200FromJSON(jsonValue));
     }
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
      * Статистика медиакампаний
      */
     async postV1MediaCampaignsStats(mediaStatsBaseRequest, next, limit, initOverrides) {
@@ -55,7 +55,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
      * Статистика креативов медиакампаний
      */
     async postV1MediaCreativesStatsRaw(requestParameters, initOverrides) {
@@ -84,7 +84,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => PostV1MediaCreativesStatsResponse200FromJSON(jsonValue));
     }
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
      * Статистика креативов медиакампаний
      */
     async postV1MediaCreativesStats(postV1MediaCreativesStatsRequest, next, limit, initOverrides) {
@@ -92,7 +92,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
      * Статистика групп объявлений
      */
     async postV1MediaGroupsStatsRaw(requestParameters, initOverrides) {
@@ -121,7 +121,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => PostV1MediaGroupsStatsResponse200FromJSON(jsonValue));
     }
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div>
      * Статистика групп объявлений
      */
     async postV1MediaGroupsStats(postV1MediaGroupsStatsRequest, next, limit, initOverrides) {
@@ -129,7 +129,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div>
+     * Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br> Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div>
      * Статистика медиакампаний
      * @deprecated
      */
@@ -153,7 +153,7 @@ export class StatistikaApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(PostV1StatsResponse200InnerFromJSON));
     }
     /**
-     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div>
+     * Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br> Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div>
      * Статистика медиакампаний
      * @deprecated
      */

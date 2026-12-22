@@ -28,11 +28,11 @@ export interface OrdersDbwError {
      */
     message?: string;
     /**
-     * Дополнительные данные ошибки
-     * @type {object}
+     * Дополнительные ошибки
+     * @type {any}
      * @memberof OrdersDbwError
      */
-    data?: object | null;
+    data?: any | null;
 }
 /**
  * Check if a given object implements the OrdersDbwError interface.

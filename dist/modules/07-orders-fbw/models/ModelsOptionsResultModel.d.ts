@@ -23,7 +23,7 @@ export interface ModelsOptionsResultModel {
      */
     result: Array<ModelsOptionsResultModelResultInner>;
     /**
-     * ID запроса при наличии ошибок
+     * ID запроса
      * @type {string}
      * @memberof ModelsOptionsResultModel
      */

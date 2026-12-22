@@ -50,7 +50,7 @@ export interface GetV3SuppliesSupplyIdResponse200 {
      */
     done: boolean;
     /**
-     * Дата создания поставки (RFC3339)
+     * Дата и время создания
      * @type {Date}
      * @memberof GetV3SuppliesSupplyIdResponse200
      */

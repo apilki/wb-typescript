@@ -23,7 +23,7 @@ export interface GetV1FeedbacksCountUnansweredResponse200 {
      */
     data?: GetV1FeedbacksCountUnansweredResponse200Data;
     /**
-     * Есть ли ошибка
+     * Флаг ошибки
      * @type {boolean}
      * @memberof GetV1FeedbacksCountUnansweredResponse200
      */

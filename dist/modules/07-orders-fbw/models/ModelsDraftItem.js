@@ -45,8 +45,8 @@ function ModelsDraftItemFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'draftId': json['draftId'],
         'phone': json['phone'],
-        'createdAt': json['createdAt'],
-        'updatedAt': json['updatedAt'],
+        'createdAt': (new Date(json['createdAt'])),
+        'updatedAt': (new Date(json['updatedAt'])),
         'skuQuantity': json['skuQuantity'],
         'itemQuantity': json['itemQuantity'],
     };
@@ -58,8 +58,8 @@ function ModelsDraftItemToJSON(value) {
     return {
         'draftId': value['draftId'],
         'phone': value['phone'],
-        'createdAt': value['createdAt'],
-        'updatedAt': value['updatedAt'],
+        'createdAt': ((value['createdAt']).toISOString()),
+        'updatedAt': ((value['updatedAt']).toISOString()),
         'skuQuantity': value['skuQuantity'],
         'itemQuantity': value['itemQuantity'],
     };

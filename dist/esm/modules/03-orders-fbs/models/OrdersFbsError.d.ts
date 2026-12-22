@@ -28,11 +28,11 @@ export interface OrdersFbsError {
      */
     message?: string;
     /**
-     * Дополнительные данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof OrdersFbsError
      */
-    data?: object | null;
+    data?: any | null;
 }
 /**
  * Check if a given object implements the OrdersFbsError interface.

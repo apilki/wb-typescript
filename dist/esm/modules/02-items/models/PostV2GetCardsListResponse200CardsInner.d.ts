@@ -9,13 +9,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { PostV2GetCardsListResponse200CardsInnerCharacteristicsInner } from './PostV2GetCardsListResponse200CardsInnerCharacteristicsInner';
 import type { PostV2GetCardsListResponse200CardsInnerDocuments } from './PostV2GetCardsListResponse200CardsInnerDocuments';
-import type { PostV2GetCardsTrashResponse200CardsInnerDimensions } from './PostV2GetCardsTrashResponse200CardsInnerDimensions';
 import type { PostV2GetCardsListResponse200CardsInnerSizesInner } from './PostV2GetCardsListResponse200CardsInnerSizesInner';
 import type { PostV2GetCardsListResponse200CardsInnerTagsInner } from './PostV2GetCardsListResponse200CardsInnerTagsInner';
-import type { PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner } from './PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner';
-import type { PostV2GetCardsTrashResponse200CardsInnerWholesale } from './PostV2GetCardsTrashResponse200CardsInnerWholesale';
-import type { PostV2GetCardsTrashResponse200CardsInnerPhotosInner } from './PostV2GetCardsTrashResponse200CardsInnerPhotosInner';
+import type { PostV2GetCardsListResponse200CardsInnerDimensions } from './PostV2GetCardsListResponse200CardsInnerDimensions';
+import type { PostV2GetCardsListResponse200CardsInnerPhotosInner } from './PostV2GetCardsListResponse200CardsInnerPhotosInner';
+import type { PostV2GetCardsListResponse200CardsInnerWholesale } from './PostV2GetCardsListResponse200CardsInnerWholesale';
 /**
  *
  * @export
@@ -104,10 +104,10 @@ export interface PostV2GetCardsListResponse200CardsInner {
     kizMarked?: boolean;
     /**
      * Массив фото
-     * @type {Array<PostV2GetCardsTrashResponse200CardsInnerPhotosInner>}
+     * @type {Array<PostV2GetCardsListResponse200CardsInnerPhotosInner>}
      * @memberof PostV2GetCardsListResponse200CardsInner
      */
-    photos?: Array<PostV2GetCardsTrashResponse200CardsInnerPhotosInner>;
+    photos?: Array<PostV2GetCardsListResponse200CardsInnerPhotosInner>;
     /**
      * URL видео
      * @type {string}
@@ -116,16 +116,16 @@ export interface PostV2GetCardsListResponse200CardsInner {
     video?: string;
     /**
      *
-     * @type {PostV2GetCardsTrashResponse200CardsInnerWholesale}
+     * @type {PostV2GetCardsListResponse200CardsInnerWholesale}
      * @memberof PostV2GetCardsListResponse200CardsInner
      */
-    wholesale?: PostV2GetCardsTrashResponse200CardsInnerWholesale;
+    wholesale?: PostV2GetCardsListResponse200CardsInnerWholesale;
     /**
      *
-     * @type {PostV2GetCardsTrashResponse200CardsInnerDimensions}
+     * @type {PostV2GetCardsListResponse200CardsInnerDimensions}
      * @memberof PostV2GetCardsListResponse200CardsInner
      */
-    dimensions?: PostV2GetCardsTrashResponse200CardsInnerDimensions;
+    dimensions?: PostV2GetCardsListResponse200CardsInnerDimensions;
     /**
      *
      * @type {PostV2GetCardsListResponse200CardsInnerDocuments}
@@ -134,10 +134,10 @@ export interface PostV2GetCardsListResponse200CardsInner {
     documents?: PostV2GetCardsListResponse200CardsInnerDocuments;
     /**
      * Характеристики
-     * @type {Array<PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner>}
+     * @type {Array<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner>}
      * @memberof PostV2GetCardsListResponse200CardsInner
      */
-    characteristics?: Array<PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner>;
+    characteristics?: Array<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner>;
     /**
      * Размеры товара
      * @type {Array<PostV2GetCardsListResponse200CardsInnerSizesInner>}
@@ -152,16 +152,16 @@ export interface PostV2GetCardsListResponse200CardsInner {
     tags?: Array<PostV2GetCardsListResponse200CardsInnerTagsInner>;
     /**
      * Дата и время создания
-     * @type {string}
+     * @type {Date}
      * @memberof PostV2GetCardsListResponse200CardsInner
      */
-    createdAt?: string;
+    createdAt?: Date;
     /**
-     * Дата и время изменения
-     * @type {string}
+     * Дата и время обновления
+     * @type {Date}
      * @memberof PostV2GetCardsListResponse200CardsInner
      */
-    updatedAt?: string;
+    updatedAt?: Date;
 }
 /**
  * Check if a given object implements the PostV2GetCardsListResponse200CardsInner interface.

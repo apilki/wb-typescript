@@ -17,19 +17,28 @@ import type { TableDispatchOfficeMetrics } from './TableDispatchOfficeMetrics';
  */
 export interface TableDispatchOfficeItemOfficesInner {
     /**
-     * [ID склада](/release-notes?id=605)
+     * [ID склада](/release-notes?id=628)
      *
      * @type {number}
      * @memberof TableDispatchOfficeItemOfficesInner
      */
     officeID: number;
     /**
-     * [Название склада](/release-notes?id=605)
+     * [Название склада](/release-notes?id=628)
      *
      * @type {string}
      * @memberof TableDispatchOfficeItemOfficesInner
      */
     officeName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     *
+     * @type {string}
+     * @memberof TableDispatchOfficeItemOfficesInner
+     */
+    cargoType: TableDispatchOfficeItemOfficesInnerCargoTypeEnum;
     /**
      * Метрики по складу
      * @type {TableDispatchOfficeMetrics}
@@ -37,6 +46,14 @@ export interface TableDispatchOfficeItemOfficesInner {
      */
     metrics: TableDispatchOfficeMetrics;
 }
+/**
+ * @export
+ */
+export declare const TableDispatchOfficeItemOfficesInnerCargoTypeEnum: {
+    readonly Empty: "";
+    readonly xlrg: "XLRG";
+};
+export type TableDispatchOfficeItemOfficesInnerCargoTypeEnum = typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum[keyof typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum];
 /**
  * Check if a given object implements the TableDispatchOfficeItemOfficesInner interface.
  */

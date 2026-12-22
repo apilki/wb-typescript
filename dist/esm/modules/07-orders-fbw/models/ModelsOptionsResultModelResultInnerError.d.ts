@@ -16,13 +16,13 @@
  */
 export interface ModelsOptionsResultModelResultInnerError {
     /**
-     * ID ошибки
+     * Заголовок ошибки
      * @type {string}
      * @memberof ModelsOptionsResultModelResultInnerError
      */
     title: string;
     /**
-     * Описание ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof ModelsOptionsResultModelResultInnerError
      */

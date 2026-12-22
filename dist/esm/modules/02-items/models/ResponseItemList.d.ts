@@ -18,10 +18,10 @@ import type { ResponseItemListAdditionalErrors } from './ResponseItemListAdditio
 export interface ResponseItemList {
     /**
      * Данные ответа
-     * @type {object}
+     * @type {any}
      * @memberof ResponseItemList
      */
-    data?: object | null;
+    data?: any | null;
     /**
      * Флаг ошибки
      * @type {boolean}

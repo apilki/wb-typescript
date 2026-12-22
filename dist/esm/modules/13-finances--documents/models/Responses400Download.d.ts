@@ -28,13 +28,13 @@ export interface Responses400Download {
      */
     status?: number;
     /**
-     * Детализация ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof Responses400Download
      */
     detail?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof Responses400Download
      */

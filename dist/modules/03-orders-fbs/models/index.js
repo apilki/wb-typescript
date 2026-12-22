@@ -45,6 +45,7 @@ __exportStar(require("./Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInne
 __exportStar(require("./OrderNew"), exports);
 __exportStar(require("./OrderNewAddress"), exports);
 __exportStar(require("./OrdersFbsError"), exports);
+__exportStar(require("./OrdersFbsErrorResponse"), exports);
 __exportStar(require("./OrdersFbsOrder"), exports);
 __exportStar(require("./OrdersFbsOrderAddress"), exports);
 __exportStar(require("./OrdersFbsOrderOptions"), exports);
@@ -90,7 +91,7 @@ __exportStar(require("./PutV3OrdersOrderIdMetaImeiRequest"), exports);
 __exportStar(require("./PutV3OrdersOrderIdMetaSgtinRequest"), exports);
 __exportStar(require("./PutV3OrdersOrderIdMetaUinRequest"), exports);
 __exportStar(require("./PutV3PassesPassIdRequest"), exports);
-__exportStar(require("./Resp401"), exports);
+__exportStar(require("./Resp4012"), exports);
 __exportStar(require("./Resp402"), exports);
 __exportStar(require("./Response4XX"), exports);
 __exportStar(require("./Supply"), exports);

@@ -34,7 +34,7 @@ export interface Response403Retentions {
      */
     detail?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof Response403Retentions
      */

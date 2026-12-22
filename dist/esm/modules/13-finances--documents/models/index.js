@@ -14,4 +14,5 @@ export * from './RequestDownload';
 export * from './RequestDownloadParamsInner';
 export * from './Resp402';
 export * from './Responses400Download';
+export * from './Responses400List';
 export * from './WbErrorResponse';

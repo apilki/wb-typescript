@@ -12,6 +12,13 @@
  * Do not edit the class manually.
  */
 /**
+ * @export
+ */
+export const InventorySellerResponseItemsInnerCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
+/**
  * Check if a given object implements the InventorySellerResponseItemsInner interface.
  */
 export function instanceOfInventorySellerResponseItemsInner(value) {
@@ -24,6 +31,10 @@ export function instanceOfInventorySellerResponseItemsInner(value) {
     if (!('warehouseName' in value) || value['warehouseName'] === undefined)
         return false;
     if (!('regionName' in value) || value['regionName'] === undefined)
+        return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('quantity' in value) || value['quantity'] === undefined)
         return false;
@@ -42,6 +53,8 @@ export function InventorySellerResponseItemsInnerFromJSONTyped(json, ignoreDiscr
         'warehouseId': json['warehouseId'],
         'warehouseName': json['warehouseName'],
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
+        'cargoType': json['cargoType'],
         'quantity': json['quantity'],
     };
 }
@@ -55,6 +68,8 @@ export function InventorySellerResponseItemsInnerToJSON(value) {
         'warehouseId': value['warehouseId'],
         'warehouseName': value['warehouseName'],
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
+        'cargoType': value['cargoType'],
         'quantity': value['quantity'],
     };
 }

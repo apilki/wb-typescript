@@ -34,7 +34,7 @@ function PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictFromJSONT
         'isFullyChecked': json['isFullyChecked'] == null ? undefined : json['isFullyChecked'],
         'status': json['status'] == null ? undefined : json['status'],
         'reason': json['reason'] == null ? undefined : json['reason'],
-        'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
+        'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
     };
 }
 function PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictToJSON(value) {
@@ -45,6 +45,6 @@ function PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictToJSON(va
         'isFullyChecked': value['isFullyChecked'],
         'status': value['status'],
         'reason': value['reason'],
-        'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
+        'createdAt': value['createdAt'],
     };
 }

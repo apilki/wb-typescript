@@ -17,7 +17,7 @@ import type { ApiB2bClientInfoResponse } from './ApiB2bClientInfoResponse';
  */
 export interface ApiB2bClientInfoResponses {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof ApiB2bClientInfoResponses
      */

@@ -23,23 +23,23 @@ export interface GetV2DirectoryOkpdAllResponse200 {
      */
     data: Array<GetV2DirectoryOkpdAllResponse200DataInner>;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      * @type {boolean}
      * @memberof GetV2DirectoryOkpdAllResponse200
      */
     error: boolean;
     /**
-     * Текст ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof GetV2DirectoryOkpdAllResponse200
      */
     errorText: string;
     /**
      * Дополнительные ошибки
-     * @type {string}
+     * @type {any}
      * @memberof GetV2DirectoryOkpdAllResponse200
      */
-    additionalErrors: string | null;
+    additionalErrors: any | null;
 }
 /**
  * Check if a given object implements the GetV2DirectoryOkpdAllResponse200 interface.

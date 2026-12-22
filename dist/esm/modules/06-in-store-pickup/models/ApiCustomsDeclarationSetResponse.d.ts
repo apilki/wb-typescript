@@ -17,11 +17,11 @@ import type { ApiStatusSetCustomsDeclarationResponse } from './ApiStatusSetCusto
  */
 export interface ApiCustomsDeclarationSetResponse {
     /**
-     * Уникальный ID запроса
-     * @type {any}
+     * ID запроса
+     * @type {string}
      * @memberof ApiCustomsDeclarationSetResponse
      */
-    requestId: any | null;
+    requestId: string;
     /**
      *
      * @type {Array<ApiStatusSetCustomsDeclarationResponse>}

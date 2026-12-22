@@ -23,7 +23,7 @@ export interface GetV2ObjectParentAllResponse200 {
      */
     data?: Array<GetV2ObjectParentAllResponse200DataInner>;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      * @type {boolean}
      * @memberof GetV2ObjectParentAllResponse200
      */
@@ -36,10 +36,10 @@ export interface GetV2ObjectParentAllResponse200 {
     errorText?: string;
     /**
      * Дополнительные ошибки
-     * @type {string}
+     * @type {any}
      * @memberof GetV2ObjectParentAllResponse200
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null;
 }
 /**
  * Check if a given object implements the GetV2ObjectParentAllResponse200 interface.

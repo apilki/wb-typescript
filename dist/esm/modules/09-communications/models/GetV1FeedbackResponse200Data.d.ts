@@ -12,7 +12,7 @@
 import type { GetV1FeedbackResponse200DataVideo } from './GetV1FeedbackResponse200DataVideo';
 import type { GetV1FeedbackResponse200DataAnswer } from './GetV1FeedbackResponse200DataAnswer';
 import type { ResponseFeedbackInnerPhotoLinksInner } from './ResponseFeedbackInnerPhotoLinksInner';
-import type { GetV1FeedbackResponse200DataProductDetails } from './GetV1FeedbackResponse200DataProductDetails';
+import type { ResponseFeedbackInnerProductDetails } from './ResponseFeedbackInnerProductDetails';
 /**
  *
  * @export
@@ -84,10 +84,10 @@ export interface GetV1FeedbackResponse200Data {
     state?: string;
     /**
      *
-     * @type {GetV1FeedbackResponse200DataProductDetails}
+     * @type {ResponseFeedbackInnerProductDetails}
      * @memberof GetV1FeedbackResponse200Data
      */
-    productDetails?: GetV1FeedbackResponse200DataProductDetails;
+    productDetails?: ResponseFeedbackInnerProductDetails;
     /**
      * Массив структур фотографий
      * @type {Array<ResponseFeedbackInnerPhotoLinksInner>}

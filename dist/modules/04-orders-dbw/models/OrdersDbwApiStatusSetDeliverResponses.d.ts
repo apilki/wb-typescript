@@ -17,7 +17,7 @@ import type { OrdersDbwApiStatusSetDeliverResponse } from './OrdersDbwApiStatusS
  */
 export interface OrdersDbwApiStatusSetDeliverResponses {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof OrdersDbwApiStatusSetDeliverResponses
      */

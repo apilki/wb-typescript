@@ -58,18 +58,11 @@ export interface ModelsSupply {
      */
     updatedDate?: string | null;
     /**
-     * ID статуса поставки:
-     *   - `1` — Не запланировано
-     *   - `2` — Запланировано
-     *   - `3` — Отгрузка разрешена
-     *   - `4` — Идёт приёмка
-     *   - `5` — Принято
-     *   - `6` — Отгружено на воротах
      *
      * @type {number}
      * @memberof ModelsSupply
      */
-    statusID: ModelsSupplyStatusIDEnum;
+    statusID: number;
     /**
      * ID типа поставки:
      *   - `0` — Без коробов (виртуальная поставка)
@@ -77,10 +70,10 @@ export interface ModelsSupply {
      *   - `5` — Монопаллеты
      *   - `6` — Суперсейф
      *
-     * @type {any}
+     * @type {number}
      * @memberof ModelsSupply
      */
-    boxTypeID: any | null;
+    boxTypeID: number;
     /**
      * Тип поставки — **Поштучная палета**:
      *   - `true` — да
@@ -93,18 +86,6 @@ export interface ModelsSupply {
      */
     isBoxOnPallet?: boolean;
 }
-/**
- * @export
- */
-export declare const ModelsSupplyStatusIDEnum: {
-    readonly V_1: 1;
-    readonly V_2: 2;
-    readonly V_3: 3;
-    readonly V_4: 4;
-    readonly V_5: 5;
-    readonly V_6: 6;
-};
-export type ModelsSupplyStatusIDEnum = typeof ModelsSupplyStatusIDEnum[keyof typeof ModelsSupplyStatusIDEnum];
 /**
  * Check if a given object implements the ModelsSupply interface.
  */

@@ -16,13 +16,13 @@
  */
 export interface ApiB2bClientInfoResponseErrorsInner {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      * @type {number}
      * @memberof ApiB2bClientInfoResponseErrorsInner
      */
     code?: number;
     /**
-     * Описание ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof ApiB2bClientInfoResponseErrorsInner
      */

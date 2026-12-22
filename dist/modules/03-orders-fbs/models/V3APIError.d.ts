@@ -28,11 +28,11 @@ export interface V3APIError {
      */
     message?: string;
     /**
-     * Дополнительные данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof V3APIError
      */
-    data?: object;
+    data?: any | null;
 }
 /**
  * Check if a given object implements the V3APIError interface.

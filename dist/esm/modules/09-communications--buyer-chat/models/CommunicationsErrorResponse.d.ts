@@ -40,7 +40,7 @@ export interface CommunicationsErrorResponse {
      */
     detail?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof CommunicationsErrorResponse
      */

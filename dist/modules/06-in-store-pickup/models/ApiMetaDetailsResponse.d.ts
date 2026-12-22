@@ -17,11 +17,11 @@ import type { ApiMetaDetailsResponseResultsInner } from './ApiMetaDetailsRespons
  */
 export interface ApiMetaDetailsResponse {
     /**
-     * Уникальный ID запроса
-     * @type {any}
+     * ID запроса
+     * @type {string}
      * @memberof ApiMetaDetailsResponse
      */
-    requestId: any | null;
+    requestId: string;
     /**
      *
      * @type {Array<ApiMetaDetailsResponseResultsInner>}

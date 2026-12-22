@@ -17,11 +17,11 @@ import type { InStorePickupApiStatusSetResponse } from './InStorePickupApiStatus
  */
 export interface InStorePickupApiStatusSetResponses {
     /**
-     * Уникальный ID запроса
-     * @type {any}
+     * ID запроса
+     * @type {string}
      * @memberof InStorePickupApiStatusSetResponses
      */
-    requestId: any | null;
+    requestId: string;
     /**
      *
      * @type {Array<InStorePickupApiStatusSetResponse>}

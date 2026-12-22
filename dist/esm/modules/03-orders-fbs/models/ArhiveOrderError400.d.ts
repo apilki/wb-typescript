@@ -41,13 +41,13 @@ export interface ArhiveOrderError400 {
      */
     origin?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof ArhiveOrderError400
      */
     requestId?: string;
     /**
-     * HTTP статус-код ответа
+     * HTTP статус-код
      * @type {number}
      * @memberof ArhiveOrderError400
      */

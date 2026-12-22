@@ -23,7 +23,7 @@ export interface GetV2DirectoryTnvedResponse200 {
      */
     data?: Array<GetV2DirectoryTnvedResponse200DataInner>;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      * @type {boolean}
      * @memberof GetV2DirectoryTnvedResponse200
      */
@@ -36,10 +36,10 @@ export interface GetV2DirectoryTnvedResponse200 {
     errorText?: string;
     /**
      * Дополнительные ошибки
-     * @type {string}
+     * @type {any}
      * @memberof GetV2DirectoryTnvedResponse200
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null;
 }
 /**
  * Check if a given object implements the GetV2DirectoryTnvedResponse200 interface.

@@ -22,13 +22,13 @@ export interface InStorePickupApiError {
      */
     code: string;
     /**
-     *
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof InStorePickupApiError
      */
-    data?: object;
+    data?: any | null;
     /**
-     *
+     * Описание ошибки
      * @type {string}
      * @memberof InStorePickupApiError
      */

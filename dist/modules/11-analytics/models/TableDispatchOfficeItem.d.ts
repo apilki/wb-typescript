@@ -18,12 +18,18 @@ import type { TableDispatchOfficeMetrics } from './TableDispatchOfficeMetrics';
  */
 export interface TableDispatchOfficeItem {
     /**
-     * [Страна отгрузки](/release-notes?id=605)
+     * [Регион отгрузки](/release-notes?id=628)
      *
      * @type {string}
      * @memberof TableDispatchOfficeItem
      */
     regionName: string;
+    /**
+     * Страна отгрузки
+     * @type {string}
+     * @memberof TableDispatchOfficeItem
+     */
+    countryName: string;
     /**
      * Метрики по региону
      * @type {TableDispatchOfficeMetrics}
@@ -31,7 +37,7 @@ export interface TableDispatchOfficeItem {
      */
     metrics: TableDispatchOfficeMetrics;
     /**
-     * [Данные по складам](/release-notes?id=605)
+     * [Данные по складам](/release-notes?id=628)
      *
      * @type {Array<TableDispatchOfficeItemOfficesInner>}
      * @memberof TableDispatchOfficeItem

@@ -17,7 +17,7 @@ import type { InStorePickupApiOrdersMetaDetailsResponseOrdersInner } from './InS
  */
 export interface InStorePickupApiOrdersMetaDetailsResponse {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof InStorePickupApiOrdersMetaDetailsResponse
      */

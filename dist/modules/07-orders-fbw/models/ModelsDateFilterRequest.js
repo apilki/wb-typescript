@@ -43,8 +43,8 @@ function ModelsDateFilterRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'from': json['from'] == null ? undefined : json['from'],
-        'till': json['till'] == null ? undefined : json['till'],
+        'from': json['from'] == null ? undefined : (new Date(json['from'])),
+        'till': json['till'] == null ? undefined : (new Date(json['till'])),
         'type': json['type'],
     };
 }
@@ -53,8 +53,8 @@ function ModelsDateFilterRequestToJSON(value) {
         return value;
     }
     return {
-        'from': value['from'],
-        'till': value['till'],
+        'from': value['from'] == null ? undefined : ((value['from']).toISOString().substring(0, 10)),
+        'till': value['till'] == null ? undefined : ((value['till']).toISOString().substring(0, 10)),
         'type': value['type'],
     };
 }

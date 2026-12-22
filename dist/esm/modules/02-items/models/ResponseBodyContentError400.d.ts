@@ -16,11 +16,11 @@
  */
 export interface ResponseBodyContentError400 {
     /**
-     * Данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof ResponseBodyContentError400
      */
-    data?: object | null;
+    data?: any | null;
     /**
      * Флаг ошибки
      * @type {boolean}
@@ -35,10 +35,10 @@ export interface ResponseBodyContentError400 {
     errorText?: string;
     /**
      * Дополнительные ошибки
-     * @type {object}
+     * @type {any}
      * @memberof ResponseBodyContentError400
      */
-    additionalErrors?: object | null;
+    additionalErrors?: any | null;
 }
 /**
  * Check if a given object implements the ResponseBodyContentError400 interface.

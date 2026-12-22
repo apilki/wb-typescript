@@ -28,11 +28,11 @@ export interface InStorePickupError {
      */
     message: string;
     /**
-     * Дополнительные данные, обогащающие ошибку
-     * @type {object}
+     * Дополнительные ошибки
+     * @type {any}
      * @memberof InStorePickupError
      */
-    data?: object | null;
+    data?: any | null;
 }
 /**
  * Check if a given object implements the InStorePickupError interface.

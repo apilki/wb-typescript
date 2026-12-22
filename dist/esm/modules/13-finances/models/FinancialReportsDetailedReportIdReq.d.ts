@@ -16,7 +16,7 @@
  */
 export interface FinancialReportsDetailedReportIdReq {
     /**
-     * Количество строк в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof FinancialReportsDetailedReportIdReq
      */

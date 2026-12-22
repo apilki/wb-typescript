@@ -11,6 +11,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInnerFromJSON, PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInnerToJSON, } from './PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner';
 import { PostV2GetCardsListResponse200CardsInnerDocumentsItemsInnerFromJSON, PostV2GetCardsListResponse200CardsInnerDocumentsItemsInnerToJSON, } from './PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner';
 import { PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictFromJSON, PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictToJSON, } from './PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict';
 /**
@@ -29,6 +30,7 @@ export function PostV2GetCardsListResponse200CardsInnerDocumentsFromJSONTyped(js
     return {
         'items': json['items'] == null ? undefined : (json['items'].map(PostV2GetCardsListResponse200CardsInnerDocumentsItemsInnerFromJSON)),
         'overallVerdict': json['overallVerdict'] == null ? undefined : PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictFromJSON(json['overallVerdict']),
+        'issues': json['issues'] == null ? undefined : (json['issues'].map(PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInnerFromJSON)),
         'excludeDocuments': json['excludeDocuments'] == null ? undefined : json['excludeDocuments'],
     };
 }
@@ -39,6 +41,7 @@ export function PostV2GetCardsListResponse200CardsInnerDocumentsToJSON(value) {
     return {
         'items': value['items'] == null ? undefined : (value['items'].map(PostV2GetCardsListResponse200CardsInnerDocumentsItemsInnerToJSON)),
         'overallVerdict': PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictToJSON(value['overallVerdict']),
+        'issues': value['issues'] == null ? undefined : (value['issues'].map(PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInnerToJSON)),
         'excludeDocuments': value['excludeDocuments'],
     };
 }

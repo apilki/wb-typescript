@@ -9,11 +9,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { PostV2GetCardsListResponse200CardsInnerCharacteristicsInner } from './PostV2GetCardsListResponse200CardsInnerCharacteristicsInner';
 import type { PostV2GetCardsTrashResponse200CardsInnerSizesInner } from './PostV2GetCardsTrashResponse200CardsInnerSizesInner';
-import type { PostV2GetCardsTrashResponse200CardsInnerDimensions } from './PostV2GetCardsTrashResponse200CardsInnerDimensions';
-import type { PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner } from './PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner';
-import type { PostV2GetCardsTrashResponse200CardsInnerWholesale } from './PostV2GetCardsTrashResponse200CardsInnerWholesale';
-import type { PostV2GetCardsTrashResponse200CardsInnerPhotosInner } from './PostV2GetCardsTrashResponse200CardsInnerPhotosInner';
+import type { PostV2GetCardsListResponse200CardsInnerDimensions } from './PostV2GetCardsListResponse200CardsInnerDimensions';
+import type { PostV2GetCardsListResponse200CardsInnerPhotosInner } from './PostV2GetCardsListResponse200CardsInnerPhotosInner';
+import type { PostV2GetCardsListResponse200CardsInnerWholesale } from './PostV2GetCardsListResponse200CardsInnerWholesale';
 /**
  *
  * @export
@@ -57,10 +57,10 @@ export interface PostV2GetCardsTrashResponse200CardsInner {
     subjectName?: string;
     /**
      * Массив фото
-     * @type {Array<PostV2GetCardsTrashResponse200CardsInnerPhotosInner>}
+     * @type {Array<PostV2GetCardsListResponse200CardsInnerPhotosInner>}
      * @memberof PostV2GetCardsTrashResponse200CardsInner
      */
-    photos?: Array<PostV2GetCardsTrashResponse200CardsInnerPhotosInner>;
+    photos?: Array<PostV2GetCardsListResponse200CardsInnerPhotosInner>;
     /**
      * URL видео
      * @type {string}
@@ -69,10 +69,10 @@ export interface PostV2GetCardsTrashResponse200CardsInner {
     video?: string;
     /**
      *
-     * @type {PostV2GetCardsTrashResponse200CardsInnerWholesale}
+     * @type {PostV2GetCardsListResponse200CardsInnerWholesale}
      * @memberof PostV2GetCardsTrashResponse200CardsInner
      */
-    wholesale?: PostV2GetCardsTrashResponse200CardsInnerWholesale;
+    wholesale?: PostV2GetCardsListResponse200CardsInnerWholesale;
     /**
      * Массив размеров
      * @type {Array<PostV2GetCardsTrashResponse200CardsInnerSizesInner>}
@@ -81,22 +81,22 @@ export interface PostV2GetCardsTrashResponse200CardsInner {
     sizes?: Array<PostV2GetCardsTrashResponse200CardsInnerSizesInner>;
     /**
      *
-     * @type {PostV2GetCardsTrashResponse200CardsInnerDimensions}
+     * @type {PostV2GetCardsListResponse200CardsInnerDimensions}
      * @memberof PostV2GetCardsTrashResponse200CardsInner
      */
-    dimensions?: PostV2GetCardsTrashResponse200CardsInnerDimensions;
+    dimensions?: PostV2GetCardsListResponse200CardsInnerDimensions;
     /**
      * Характеристики
-     * @type {Array<PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner>}
+     * @type {Array<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner>}
      * @memberof PostV2GetCardsTrashResponse200CardsInner
      */
-    characteristics?: Array<PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner> | null;
+    characteristics?: Array<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner> | null;
     /**
-     * Date and time the item was listed
-     * @type {string}
+     * Дата и время создания
+     * @type {Date}
      * @memberof PostV2GetCardsTrashResponse200CardsInner
      */
-    createdAt?: string;
+    createdAt?: Date;
     /**
      * Дата и время помещения в корзину
      * @type {string}

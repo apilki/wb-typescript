@@ -24,7 +24,6 @@ __exportStar(require("./DomainReviewState"), exports);
 __exportStar(require("./GetV1FeedbackResponse200"), exports);
 __exportStar(require("./GetV1FeedbackResponse200Data"), exports);
 __exportStar(require("./GetV1FeedbackResponse200DataAnswer"), exports);
-__exportStar(require("./GetV1FeedbackResponse200DataProductDetails"), exports);
 __exportStar(require("./GetV1FeedbackResponse200DataVideo"), exports);
 __exportStar(require("./GetV1FeedbacksArchiveResponse200"), exports);
 __exportStar(require("./GetV1FeedbacksArchiveResponse200Data"), exports);

@@ -16,7 +16,7 @@
  */
 export interface PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      * @type {number}
      * @memberof PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner
      */

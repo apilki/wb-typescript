@@ -22,18 +22,11 @@ export interface ModelsSupplyDetails {
      */
     phone: string;
     /**
-     * ID статуса поставки:
-     *   - `1` — Не запланировано
-     *   - `2` — Запланировано
-     *   - `3` — Отгрузка разрешена
-     *   - `4` — Идёт приёмка
-     *   - `5` — Принято
-     *   - `6` — Отгружено на воротах
      *
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
-    statusID: ModelsSupplyDetailsStatusIDEnum;
+    statusID: number;
     /**
      * ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.
      *   - `0` — Перенос остатков
@@ -205,25 +198,14 @@ export interface ModelsSupplyDetails {
     isBoxOnPallet?: boolean;
     /**
      * Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br>
-     * Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+     * Возвращается только для поставок `"boxTypeID": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки.
+     * Если расхождения обнаружатся после приёмки поставки, значение будет изменено
      *
      * @type {number}
      * @memberof ModelsSupplyDetails
      */
     correctedQuantity?: number;
 }
-/**
- * @export
- */
-export declare const ModelsSupplyDetailsStatusIDEnum: {
-    readonly V_1: 1;
-    readonly V_2: 2;
-    readonly V_3: 3;
-    readonly V_4: 4;
-    readonly V_5: 5;
-    readonly V_6: 6;
-};
-export type ModelsSupplyDetailsStatusIDEnum = typeof ModelsSupplyDetailsStatusIDEnum[keyof typeof ModelsSupplyDetailsStatusIDEnum];
 /**
  * Check if a given object implements the ModelsSupplyDetails interface.
  */

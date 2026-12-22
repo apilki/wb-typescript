@@ -23,7 +23,7 @@ export interface GetClaimsSuccessResponse {
      */
     claims?: Array<GetClaimsSuccessResponseClaimsInner>;
     /**
-     * Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`
+     * Количество элементов в ответе
      * @type {number}
      * @memberof GetClaimsSuccessResponse
      */

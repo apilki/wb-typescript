@@ -36,12 +36,6 @@ export function instanceOfGetUsersResponseUsersInner(value) {
         return false;
     if (!('isOwner' in value) || value['isOwner'] === undefined)
         return false;
-    if (!('firstName' in value) || value['firstName'] === undefined)
-        return false;
-    if (!('secondName' in value) || value['secondName'] === undefined)
-        return false;
-    if (!('patronymic' in value) || value['patronymic'] === undefined)
-        return false;
     if (!('goodsReturn' in value) || value['goodsReturn'] === undefined)
         return false;
     if (!('isInvitee' in value) || value['isInvitee'] === undefined)
@@ -66,9 +60,6 @@ export function GetUsersResponseUsersInnerFromJSONTyped(json, ignoreDiscriminato
         'phone': json['phone'],
         'email': json['email'],
         'isOwner': json['isOwner'],
-        'firstName': json['firstName'],
-        'secondName': json['secondName'],
-        'patronymic': json['patronymic'],
         'goodsReturn': json['goodsReturn'],
         'isInvitee': json['isInvitee'],
         'inviteeInfo': GetUsersResponseUsersInnerInviteeInfoFromJSON(json['inviteeInfo']),
@@ -86,9 +77,6 @@ export function GetUsersResponseUsersInnerToJSON(value) {
         'phone': value['phone'],
         'email': value['email'],
         'isOwner': value['isOwner'],
-        'firstName': value['firstName'],
-        'secondName': value['secondName'],
-        'patronymic': value['patronymic'],
         'goodsReturn': value['goodsReturn'],
         'isInvitee': value['isInvitee'],
         'inviteeInfo': GetUsersResponseUsersInnerInviteeInfoToJSON(value['inviteeInfo']),

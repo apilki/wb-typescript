@@ -17,11 +17,11 @@ import type { ApiOrdersResponse } from './ApiOrdersResponse';
  */
 export interface ApiOrdersResponses {
     /**
-     * Уникальный ID запроса
-     * @type {any}
+     * ID запроса
+     * @type {string}
      * @memberof ApiOrdersResponses
      */
-    requestId: any | null;
+    requestId: string;
     /**
      *
      * @type {Array<ApiOrdersResponse>}

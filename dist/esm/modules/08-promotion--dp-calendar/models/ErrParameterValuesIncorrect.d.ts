@@ -16,7 +16,7 @@
  */
 export interface ErrParameterValuesIncorrect {
     /**
-     * Текст ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof ErrParameterValuesIncorrect
      */

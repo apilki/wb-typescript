@@ -16,11 +16,11 @@
  */
 export interface WbResponseError {
     /**
-     * Данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof WbResponseError
      */
-    data?: object | null;
+    data?: any | null;
     /**
      * Флаг ошибки
      * @type {boolean}

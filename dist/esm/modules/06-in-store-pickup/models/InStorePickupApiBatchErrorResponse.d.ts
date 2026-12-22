@@ -16,11 +16,7 @@
  */
 export interface InStorePickupApiBatchErrorResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     *   - `400`
-     *
+     * Внутренний код ошибки
      * @type {number}
      * @memberof InStorePickupApiBatchErrorResponse
      */

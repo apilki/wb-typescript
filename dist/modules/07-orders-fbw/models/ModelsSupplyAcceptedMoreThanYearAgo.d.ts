@@ -16,19 +16,19 @@
  */
 export interface ModelsSupplyAcceptedMoreThanYearAgo {
     /**
-     * HTTP-статус код
+     * HTTP статус-код
      * @type {number}
      * @memberof ModelsSupplyAcceptedMoreThanYearAgo
      */
     status: number;
     /**
-     * Краткое описание ошибки
+     * Заголовок ошибки
      * @type {string}
      * @memberof ModelsSupplyAcceptedMoreThanYearAgo
      */
     title: string;
     /**
-     * Подробное описание ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof ModelsSupplyAcceptedMoreThanYearAgo
      */
@@ -40,7 +40,7 @@ export interface ModelsSupplyAcceptedMoreThanYearAgo {
      */
     requestId: string;
     /**
-     * Сервис, в котором произошла ошибка
+     * ID внутреннего сервиса WB
      * @type {string}
      * @memberof ModelsSupplyAcceptedMoreThanYearAgo
      */

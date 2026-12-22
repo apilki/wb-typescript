@@ -16,14 +16,13 @@
  */
 export interface ApiOrdersErrorResponse {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      * @type {number}
      * @memberof ApiOrdersErrorResponse
      */
     code: number;
     /**
-     * - `NotFound` — сборочное задание не найдено
-     *
+     * Детали ошибки
      * @type {string}
      * @memberof ApiOrdersErrorResponse
      */

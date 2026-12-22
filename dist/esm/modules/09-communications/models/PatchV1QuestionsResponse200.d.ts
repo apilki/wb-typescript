@@ -22,7 +22,7 @@ export interface PatchV1QuestionsResponse200 {
      */
     data?: object | null;
     /**
-     * Есть ли ошибка
+     * Флаг ошибки
      * @type {boolean}
      * @memberof PatchV1QuestionsResponse200
      */

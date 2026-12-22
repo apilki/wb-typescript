@@ -23,23 +23,23 @@ export interface GetV2DirectoryTnvedAllResponse200 {
      */
     data: Array<GetV2DirectoryTnvedAllResponse200DataInner>;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      * @type {boolean}
      * @memberof GetV2DirectoryTnvedAllResponse200
      */
     error: boolean;
     /**
-     * Текст ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof GetV2DirectoryTnvedAllResponse200
      */
     errorText: string;
     /**
      * Дополнительные ошибки
-     * @type {string}
+     * @type {any}
      * @memberof GetV2DirectoryTnvedAllResponse200
      */
-    additionalErrors: string | null;
+    additionalErrors: any | null;
 }
 /**
  * Check if a given object implements the GetV2DirectoryTnvedAllResponse200 interface.

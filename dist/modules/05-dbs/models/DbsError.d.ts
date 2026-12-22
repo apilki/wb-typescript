@@ -28,11 +28,11 @@ export interface DbsError {
      */
     message?: string;
     /**
-     * Дополнительные данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof DbsError
      */
-    data?: object | null;
+    data?: any | null;
 }
 /**
  * Check if a given object implements the DbsError interface.

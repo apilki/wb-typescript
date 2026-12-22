@@ -17,26 +17,41 @@ import type { TableCommonMetrics } from './TableCommonMetrics';
  */
 export interface TableOfficeItem {
     /**
-     * [Страна отгрузки](/release-notes?id=605)
+     * [Регион отгрузки](/release-notes?id=628)
      *
      * @type {string}
      * @memberof TableOfficeItem
      */
     regionName: string;
     /**
-     * [ID склада](/release-notes?id=605)
+     * Страна отгрузки
+     * @type {string}
+     * @memberof TableOfficeItem
+     */
+    countryName: string;
+    /**
+     * [ID склада](/release-notes?id=628)
      *
      * @type {number}
      * @memberof TableOfficeItem
      */
     officeID: number;
     /**
-     * [Название склада](/release-notes?id=605)
+     * [Название склада](/release-notes?id=628)
      *
      * @type {string}
      * @memberof TableOfficeItem
      */
     officeName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     *
+     * @type {string}
+     * @memberof TableOfficeItem
+     */
+    cargoType: TableOfficeItemCargoTypeEnum;
     /**
      * Метрики склада
      * @type {TableCommonMetrics}
@@ -44,6 +59,14 @@ export interface TableOfficeItem {
      */
     metrics: TableCommonMetrics;
 }
+/**
+ * @export
+ */
+export declare const TableOfficeItemCargoTypeEnum: {
+    readonly Empty: "";
+    readonly xlrg: "XLRG";
+};
+export type TableOfficeItemCargoTypeEnum = typeof TableOfficeItemCargoTypeEnum[keyof typeof TableOfficeItemCargoTypeEnum];
 /**
  * Check if a given object implements the TableOfficeItem interface.
  */

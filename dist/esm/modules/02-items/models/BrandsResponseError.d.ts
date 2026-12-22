@@ -35,7 +35,7 @@ export interface BrandsResponseError {
      */
     origin: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof BrandsResponseError
      */

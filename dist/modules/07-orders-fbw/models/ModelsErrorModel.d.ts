@@ -22,13 +22,13 @@ export interface ModelsErrorModel {
      */
     status?: number;
     /**
-     * ID ошибки
+     * Заголовок ошибки
      * @type {string}
      * @memberof ModelsErrorModel
      */
     title?: string;
     /**
-     * Описание ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof ModelsErrorModel
      */
@@ -40,7 +40,7 @@ export interface ModelsErrorModel {
      */
     requestId?: string;
     /**
-     * Сервис, вернувший ошибку
+     * ID внутреннего сервиса WB
      * @type {string}
      * @memberof ModelsErrorModel
      */

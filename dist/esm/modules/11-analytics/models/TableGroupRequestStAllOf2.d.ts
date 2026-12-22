@@ -16,13 +16,13 @@
  */
 export interface TableGroupRequestStAllOf2 {
     /**
-     * Количество групп в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof TableGroupRequestStAllOf2
      */
     limit?: number;
     /**
-     * После какого элемента выдавать данные
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      * @type {number}
      * @memberof TableGroupRequestStAllOf2
      */

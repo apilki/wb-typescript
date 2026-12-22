@@ -60,7 +60,7 @@ export interface ApiNewOrder {
      */
     rid: string;
     /**
-     * Дата и время создания сборочного задания
+     * Дата и время создания
      * @type {Date}
      * @memberof ApiNewOrder
      */

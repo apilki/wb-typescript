@@ -17,10 +17,10 @@
 export interface DbsApiError {
     /**
      * Детали ошибки
-     * @type {object}
+     * @type {string}
      * @memberof DbsApiError
      */
-    detail?: object;
+    detail?: string;
     /**
      * ID внутреннего сервиса WB
      * @type {string}
@@ -28,7 +28,7 @@ export interface DbsApiError {
      */
     origin?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof DbsApiError
      */

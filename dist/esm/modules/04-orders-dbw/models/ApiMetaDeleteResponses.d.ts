@@ -17,7 +17,7 @@ import type { ApiMetaDeleteResponsesResultsInner } from './ApiMetaDeleteResponse
  */
 export interface ApiMetaDeleteResponses {
     /**
-     * Уникальный ID запроса. Отображается для ответов с ошибками
+     * ID запроса
      * @type {string}
      * @memberof ApiMetaDeleteResponses
      */

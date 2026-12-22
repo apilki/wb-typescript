@@ -34,7 +34,7 @@ export interface WbErrorResponse {
      */
     code?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof WbErrorResponse
      */

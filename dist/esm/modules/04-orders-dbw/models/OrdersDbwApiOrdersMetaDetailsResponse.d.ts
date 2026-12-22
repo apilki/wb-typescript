@@ -17,7 +17,7 @@ import type { OrdersDbwApiOrdersMetaDetailsResponseOrdersInner } from './OrdersD
  */
 export interface OrdersDbwApiOrdersMetaDetailsResponse {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof OrdersDbwApiOrdersMetaDetailsResponse
      */

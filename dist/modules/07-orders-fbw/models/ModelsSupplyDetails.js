@@ -13,22 +13,10 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ModelsSupplyDetailsStatusIDEnum = void 0;
 exports.instanceOfModelsSupplyDetails = instanceOfModelsSupplyDetails;
 exports.ModelsSupplyDetailsFromJSON = ModelsSupplyDetailsFromJSON;
 exports.ModelsSupplyDetailsFromJSONTyped = ModelsSupplyDetailsFromJSONTyped;
 exports.ModelsSupplyDetailsToJSON = ModelsSupplyDetailsToJSON;
-/**
- * @export
- */
-exports.ModelsSupplyDetailsStatusIDEnum = {
-    V_1: 1,
-    V_2: 2,
-    V_3: 3,
-    V_4: 4,
-    V_5: 5,
-    V_6: 6
-};
 /**
  * Check if a given object implements the ModelsSupplyDetails interface.
  */

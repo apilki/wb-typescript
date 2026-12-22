@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner } from './PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner';
 import type { PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner } from './PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner';
 import type { PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict } from './PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict';
 /**
@@ -32,6 +33,12 @@ export interface PostV2GetCardsListResponse200CardsInnerDocuments {
      * @memberof PostV2GetCardsListResponse200CardsInnerDocuments
      */
     overallVerdict?: PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict;
+    /**
+     * Список документов с ошибками
+     * @type {Array<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner>}
+     * @memberof PostV2GetCardsListResponse200CardsInnerDocuments
+     */
+    issues?: Array<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner>;
     /**
      * Подтверждение продавца, что для товара не требуются разрешительные документы:
      *   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения

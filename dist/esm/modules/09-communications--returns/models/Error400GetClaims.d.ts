@@ -22,7 +22,7 @@ export interface Error400GetClaims {
      */
     title?: string;
     /**
-     * Описание ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof Error400GetClaims
      */

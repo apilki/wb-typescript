@@ -34,9 +34,9 @@ export interface ModelsGoodInSupply {
      */
     nmID: number;
     /**
-     * Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:
-     *   - `false` — не нужен
-     *   - `true` — нужен
+     * Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:
+     *   - `false` — не требуется
+     *   - `true` — требуется
      *
      * @type {boolean}
      * @memberof ModelsGoodInSupply

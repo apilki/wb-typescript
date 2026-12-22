@@ -16,13 +16,13 @@
  */
 export interface GetV1SuppliesSupplyIdDiscrepanciesQuantityResponse403 {
     /**
-     * Краткое описание ошибки
+     * Заголовок ошибки
      * @type {string}
      * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantityResponse403
      */
     title: string;
     /**
-     * Подробное описание ошибки
+     * Детали ошибки
      * @type {string}
      * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantityResponse403
      */
@@ -40,13 +40,13 @@ export interface GetV1SuppliesSupplyIdDiscrepanciesQuantityResponse403 {
      */
     requestId: string;
     /**
-     * Сервис, в котором произошла ошибка
+     * ID внутреннего сервиса WB
      * @type {string}
      * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantityResponse403
      */
     origin: string;
     /**
-     * HTTP-статус код
+     * HTTP статус-код
      * @type {number}
      * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantityResponse403
      */

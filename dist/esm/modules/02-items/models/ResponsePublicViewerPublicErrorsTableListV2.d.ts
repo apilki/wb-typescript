@@ -36,10 +36,10 @@ export interface ResponsePublicViewerPublicErrorsTableListV2 {
     errorText: string;
     /**
      * Дополнительные ошибки
-     * @type {object}
+     * @type {any}
      * @memberof ResponsePublicViewerPublicErrorsTableListV2
      */
-    additionalErrors: object | null;
+    additionalErrors: any | null;
 }
 /**
  * Check if a given object implements the ResponsePublicViewerPublicErrorsTableListV2 interface.

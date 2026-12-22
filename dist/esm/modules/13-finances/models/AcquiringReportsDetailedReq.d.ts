@@ -38,7 +38,7 @@ export interface AcquiringReportsDetailedReq {
      */
     dateTo: string;
     /**
-     * Количество строк в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof AcquiringReportsDetailedReq
      */

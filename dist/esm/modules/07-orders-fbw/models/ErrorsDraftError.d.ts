@@ -34,7 +34,7 @@ export interface ErrorsDraftError {
      */
     detail?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof ErrorsDraftError
      */

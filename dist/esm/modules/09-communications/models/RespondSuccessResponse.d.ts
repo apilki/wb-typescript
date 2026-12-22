@@ -16,11 +16,11 @@
  */
 export interface RespondSuccessResponse {
     /**
-     *
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof RespondSuccessResponse
      */
-    data: object;
+    data: any | null;
 }
 /**
  * Check if a given object implements the RespondSuccessResponse interface.

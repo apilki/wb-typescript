@@ -22,7 +22,7 @@ export interface StatsErrorErrorsInner {
      */
     location: string;
     /**
-     * Текст ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof StatsErrorErrorsInner
      */

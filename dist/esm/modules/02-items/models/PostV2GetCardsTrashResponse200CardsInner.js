@@ -11,11 +11,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { PostV2GetCardsListResponse200CardsInnerCharacteristicsInnerFromJSON, PostV2GetCardsListResponse200CardsInnerCharacteristicsInnerToJSON, } from './PostV2GetCardsListResponse200CardsInnerCharacteristicsInner';
 import { PostV2GetCardsTrashResponse200CardsInnerSizesInnerFromJSON, PostV2GetCardsTrashResponse200CardsInnerSizesInnerToJSON, } from './PostV2GetCardsTrashResponse200CardsInnerSizesInner';
-import { PostV2GetCardsTrashResponse200CardsInnerDimensionsFromJSON, PostV2GetCardsTrashResponse200CardsInnerDimensionsToJSON, } from './PostV2GetCardsTrashResponse200CardsInnerDimensions';
-import { PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInnerFromJSON, PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInnerToJSON, } from './PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner';
-import { PostV2GetCardsTrashResponse200CardsInnerWholesaleFromJSON, PostV2GetCardsTrashResponse200CardsInnerWholesaleToJSON, } from './PostV2GetCardsTrashResponse200CardsInnerWholesale';
-import { PostV2GetCardsTrashResponse200CardsInnerPhotosInnerFromJSON, PostV2GetCardsTrashResponse200CardsInnerPhotosInnerToJSON, } from './PostV2GetCardsTrashResponse200CardsInnerPhotosInner';
+import { PostV2GetCardsListResponse200CardsInnerDimensionsFromJSON, PostV2GetCardsListResponse200CardsInnerDimensionsToJSON, } from './PostV2GetCardsListResponse200CardsInnerDimensions';
+import { PostV2GetCardsListResponse200CardsInnerPhotosInnerFromJSON, PostV2GetCardsListResponse200CardsInnerPhotosInnerToJSON, } from './PostV2GetCardsListResponse200CardsInnerPhotosInner';
+import { PostV2GetCardsListResponse200CardsInnerWholesaleFromJSON, PostV2GetCardsListResponse200CardsInnerWholesaleToJSON, } from './PostV2GetCardsListResponse200CardsInnerWholesale';
 /**
  * Check if a given object implements the PostV2GetCardsTrashResponse200CardsInner interface.
  */
@@ -35,13 +35,13 @@ export function PostV2GetCardsTrashResponse200CardsInnerFromJSONTyped(json, igno
         'kizMarked': json['kizMarked'] == null ? undefined : json['kizMarked'],
         'subjectID': json['subjectID'] == null ? undefined : json['subjectID'],
         'subjectName': json['subjectName'] == null ? undefined : json['subjectName'],
-        'photos': json['photos'] == null ? undefined : (json['photos'].map(PostV2GetCardsTrashResponse200CardsInnerPhotosInnerFromJSON)),
+        'photos': json['photos'] == null ? undefined : (json['photos'].map(PostV2GetCardsListResponse200CardsInnerPhotosInnerFromJSON)),
         'video': json['video'] == null ? undefined : json['video'],
-        'wholesale': json['wholesale'] == null ? undefined : PostV2GetCardsTrashResponse200CardsInnerWholesaleFromJSON(json['wholesale']),
+        'wholesale': json['wholesale'] == null ? undefined : PostV2GetCardsListResponse200CardsInnerWholesaleFromJSON(json['wholesale']),
         'sizes': json['sizes'] == null ? undefined : (json['sizes'].map(PostV2GetCardsTrashResponse200CardsInnerSizesInnerFromJSON)),
-        'dimensions': json['dimensions'] == null ? undefined : PostV2GetCardsTrashResponse200CardsInnerDimensionsFromJSON(json['dimensions']),
-        'characteristics': json['characteristics'] == null ? undefined : (json['characteristics'].map(PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInnerFromJSON)),
-        'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
+        'dimensions': json['dimensions'] == null ? undefined : PostV2GetCardsListResponse200CardsInnerDimensionsFromJSON(json['dimensions']),
+        'characteristics': json['characteristics'] == null ? undefined : (json['characteristics'].map(PostV2GetCardsListResponse200CardsInnerCharacteristicsInnerFromJSON)),
+        'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
         'trashedAt': json['trashedAt'] == null ? undefined : json['trashedAt'],
     };
 }
@@ -55,13 +55,13 @@ export function PostV2GetCardsTrashResponse200CardsInnerToJSON(value) {
         'kizMarked': value['kizMarked'],
         'subjectID': value['subjectID'],
         'subjectName': value['subjectName'],
-        'photos': value['photos'] == null ? undefined : (value['photos'].map(PostV2GetCardsTrashResponse200CardsInnerPhotosInnerToJSON)),
+        'photos': value['photos'] == null ? undefined : (value['photos'].map(PostV2GetCardsListResponse200CardsInnerPhotosInnerToJSON)),
         'video': value['video'],
-        'wholesale': PostV2GetCardsTrashResponse200CardsInnerWholesaleToJSON(value['wholesale']),
+        'wholesale': PostV2GetCardsListResponse200CardsInnerWholesaleToJSON(value['wholesale']),
         'sizes': value['sizes'] == null ? undefined : (value['sizes'].map(PostV2GetCardsTrashResponse200CardsInnerSizesInnerToJSON)),
-        'dimensions': PostV2GetCardsTrashResponse200CardsInnerDimensionsToJSON(value['dimensions']),
-        'characteristics': value['characteristics'] == null ? undefined : (value['characteristics'].map(PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInnerToJSON)),
-        'createdAt': value['createdAt'],
+        'dimensions': PostV2GetCardsListResponse200CardsInnerDimensionsToJSON(value['dimensions']),
+        'characteristics': value['characteristics'] == null ? undefined : (value['characteristics'].map(PostV2GetCardsListResponse200CardsInnerCharacteristicsInnerToJSON)),
+        'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
         'trashedAt': value['trashedAt'],
     };
 }

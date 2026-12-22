@@ -30,4 +30,5 @@ __exportStar(require("./RequestDownload"), exports);
 __exportStar(require("./RequestDownloadParamsInner"), exports);
 __exportStar(require("./Resp402"), exports);
 __exportStar(require("./Responses400Download"), exports);
+__exportStar(require("./Responses400List"), exports);
 __exportStar(require("./WbErrorResponse"), exports);

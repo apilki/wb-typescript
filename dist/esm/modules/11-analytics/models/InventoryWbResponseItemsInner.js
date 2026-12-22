@@ -12,6 +12,13 @@
  * Do not edit the class manually.
  */
 /**
+ * @export
+ */
+export const InventoryWbResponseItemsInnerCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
+/**
  * Check if a given object implements the InventoryWbResponseItemsInner interface.
  */
 export function instanceOfInventoryWbResponseItemsInner(value) {
@@ -24,6 +31,10 @@ export function instanceOfInventoryWbResponseItemsInner(value) {
     if (!('warehouseName' in value) || value['warehouseName'] === undefined)
         return false;
     if (!('regionName' in value) || value['regionName'] === undefined)
+        return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('quantity' in value) || value['quantity'] === undefined)
         return false;
@@ -46,6 +57,8 @@ export function InventoryWbResponseItemsInnerFromJSONTyped(json, ignoreDiscrimin
         'warehouseId': json['warehouseId'],
         'warehouseName': json['warehouseName'],
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
+        'cargoType': json['cargoType'],
         'quantity': json['quantity'],
         'inWayToClient': json['inWayToClient'],
         'inWayFromClient': json['inWayFromClient'],
@@ -61,6 +74,8 @@ export function InventoryWbResponseItemsInnerToJSON(value) {
         'warehouseId': value['warehouseId'],
         'warehouseName': value['warehouseName'],
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
+        'cargoType': value['cargoType'],
         'quantity': value['quantity'],
         'inWayToClient': value['inWayToClient'],
         'inWayFromClient': value['inWayFromClient'],

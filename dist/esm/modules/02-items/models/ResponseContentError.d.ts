@@ -16,11 +16,11 @@
  */
 export interface ResponseContentError {
     /**
-     * Данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof ResponseContentError
      */
-    data?: object | null;
+    data?: any | null;
     /**
      * Флаг ошибки
      * @type {boolean}
@@ -35,10 +35,10 @@ export interface ResponseContentError {
     errorText?: string;
     /**
      * Дополнительные ошибки
-     * @type {string}
+     * @type {any}
      * @memberof ResponseContentError
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null;
 }
 /**
  * Check if a given object implements the ResponseContentError interface.

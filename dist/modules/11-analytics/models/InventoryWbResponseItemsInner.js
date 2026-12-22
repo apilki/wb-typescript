@@ -13,10 +13,18 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.InventoryWbResponseItemsInnerCargoTypeEnum = void 0;
 exports.instanceOfInventoryWbResponseItemsInner = instanceOfInventoryWbResponseItemsInner;
 exports.InventoryWbResponseItemsInnerFromJSON = InventoryWbResponseItemsInnerFromJSON;
 exports.InventoryWbResponseItemsInnerFromJSONTyped = InventoryWbResponseItemsInnerFromJSONTyped;
 exports.InventoryWbResponseItemsInnerToJSON = InventoryWbResponseItemsInnerToJSON;
+/**
+ * @export
+ */
+exports.InventoryWbResponseItemsInnerCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
 /**
  * Check if a given object implements the InventoryWbResponseItemsInner interface.
  */
@@ -30,6 +38,10 @@ function instanceOfInventoryWbResponseItemsInner(value) {
     if (!('warehouseName' in value) || value['warehouseName'] === undefined)
         return false;
     if (!('regionName' in value) || value['regionName'] === undefined)
+        return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('quantity' in value) || value['quantity'] === undefined)
         return false;
@@ -52,6 +64,8 @@ function InventoryWbResponseItemsInnerFromJSONTyped(json, ignoreDiscriminator) {
         'warehouseId': json['warehouseId'],
         'warehouseName': json['warehouseName'],
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
+        'cargoType': json['cargoType'],
         'quantity': json['quantity'],
         'inWayToClient': json['inWayToClient'],
         'inWayFromClient': json['inWayFromClient'],
@@ -67,6 +81,8 @@ function InventoryWbResponseItemsInnerToJSON(value) {
         'warehouseId': value['warehouseId'],
         'warehouseName': value['warehouseName'],
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
+        'cargoType': value['cargoType'],
         'quantity': value['quantity'],
         'inWayToClient': value['inWayToClient'],
         'inWayFromClient': value['inWayFromClient'],

@@ -16,7 +16,7 @@
  */
 export interface BrandsResponseErrorErrorsInner {
     /**
-     * Текст ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof BrandsResponseErrorErrorsInner
      */

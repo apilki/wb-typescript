@@ -16,7 +16,7 @@
  */
 export interface ModelsDraftItem {
     /**
-     * ID черновика
+     * ID черновика поставки
      * @type {string}
      * @memberof ModelsDraftItem
      */
@@ -28,17 +28,17 @@ export interface ModelsDraftItem {
      */
     phone: string;
     /**
-     * Дата и время создания черновика
-     * @type {string}
+     * Дата и время создания
+     * @type {Date}
      * @memberof ModelsDraftItem
      */
-    createdAt: string;
+    createdAt: Date;
     /**
-     * Дата и время последнего обновления черновика
-     * @type {string}
+     * Дата и время обновления
+     * @type {Date}
      * @memberof ModelsDraftItem
      */
-    updatedAt: string;
+    updatedAt: Date;
     /**
      * Количество баркодов
      * @type {number}

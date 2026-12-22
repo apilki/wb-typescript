@@ -17,7 +17,7 @@ import type { PostV3DbsOrdersStatusReceiveResponse200ResultsInner } from './Post
  */
 export interface PostV3DbsOrdersStatusReceiveResponse200 {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof PostV3DbsOrdersStatusReceiveResponse200
      */

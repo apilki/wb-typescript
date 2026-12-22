@@ -17,16 +17,16 @@
 export interface ModelsDateFilterRequest {
     /**
      * Дата начала периода
-     * @type {string}
+     * @type {Date}
      * @memberof ModelsDateFilterRequest
      */
-    from?: string;
+    from?: Date;
     /**
      * Дата окончания периода
-     * @type {string}
+     * @type {Date}
      * @memberof ModelsDateFilterRequest
      */
-    till?: string;
+    till?: Date;
     /**
      * Тип дат:
      *   - `factDate` — дата фактической отгрузки поставки

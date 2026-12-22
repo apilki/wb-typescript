@@ -34,7 +34,7 @@ export interface Response429Download {
      */
     code?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof Response429Download
      */

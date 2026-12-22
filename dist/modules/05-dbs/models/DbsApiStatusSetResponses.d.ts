@@ -17,7 +17,7 @@ import type { DbsApiStatusSetResponse } from './DbsApiStatusSetResponse';
  */
 export interface DbsApiStatusSetResponses {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof DbsApiStatusSetResponses
      */

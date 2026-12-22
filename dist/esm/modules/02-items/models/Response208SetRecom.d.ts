@@ -34,7 +34,7 @@ export interface Response208SetRecom {
      */
     title: string;
     /**
-     * Детали ответа
+     * Детали ошибки
      * @type {string}
      * @memberof Response208SetRecom
      */

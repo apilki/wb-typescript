@@ -79,13 +79,13 @@ export interface ItemRatingRequest {
      */
     orderBy: OrderByItemRating;
     /**
-     * Количество товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof ItemRatingRequest
      */
     limit?: number;
     /**
-     * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      * @type {number}
      * @memberof ItemRatingRequest
      */

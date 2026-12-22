@@ -46,12 +46,35 @@ export interface InventorySellerResponseItemsInner {
      */
     regionName: string;
     /**
+     * Страна отгрузки
+     * @type {string}
+     * @memberof InventorySellerResponseItemsInner
+     */
+    countryName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     *
+     * @type {string}
+     * @memberof InventorySellerResponseItemsInner
+     */
+    cargoType: InventorySellerResponseItemsInnerCargoTypeEnum;
+    /**
      * Количество товара на складе, доступное покупателям для добавления в корзину
      * @type {number}
      * @memberof InventorySellerResponseItemsInner
      */
     quantity: number;
 }
+/**
+ * @export
+ */
+export declare const InventorySellerResponseItemsInnerCargoTypeEnum: {
+    readonly Empty: "";
+    readonly xlrg: "XLRG";
+};
+export type InventorySellerResponseItemsInnerCargoTypeEnum = typeof InventorySellerResponseItemsInnerCargoTypeEnum[keyof typeof InventorySellerResponseItemsInnerCargoTypeEnum];
 /**
  * Check if a given object implements the InventorySellerResponseItemsInner interface.
  */

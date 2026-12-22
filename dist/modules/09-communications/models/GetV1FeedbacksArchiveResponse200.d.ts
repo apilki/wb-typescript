@@ -23,7 +23,7 @@ export interface GetV1FeedbacksArchiveResponse200 {
      */
     data?: GetV1FeedbacksArchiveResponse200Data;
     /**
-     * Есть ли ошибка
+     * Флаг ошибки
      * @type {boolean}
      * @memberof GetV1FeedbacksArchiveResponse200
      */

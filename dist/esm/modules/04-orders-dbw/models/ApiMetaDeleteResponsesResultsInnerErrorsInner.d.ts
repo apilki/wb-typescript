@@ -16,10 +16,7 @@
  */
 export interface ApiMetaDeleteResponsesResultsInnerErrorsInner {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     *
+     * Внутренний код ошибки
      * @type {number}
      * @memberof ApiMetaDeleteResponsesResultsInnerErrorsInner
      */

@@ -17,10 +17,10 @@
 export interface CommonResponseProperties {
     /**
      * Данные ответа
-     * @type {object}
+     * @type {any}
      * @memberof CommonResponseProperties
      */
-    data?: object;
+    data?: any | null;
 }
 /**
  * Check if a given object implements the CommonResponseProperties interface.

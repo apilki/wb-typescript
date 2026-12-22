@@ -28,11 +28,11 @@ export interface PostV3DbwOrdersClientResponse400 {
      */
     message?: string;
     /**
-     * Дополнительные данные ошибки
-     * @type {object}
+     * Дополнительные ошибки
+     * @type {any}
      * @memberof PostV3DbwOrdersClientResponse400
      */
-    data?: object | null;
+    data?: any | null;
     /**
      * Детали ошибки
      * @type {string}
@@ -46,7 +46,7 @@ export interface PostV3DbwOrdersClientResponse400 {
      */
     origin?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof PostV3DbwOrdersClientResponse400
      */

@@ -19,6 +19,8 @@ import { TableDispatchOfficeMetricsFromJSON, TableDispatchOfficeMetricsToJSON, }
 export function instanceOfTableDispatchOfficeItem(value) {
     if (!('regionName' in value) || value['regionName'] === undefined)
         return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
     if (!('metrics' in value) || value['metrics'] === undefined)
         return false;
     if (!('offices' in value) || value['offices'] === undefined)
@@ -34,6 +36,7 @@ export function TableDispatchOfficeItemFromJSONTyped(json, ignoreDiscriminator) 
     }
     return {
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
         'metrics': TableDispatchOfficeMetricsFromJSON(json['metrics']),
         'offices': (json['offices'].map(TableDispatchOfficeItemOfficesInnerFromJSON)),
     };
@@ -44,6 +47,7 @@ export function TableDispatchOfficeItemToJSON(value) {
     }
     return {
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
         'metrics': TableDispatchOfficeMetricsToJSON(value['metrics']),
         'offices': (value['offices'].map(TableDispatchOfficeItemOfficesInnerToJSON)),
     };

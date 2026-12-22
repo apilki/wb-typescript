@@ -71,7 +71,7 @@ export interface OrdersDbwOrder {
      */
     rid: string;
     /**
-     * Дата создания сборочного задания
+     * Дата и время создания
      * @type {Date}
      * @memberof OrdersDbwOrder
      */

@@ -13,10 +13,18 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.InventorySellerResponseItemsInnerCargoTypeEnum = void 0;
 exports.instanceOfInventorySellerResponseItemsInner = instanceOfInventorySellerResponseItemsInner;
 exports.InventorySellerResponseItemsInnerFromJSON = InventorySellerResponseItemsInnerFromJSON;
 exports.InventorySellerResponseItemsInnerFromJSONTyped = InventorySellerResponseItemsInnerFromJSONTyped;
 exports.InventorySellerResponseItemsInnerToJSON = InventorySellerResponseItemsInnerToJSON;
+/**
+ * @export
+ */
+exports.InventorySellerResponseItemsInnerCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
 /**
  * Check if a given object implements the InventorySellerResponseItemsInner interface.
  */
@@ -30,6 +38,10 @@ function instanceOfInventorySellerResponseItemsInner(value) {
     if (!('warehouseName' in value) || value['warehouseName'] === undefined)
         return false;
     if (!('regionName' in value) || value['regionName'] === undefined)
+        return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('quantity' in value) || value['quantity'] === undefined)
         return false;
@@ -48,6 +60,8 @@ function InventorySellerResponseItemsInnerFromJSONTyped(json, ignoreDiscriminato
         'warehouseId': json['warehouseId'],
         'warehouseName': json['warehouseName'],
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
+        'cargoType': json['cargoType'],
         'quantity': json['quantity'],
     };
 }
@@ -61,6 +75,8 @@ function InventorySellerResponseItemsInnerToJSON(value) {
         'warehouseId': value['warehouseId'],
         'warehouseName': value['warehouseName'],
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
+        'cargoType': value['cargoType'],
         'quantity': value['quantity'],
     };
 }

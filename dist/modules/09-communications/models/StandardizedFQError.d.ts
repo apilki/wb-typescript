@@ -22,7 +22,7 @@ export interface StandardizedFQError {
      */
     title?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof StandardizedFQError
      */

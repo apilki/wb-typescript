@@ -210,3 +210,4 @@ export * from './VisibilityInfoOpenCard';
 export * from './VisibilityInfoVisibility';
 export * from './WbClubMetrics';
 export * from './WbClubMetricsDynamic';
+export * from './WbErrorResponse';

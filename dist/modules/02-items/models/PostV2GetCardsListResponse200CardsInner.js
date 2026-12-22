@@ -17,13 +17,13 @@ exports.instanceOfPostV2GetCardsListResponse200CardsInner = instanceOfPostV2GetC
 exports.PostV2GetCardsListResponse200CardsInnerFromJSON = PostV2GetCardsListResponse200CardsInnerFromJSON;
 exports.PostV2GetCardsListResponse200CardsInnerFromJSONTyped = PostV2GetCardsListResponse200CardsInnerFromJSONTyped;
 exports.PostV2GetCardsListResponse200CardsInnerToJSON = PostV2GetCardsListResponse200CardsInnerToJSON;
+const PostV2GetCardsListResponse200CardsInnerCharacteristicsInner_1 = require("./PostV2GetCardsListResponse200CardsInnerCharacteristicsInner");
 const PostV2GetCardsListResponse200CardsInnerDocuments_1 = require("./PostV2GetCardsListResponse200CardsInnerDocuments");
-const PostV2GetCardsTrashResponse200CardsInnerDimensions_1 = require("./PostV2GetCardsTrashResponse200CardsInnerDimensions");
 const PostV2GetCardsListResponse200CardsInnerSizesInner_1 = require("./PostV2GetCardsListResponse200CardsInnerSizesInner");
 const PostV2GetCardsListResponse200CardsInnerTagsInner_1 = require("./PostV2GetCardsListResponse200CardsInnerTagsInner");
-const PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner_1 = require("./PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner");
-const PostV2GetCardsTrashResponse200CardsInnerWholesale_1 = require("./PostV2GetCardsTrashResponse200CardsInnerWholesale");
-const PostV2GetCardsTrashResponse200CardsInnerPhotosInner_1 = require("./PostV2GetCardsTrashResponse200CardsInnerPhotosInner");
+const PostV2GetCardsListResponse200CardsInnerDimensions_1 = require("./PostV2GetCardsListResponse200CardsInnerDimensions");
+const PostV2GetCardsListResponse200CardsInnerPhotosInner_1 = require("./PostV2GetCardsListResponse200CardsInnerPhotosInner");
+const PostV2GetCardsListResponse200CardsInnerWholesale_1 = require("./PostV2GetCardsListResponse200CardsInnerWholesale");
 /**
  * Check if a given object implements the PostV2GetCardsListResponse200CardsInner interface.
  */
@@ -50,16 +50,16 @@ function PostV2GetCardsListResponse200CardsInnerFromJSONTyped(json, ignoreDiscri
         'description': json['description'] == null ? undefined : json['description'],
         'needKiz': json['needKiz'] == null ? undefined : json['needKiz'],
         'kizMarked': json['kizMarked'] == null ? undefined : json['kizMarked'],
-        'photos': json['photos'] == null ? undefined : (json['photos'].map(PostV2GetCardsTrashResponse200CardsInnerPhotosInner_1.PostV2GetCardsTrashResponse200CardsInnerPhotosInnerFromJSON)),
+        'photos': json['photos'] == null ? undefined : (json['photos'].map(PostV2GetCardsListResponse200CardsInnerPhotosInner_1.PostV2GetCardsListResponse200CardsInnerPhotosInnerFromJSON)),
         'video': json['video'] == null ? undefined : json['video'],
-        'wholesale': json['wholesale'] == null ? undefined : (0, PostV2GetCardsTrashResponse200CardsInnerWholesale_1.PostV2GetCardsTrashResponse200CardsInnerWholesaleFromJSON)(json['wholesale']),
-        'dimensions': json['dimensions'] == null ? undefined : (0, PostV2GetCardsTrashResponse200CardsInnerDimensions_1.PostV2GetCardsTrashResponse200CardsInnerDimensionsFromJSON)(json['dimensions']),
+        'wholesale': json['wholesale'] == null ? undefined : (0, PostV2GetCardsListResponse200CardsInnerWholesale_1.PostV2GetCardsListResponse200CardsInnerWholesaleFromJSON)(json['wholesale']),
+        'dimensions': json['dimensions'] == null ? undefined : (0, PostV2GetCardsListResponse200CardsInnerDimensions_1.PostV2GetCardsListResponse200CardsInnerDimensionsFromJSON)(json['dimensions']),
         'documents': json['documents'] == null ? undefined : (0, PostV2GetCardsListResponse200CardsInnerDocuments_1.PostV2GetCardsListResponse200CardsInnerDocumentsFromJSON)(json['documents']),
-        'characteristics': json['characteristics'] == null ? undefined : (json['characteristics'].map(PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner_1.PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInnerFromJSON)),
+        'characteristics': json['characteristics'] == null ? undefined : (json['characteristics'].map(PostV2GetCardsListResponse200CardsInnerCharacteristicsInner_1.PostV2GetCardsListResponse200CardsInnerCharacteristicsInnerFromJSON)),
         'sizes': json['sizes'] == null ? undefined : (json['sizes'].map(PostV2GetCardsListResponse200CardsInnerSizesInner_1.PostV2GetCardsListResponse200CardsInnerSizesInnerFromJSON)),
         'tags': json['tags'] == null ? undefined : (json['tags'].map(PostV2GetCardsListResponse200CardsInnerTagsInner_1.PostV2GetCardsListResponse200CardsInnerTagsInnerFromJSON)),
-        'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
-        'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
+        'createdAt': json['createdAt'] == null ? undefined : (new Date(json['createdAt'])),
+        'updatedAt': json['updatedAt'] == null ? undefined : (new Date(json['updatedAt'])),
     };
 }
 function PostV2GetCardsListResponse200CardsInnerToJSON(value) {
@@ -79,15 +79,15 @@ function PostV2GetCardsListResponse200CardsInnerToJSON(value) {
         'description': value['description'],
         'needKiz': value['needKiz'],
         'kizMarked': value['kizMarked'],
-        'photos': value['photos'] == null ? undefined : (value['photos'].map(PostV2GetCardsTrashResponse200CardsInnerPhotosInner_1.PostV2GetCardsTrashResponse200CardsInnerPhotosInnerToJSON)),
+        'photos': value['photos'] == null ? undefined : (value['photos'].map(PostV2GetCardsListResponse200CardsInnerPhotosInner_1.PostV2GetCardsListResponse200CardsInnerPhotosInnerToJSON)),
         'video': value['video'],
-        'wholesale': (0, PostV2GetCardsTrashResponse200CardsInnerWholesale_1.PostV2GetCardsTrashResponse200CardsInnerWholesaleToJSON)(value['wholesale']),
-        'dimensions': (0, PostV2GetCardsTrashResponse200CardsInnerDimensions_1.PostV2GetCardsTrashResponse200CardsInnerDimensionsToJSON)(value['dimensions']),
+        'wholesale': (0, PostV2GetCardsListResponse200CardsInnerWholesale_1.PostV2GetCardsListResponse200CardsInnerWholesaleToJSON)(value['wholesale']),
+        'dimensions': (0, PostV2GetCardsListResponse200CardsInnerDimensions_1.PostV2GetCardsListResponse200CardsInnerDimensionsToJSON)(value['dimensions']),
         'documents': (0, PostV2GetCardsListResponse200CardsInnerDocuments_1.PostV2GetCardsListResponse200CardsInnerDocumentsToJSON)(value['documents']),
-        'characteristics': value['characteristics'] == null ? undefined : (value['characteristics'].map(PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInner_1.PostV2GetCardsTrashResponse200CardsInnerCharacteristicsInnerToJSON)),
+        'characteristics': value['characteristics'] == null ? undefined : (value['characteristics'].map(PostV2GetCardsListResponse200CardsInnerCharacteristicsInner_1.PostV2GetCardsListResponse200CardsInnerCharacteristicsInnerToJSON)),
         'sizes': value['sizes'] == null ? undefined : (value['sizes'].map(PostV2GetCardsListResponse200CardsInnerSizesInner_1.PostV2GetCardsListResponse200CardsInnerSizesInnerToJSON)),
         'tags': value['tags'] == null ? undefined : (value['tags'].map(PostV2GetCardsListResponse200CardsInnerTagsInner_1.PostV2GetCardsListResponse200CardsInnerTagsInnerToJSON)),
-        'createdAt': value['createdAt'],
-        'updatedAt': value['updatedAt'],
+        'createdAt': value['createdAt'] == null ? undefined : ((value['createdAt']).toISOString()),
+        'updatedAt': value['updatedAt'] == null ? undefined : ((value['updatedAt']).toISOString()),
     };
 }

@@ -17,7 +17,7 @@ import type { ApiOrderFinalPriceResult } from './ApiOrderFinalPriceResult';
  */
 export interface ApiOrdersFinalPriceResponse {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof ApiOrdersFinalPriceResponse
      */

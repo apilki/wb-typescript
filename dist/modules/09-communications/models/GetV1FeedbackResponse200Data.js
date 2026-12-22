@@ -20,7 +20,7 @@ exports.GetV1FeedbackResponse200DataToJSON = GetV1FeedbackResponse200DataToJSON;
 const GetV1FeedbackResponse200DataVideo_1 = require("./GetV1FeedbackResponse200DataVideo");
 const GetV1FeedbackResponse200DataAnswer_1 = require("./GetV1FeedbackResponse200DataAnswer");
 const ResponseFeedbackInnerPhotoLinksInner_1 = require("./ResponseFeedbackInnerPhotoLinksInner");
-const GetV1FeedbackResponse200DataProductDetails_1 = require("./GetV1FeedbackResponse200DataProductDetails");
+const ResponseFeedbackInnerProductDetails_1 = require("./ResponseFeedbackInnerProductDetails");
 /**
  * Check if a given object implements the GetV1FeedbackResponse200Data interface.
  */
@@ -44,7 +44,7 @@ function GetV1FeedbackResponse200DataFromJSONTyped(json, ignoreDiscriminator) {
         'createdDate': json['createdDate'] == null ? undefined : (new Date(json['createdDate'])),
         'answer': json['answer'] == null ? undefined : (0, GetV1FeedbackResponse200DataAnswer_1.GetV1FeedbackResponse200DataAnswerFromJSON)(json['answer']),
         'state': json['state'] == null ? undefined : json['state'],
-        'productDetails': json['productDetails'] == null ? undefined : (0, GetV1FeedbackResponse200DataProductDetails_1.GetV1FeedbackResponse200DataProductDetailsFromJSON)(json['productDetails']),
+        'productDetails': json['productDetails'] == null ? undefined : (0, ResponseFeedbackInnerProductDetails_1.ResponseFeedbackInnerProductDetailsFromJSON)(json['productDetails']),
         'photoLinks': json['photoLinks'] == null ? undefined : (json['photoLinks'].map(ResponseFeedbackInnerPhotoLinksInner_1.ResponseFeedbackInnerPhotoLinksInnerFromJSON)),
         'userName': json['userName'] == null ? undefined : json['userName'],
         'orderStatus': json['orderStatus'] == null ? undefined : json['orderStatus'],
@@ -80,7 +80,7 @@ function GetV1FeedbackResponse200DataToJSON(value) {
         'createdDate': value['createdDate'] == null ? undefined : ((value['createdDate']).toISOString()),
         'answer': (0, GetV1FeedbackResponse200DataAnswer_1.GetV1FeedbackResponse200DataAnswerToJSON)(value['answer']),
         'state': value['state'],
-        'productDetails': (0, GetV1FeedbackResponse200DataProductDetails_1.GetV1FeedbackResponse200DataProductDetailsToJSON)(value['productDetails']),
+        'productDetails': (0, ResponseFeedbackInnerProductDetails_1.ResponseFeedbackInnerProductDetailsToJSON)(value['productDetails']),
         'photoLinks': value['photoLinks'] == null ? undefined : (value['photoLinks'].map(ResponseFeedbackInnerPhotoLinksInner_1.ResponseFeedbackInnerPhotoLinksInnerToJSON)),
         'userName': value['userName'],
         'orderStatus': value['orderStatus'],

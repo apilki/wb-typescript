@@ -226,3 +226,4 @@ __exportStar(require("./VisibilityInfoOpenCard"), exports);
 __exportStar(require("./VisibilityInfoVisibility"), exports);
 __exportStar(require("./WbClubMetrics"), exports);
 __exportStar(require("./WbClubMetricsDynamic"), exports);
+__exportStar(require("./WbErrorResponse"), exports);

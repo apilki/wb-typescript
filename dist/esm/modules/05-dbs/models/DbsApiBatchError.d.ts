@@ -28,7 +28,7 @@ export interface DbsApiBatchError {
      */
     origin?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof DbsApiBatchError
      */

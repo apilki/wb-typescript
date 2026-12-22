@@ -29,7 +29,7 @@ export interface StocksWarehouseErrorInner {
      */
     code: string;
     /**
-     * Детали ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof StocksWarehouseErrorInner
      */

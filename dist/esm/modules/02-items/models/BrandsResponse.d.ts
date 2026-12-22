@@ -29,7 +29,7 @@ export interface BrandsResponse {
      */
     next?: number;
     /**
-     * Общее количество брендов предмета
+     * Количество элементов в ответе
      * @type {number}
      * @memberof BrandsResponse
      */

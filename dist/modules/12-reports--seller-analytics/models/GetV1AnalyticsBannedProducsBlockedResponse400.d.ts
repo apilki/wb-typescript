@@ -34,7 +34,7 @@ export interface GetV1AnalyticsBannedProducsBlockedResponse400 {
      */
     detail?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof GetV1AnalyticsBannedProducsBlockedResponse400
      */

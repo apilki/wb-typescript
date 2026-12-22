@@ -17,28 +17,28 @@
 export interface MediaErrors {
     /**
      * Дополнительные ошибки
-     * @type {object}
+     * @type {any}
      * @memberof MediaErrors
      */
-    additionalErrors?: object | null;
+    additionalErrors: any | null;
     /**
-     * Данные ошибки
-     * @type {object}
+     * Данные ответа
+     * @type {any}
      * @memberof MediaErrors
      */
-    data?: object | null;
+    data: any | null;
     /**
      * Флаг ошибки
      * @type {boolean}
      * @memberof MediaErrors
      */
-    error?: boolean;
+    error: boolean;
     /**
      * Описание ошибки
      * @type {string}
      * @memberof MediaErrors
      */
-    errorText?: string;
+    errorText: string;
 }
 /**
  * Check if a given object implements the MediaErrors interface.

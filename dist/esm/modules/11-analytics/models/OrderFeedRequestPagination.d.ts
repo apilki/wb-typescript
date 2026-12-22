@@ -22,13 +22,13 @@ export interface OrderFeedRequestPagination {
      */
     snapshotTime?: Date;
     /**
-     * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      * @type {number}
      * @memberof OrderFeedRequestPagination
      */
     offset?: number;
     /**
-     * Количество заказов в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof OrderFeedRequestPagination
      */

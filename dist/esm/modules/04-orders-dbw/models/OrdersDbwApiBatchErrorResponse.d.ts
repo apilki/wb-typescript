@@ -16,10 +16,7 @@
  */
 export interface OrdersDbwApiBatchErrorResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     *
+     * Внутренний код ошибки
      * @type {number}
      * @memberof OrdersDbwApiBatchErrorResponse
      */

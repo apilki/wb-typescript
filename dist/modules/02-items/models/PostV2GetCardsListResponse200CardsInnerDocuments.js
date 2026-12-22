@@ -17,6 +17,7 @@ exports.instanceOfPostV2GetCardsListResponse200CardsInnerDocuments = instanceOfP
 exports.PostV2GetCardsListResponse200CardsInnerDocumentsFromJSON = PostV2GetCardsListResponse200CardsInnerDocumentsFromJSON;
 exports.PostV2GetCardsListResponse200CardsInnerDocumentsFromJSONTyped = PostV2GetCardsListResponse200CardsInnerDocumentsFromJSONTyped;
 exports.PostV2GetCardsListResponse200CardsInnerDocumentsToJSON = PostV2GetCardsListResponse200CardsInnerDocumentsToJSON;
+const PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner_1 = require("./PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner");
 const PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner_1 = require("./PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner");
 const PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict_1 = require("./PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict");
 /**
@@ -35,6 +36,7 @@ function PostV2GetCardsListResponse200CardsInnerDocumentsFromJSONTyped(json, ign
     return {
         'items': json['items'] == null ? undefined : (json['items'].map(PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner_1.PostV2GetCardsListResponse200CardsInnerDocumentsItemsInnerFromJSON)),
         'overallVerdict': json['overallVerdict'] == null ? undefined : (0, PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict_1.PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictFromJSON)(json['overallVerdict']),
+        'issues': json['issues'] == null ? undefined : (json['issues'].map(PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner_1.PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInnerFromJSON)),
         'excludeDocuments': json['excludeDocuments'] == null ? undefined : json['excludeDocuments'],
     };
 }
@@ -45,6 +47,7 @@ function PostV2GetCardsListResponse200CardsInnerDocumentsToJSON(value) {
     return {
         'items': value['items'] == null ? undefined : (value['items'].map(PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner_1.PostV2GetCardsListResponse200CardsInnerDocumentsItemsInnerToJSON)),
         'overallVerdict': (0, PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict_1.PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdictToJSON)(value['overallVerdict']),
+        'issues': value['issues'] == null ? undefined : (value['issues'].map(PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner_1.PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInnerToJSON)),
         'excludeDocuments': value['excludeDocuments'],
     };
 }

@@ -17,10 +17,7 @@ import type { DbsApiBatchErrorDeliverResponseMetaDetailsInner } from './DbsApiBa
  */
 export interface DbsApiBatchErrorDeliverResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     *
+     * Внутренний код ошибки
      * @type {number}
      * @memberof DbsApiBatchErrorDeliverResponse
      */

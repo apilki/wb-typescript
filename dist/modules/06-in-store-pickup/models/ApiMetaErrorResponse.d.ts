@@ -16,16 +16,13 @@
  */
 export interface ApiMetaErrorResponse {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      * @type {number}
      * @memberof ApiMetaErrorResponse
      */
     code: number;
     /**
-     * - `NotFound` — сборочное задание не найдено
-     * - `IncorrectRequestBody` — неправильный запрос
-     * - `IncorrectRequest` — передан некорректный параметр
-     *
+     * Детали ошибки
      * @type {string}
      * @memberof ApiMetaErrorResponse
      */

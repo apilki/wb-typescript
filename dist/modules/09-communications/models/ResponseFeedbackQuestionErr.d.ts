@@ -22,7 +22,7 @@ export interface ResponseFeedbackQuestionErr {
      */
     data?: object | null;
     /**
-     * Есть ли ошибка
+     * Флаг ошибки
      * @type {boolean}
      * @memberof ResponseFeedbackQuestionErr
      */
@@ -40,7 +40,7 @@ export interface ResponseFeedbackQuestionErr {
      */
     additionalErrors?: Array<string> | null;
     /**
-     *
+     * ID запроса
      * @type {string}
      * @memberof ResponseFeedbackQuestionErr
      */

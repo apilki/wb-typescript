@@ -34,7 +34,7 @@ export interface Resp401 {
      */
     code?: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof Resp401
      */

@@ -28,7 +28,7 @@ export interface ErrorObject400 {
      */
     detail: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      * @type {string}
      * @memberof ErrorObject400
      */

@@ -16,7 +16,7 @@
  */
 export interface ApiMetaDetailsResponseResultsInnerErrorsInner {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      * @type {number}
      * @memberof ApiMetaDetailsResponseResultsInnerErrorsInner
      */

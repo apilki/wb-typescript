@@ -16,7 +16,7 @@
  */
 export interface ModelsDraftCreateResponse {
     /**
-     * ID черновика
+     * ID черновика поставки
      * @type {string}
      * @memberof ModelsDraftCreateResponse
      */

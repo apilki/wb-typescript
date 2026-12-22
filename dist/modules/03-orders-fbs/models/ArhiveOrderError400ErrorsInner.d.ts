@@ -22,7 +22,7 @@ export interface ArhiveOrderError400ErrorsInner {
      */
     location?: string;
     /**
-     * Текст ошибки
+     * Описание ошибки
      * @type {string}
      * @memberof ArhiveOrderError400ErrorsInner
      */

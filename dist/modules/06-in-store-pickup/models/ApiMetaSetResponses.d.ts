@@ -17,11 +17,11 @@ import type { ApiMetaSetResponse } from './ApiMetaSetResponse';
  */
 export interface ApiMetaSetResponses {
     /**
-     * Уникальный ID запроса
-     * @type {any}
+     * ID запроса
+     * @type {string}
      * @memberof ApiMetaSetResponses
      */
-    requestId: any | null;
+    requestId: string;
     /**
      *
      * @type {Array<ApiMetaSetResponse>}

@@ -13,11 +13,19 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.TableDispatchOfficeItemOfficesInnerCargoTypeEnum = void 0;
 exports.instanceOfTableDispatchOfficeItemOfficesInner = instanceOfTableDispatchOfficeItemOfficesInner;
 exports.TableDispatchOfficeItemOfficesInnerFromJSON = TableDispatchOfficeItemOfficesInnerFromJSON;
 exports.TableDispatchOfficeItemOfficesInnerFromJSONTyped = TableDispatchOfficeItemOfficesInnerFromJSONTyped;
 exports.TableDispatchOfficeItemOfficesInnerToJSON = TableDispatchOfficeItemOfficesInnerToJSON;
 const TableDispatchOfficeMetrics_1 = require("./TableDispatchOfficeMetrics");
+/**
+ * @export
+ */
+exports.TableDispatchOfficeItemOfficesInnerCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
 /**
  * Check if a given object implements the TableDispatchOfficeItemOfficesInner interface.
  */
@@ -25,6 +33,8 @@ function instanceOfTableDispatchOfficeItemOfficesInner(value) {
     if (!('officeID' in value) || value['officeID'] === undefined)
         return false;
     if (!('officeName' in value) || value['officeName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('metrics' in value) || value['metrics'] === undefined)
         return false;
@@ -40,6 +50,7 @@ function TableDispatchOfficeItemOfficesInnerFromJSONTyped(json, ignoreDiscrimina
     return {
         'officeID': json['officeID'],
         'officeName': json['officeName'],
+        'cargoType': json['cargoType'],
         'metrics': (0, TableDispatchOfficeMetrics_1.TableDispatchOfficeMetricsFromJSON)(json['metrics']),
     };
 }
@@ -50,6 +61,7 @@ function TableDispatchOfficeItemOfficesInnerToJSON(value) {
     return {
         'officeID': value['officeID'],
         'officeName': value['officeName'],
+        'cargoType': value['cargoType'],
         'metrics': (0, TableDispatchOfficeMetrics_1.TableDispatchOfficeMetricsToJSON)(value['metrics']),
     };
 }

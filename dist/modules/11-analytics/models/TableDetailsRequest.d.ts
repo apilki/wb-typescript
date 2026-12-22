@@ -87,13 +87,13 @@ export interface TableDetailsRequest {
      */
     includeSearchTexts?: boolean;
     /**
-     * Количество товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof TableDetailsRequest
      */
     limit: number;
     /**
-     * После какого элемента выдавать данные
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      * @type {number}
      * @memberof TableDetailsRequest
      */

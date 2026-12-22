@@ -28,13 +28,13 @@ export interface InventoryRequest {
      */
     chrtIds?: Array<number>;
     /**
-     * Количество строк в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof InventoryRequest
      */
     limit?: number;
     /**
-     * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      * @type {number}
      * @memberof InventoryRequest
      */

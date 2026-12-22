@@ -17,7 +17,7 @@ import type { ModelsDraftItem } from './ModelsDraftItem';
  */
 export interface ModelsListDraftsResponse {
     /**
-     * Общее количество черновиков
+     * Количество элементов в ответе
      * @type {number}
      * @memberof ModelsListDraftsResponse
      */

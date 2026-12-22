@@ -37,11 +37,11 @@ export interface V3ArchiveOrder {
      */
     colorCode: string | null;
     /**
-     * Дата создания заказа
-     * @type {string}
+     * Дата и время создания
+     * @type {Date}
      * @memberof V3ArchiveOrder
      */
-    createdAt: string;
+    createdAt: Date;
     /**
      *
      * @type {V3ArchiveOrderCrossBorder}

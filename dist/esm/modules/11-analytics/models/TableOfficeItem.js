@@ -13,14 +13,25 @@
  */
 import { TableCommonMetricsFromJSON, TableCommonMetricsToJSON, } from './TableCommonMetrics';
 /**
+ * @export
+ */
+export const TableOfficeItemCargoTypeEnum = {
+    Empty: '',
+    xlrg: 'XLRG'
+};
+/**
  * Check if a given object implements the TableOfficeItem interface.
  */
 export function instanceOfTableOfficeItem(value) {
     if (!('regionName' in value) || value['regionName'] === undefined)
         return false;
+    if (!('countryName' in value) || value['countryName'] === undefined)
+        return false;
     if (!('officeID' in value) || value['officeID'] === undefined)
         return false;
     if (!('officeName' in value) || value['officeName'] === undefined)
+        return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined)
         return false;
     if (!('metrics' in value) || value['metrics'] === undefined)
         return false;
@@ -35,8 +46,10 @@ export function TableOfficeItemFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
         'officeID': json['officeID'],
         'officeName': json['officeName'],
+        'cargoType': json['cargoType'],
         'metrics': TableCommonMetricsFromJSON(json['metrics']),
     };
 }
@@ -46,8 +59,10 @@ export function TableOfficeItemToJSON(value) {
     }
     return {
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
         'officeID': value['officeID'],
         'officeName': value['officeName'],
+        'cargoType': value['cargoType'],
         'metrics': TableCommonMetricsToJSON(value['metrics']),
     };
 }

@@ -82,7 +82,7 @@ export interface ItemReturns200ResponseReportInner {
      */
     readyToReturnDt: string | null;
     /**
-     * Причина возврата.<br> Поле возвращается только при `"returnType":"Возврат неопознанного товара"`
+     * Причина возврата.<br>Поле возвращается только при `"returnType":"Возврат неопознанного товара"`
      * @type {string}
      * @memberof ItemReturns200ResponseReportInner
      */

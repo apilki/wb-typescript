@@ -117,7 +117,7 @@ export interface OrderNew {
      */
     rid: string;
     /**
-     * Дата создания сборочного задания (RFC3339)
+     * Дата и время создания
      * @type {Date}
      * @memberof OrderNew
      */

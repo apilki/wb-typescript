@@ -22,7 +22,7 @@ export interface GetRecomReq {
      */
     brandNames?: Array<string>;
     /**
-     * Количество товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      * @type {number}
      * @memberof GetRecomReq
      */
