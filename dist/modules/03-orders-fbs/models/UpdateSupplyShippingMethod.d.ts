@@ -22,7 +22,7 @@ export interface UpdateSupplyShippingMethod {
      */
     shippingDt?: string;
     /**
-     * ID пункта отгрузки. Можно получить с помощью отдельного метода
+     * ID пункта отгрузки. Можно получить в списке пунктов отгрузки поставки
      * @type {number}
      * @memberof UpdateSupplyShippingMethod
      */

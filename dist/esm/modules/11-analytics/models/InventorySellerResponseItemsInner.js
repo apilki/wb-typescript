@@ -15,8 +15,8 @@
  * @export
  */
 export const InventorySellerResponseItemsInnerCargoTypeEnum = {
-    Empty: '',
-    xlrg: 'XLRG'
+    xlrg: 'XLRG',
+    Empty2: ''
 };
 /**
  * Check if a given object implements the InventorySellerResponseItemsInner interface.

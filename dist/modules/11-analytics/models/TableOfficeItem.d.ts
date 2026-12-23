@@ -63,8 +63,8 @@ export interface TableOfficeItem {
  * @export
  */
 export declare const TableOfficeItemCargoTypeEnum: {
-    readonly Empty: "";
     readonly xlrg: "XLRG";
+    readonly Empty2: "";
 };
 export type TableOfficeItemCargoTypeEnum = typeof TableOfficeItemCargoTypeEnum[keyof typeof TableOfficeItemCargoTypeEnum];
 /**

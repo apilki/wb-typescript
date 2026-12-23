@@ -71,8 +71,8 @@ export interface InventorySellerResponseItemsInner {
  * @export
  */
 export declare const InventorySellerResponseItemsInnerCargoTypeEnum: {
-    readonly Empty: "";
     readonly xlrg: "XLRG";
+    readonly Empty2: "";
 };
 export type InventorySellerResponseItemsInnerCargoTypeEnum = typeof InventorySellerResponseItemsInnerCargoTypeEnum[keyof typeof InventorySellerResponseItemsInnerCargoTypeEnum];
 /**

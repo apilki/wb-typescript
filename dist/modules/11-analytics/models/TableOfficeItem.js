@@ -23,8 +23,8 @@ const TableCommonMetrics_1 = require("./TableCommonMetrics");
  * @export
  */
 exports.TableOfficeItemCargoTypeEnum = {
-    Empty: '',
-    xlrg: 'XLRG'
+    xlrg: 'XLRG',
+    Empty2: ''
 };
 /**
  * Check if a given object implements the TableOfficeItem interface.

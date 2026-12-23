@@ -50,8 +50,8 @@ export interface TableDispatchOfficeItemOfficesInner {
  * @export
  */
 export declare const TableDispatchOfficeItemOfficesInnerCargoTypeEnum: {
-    readonly Empty: "";
     readonly xlrg: "XLRG";
+    readonly Empty2: "";
 };
 export type TableDispatchOfficeItemOfficesInnerCargoTypeEnum = typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum[keyof typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum];
 /**

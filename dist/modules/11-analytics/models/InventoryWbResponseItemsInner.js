@@ -22,8 +22,8 @@ exports.InventoryWbResponseItemsInnerToJSON = InventoryWbResponseItemsInnerToJSO
  * @export
  */
 exports.InventoryWbResponseItemsInnerCargoTypeEnum = {
-    Empty: '',
-    xlrg: 'XLRG'
+    xlrg: 'XLRG',
+    Empty2: ''
 };
 /**
  * Check if a given object implements the InventoryWbResponseItemsInner interface.

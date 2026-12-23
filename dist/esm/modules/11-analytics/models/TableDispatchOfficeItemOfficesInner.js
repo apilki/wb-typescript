@@ -16,8 +16,8 @@ import { TableDispatchOfficeMetricsFromJSON, TableDispatchOfficeMetricsToJSON, }
  * @export
  */
 export const TableDispatchOfficeItemOfficesInnerCargoTypeEnum = {
-    Empty: '',
-    xlrg: 'XLRG'
+    xlrg: 'XLRG',
+    Empty2: ''
 };
 /**
  * Check if a given object implements the TableDispatchOfficeItemOfficesInner interface.
