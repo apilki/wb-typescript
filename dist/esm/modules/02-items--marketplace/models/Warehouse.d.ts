@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * Данные о складе продавца
+ * Данные склада продавца
  * @export
  * @interface Warehouse
  */
 export interface Warehouse {
     /**
-     * Название склада продавца
+     * Название склада
      * @type {string}
      * @memberof Warehouse
      */
@@ -28,7 +28,13 @@ export interface Warehouse {
      */
     officeId?: number;
     /**
-     * ID склада продавца
+     * Внутренний технический ID склада
+     * @type {number}
+     * @memberof Warehouse
+     */
+    storeId?: number;
+    /**
+     * ID склада
      * @type {number}
      * @memberof Warehouse
      */
@@ -44,12 +50,12 @@ export interface Warehouse {
      */
     cargoType?: WarehouseCargoTypeEnum;
     /**
-     * Тип доставки, который принимает склад:
+     * Тип доставки:
      *   - `1` — доставка на склад WB (FBS)
      *   - `2` — доставка силами продавца (DBS)
      *   - `3` — Деливери WB (DBW)
      *   - `5` — самовывоз (C&C)
-     *   - `6` — экспресс-доставка силами продавца (ЕDBS)
+     *   - `6` — экспресс-доставка силами продавца (EDBS)
      *
      * @type {number}
      * @memberof Warehouse

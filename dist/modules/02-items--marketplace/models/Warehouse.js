@@ -52,6 +52,7 @@ function WarehouseFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'name': json['name'] == null ? undefined : json['name'],
         'officeId': json['officeId'] == null ? undefined : json['officeId'],
+        'storeId': json['storeId'] == null ? undefined : json['storeId'],
         'id': json['id'] == null ? undefined : json['id'],
         'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
         'deliveryType': json['deliveryType'] == null ? undefined : json['deliveryType'],
@@ -66,6 +67,7 @@ function WarehouseToJSON(value) {
     return {
         'name': value['name'],
         'officeId': value['officeId'],
+        'storeId': value['storeId'],
         'id': value['id'],
         'cargoType': value['cargoType'],
         'deliveryType': value['deliveryType'],
