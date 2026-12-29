@@ -101,6 +101,7 @@ function SalesReportListResFromJSONTyped(json, ignoreDiscriminator) {
         'cashbackDiscountSum': json['cashbackDiscountSum'],
         'cashbackCommissionChangeSum': json['cashbackCommissionChangeSum'],
         'paymentSchedule': json['paymentSchedule'],
+        'agencyVatSum': json['agencyVatSum'] == null ? undefined : json['agencyVatSum'],
         'bankPaymentSum': json['bankPaymentSum'],
     };
 }
@@ -129,6 +130,7 @@ function SalesReportListResToJSON(value) {
         'cashbackDiscountSum': value['cashbackDiscountSum'],
         'cashbackCommissionChangeSum': value['cashbackCommissionChangeSum'],
         'paymentSchedule': value['paymentSchedule'],
+        'agencyVatSum': value['agencyVatSum'],
         'bankPaymentSum': value['bankPaymentSum'],
     };
 }

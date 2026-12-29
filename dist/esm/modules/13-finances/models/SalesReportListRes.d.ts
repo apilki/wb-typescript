@@ -53,8 +53,8 @@ export interface SalesReportListRes {
     currency: string;
     /**
      * Тип отчёта:
-     *   - `1` — основной
-     *   - `2` — по выкупам
+     *   - `1` — основной
+     *   - `2` — по выкупам
      *
      * @type {number}
      * @memberof SalesReportListRes
@@ -91,7 +91,7 @@ export interface SalesReportListRes {
      */
     paidStorageSum: string;
     /**
-     * Стоимость операций при приёмке
+     * Стоимость обработки товара
      * @type {string}
      * @memberof SalesReportListRes
      */
@@ -121,7 +121,7 @@ export interface SalesReportListRes {
      */
     cashbackAmountSum: string;
     /**
-     * Компенсация скидки по программе лояльности
+     * В том числе Компенсация скидки по программе лояльности
      * @type {string}
      * @memberof SalesReportListRes
      */
@@ -138,6 +138,12 @@ export interface SalesReportListRes {
      * @memberof SalesReportListRes
      */
     paymentSchedule: string;
+    /**
+     * Удержание Агентского НДС
+     * @type {string}
+     * @memberof SalesReportListRes
+     */
+    agencyVatSum?: string;
     /**
      * Итого к оплате
      * @type {string}

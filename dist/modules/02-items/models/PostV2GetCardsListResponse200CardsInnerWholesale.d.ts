@@ -25,7 +25,7 @@ export interface PostV2GetCardsListResponse200CardsInnerWholesale {
      */
     enabled?: boolean;
     /**
-     * Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
+     * Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`
      * @type {number}
      * @memberof PostV2GetCardsListResponse200CardsInnerWholesale
      */

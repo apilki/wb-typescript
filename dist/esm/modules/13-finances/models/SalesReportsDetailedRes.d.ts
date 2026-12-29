@@ -415,7 +415,7 @@ export interface SalesReportsDetailedRes {
      */
     deduction: string;
     /**
-     * Операции на приёмке
+     * Операции при приёмке
      * @type {string}
      * @memberof SalesReportsDetailedRes
      */
@@ -535,12 +535,6 @@ export interface SalesReportsDetailedRes {
      */
     salePriceAffiliatedDiscountPrc: number;
     /**
-     * Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
-     * @type {number}
-     * @memberof SalesReportsDetailedRes
-     */
-    agencyVat?: number;
-    /**
      * Оптовая скидка для бизнеса, %
      * @type {number}
      * @memberof SalesReportsDetailedRes
@@ -582,6 +576,12 @@ export interface SalesReportsDetailedRes {
      * @memberof SalesReportsDetailedRes
      */
     utdUcdDate: Date;
+    /**
+     * Удержание Агентского НДС
+     * @type {string}
+     * @memberof SalesReportsDetailedRes
+     */
+    agencyVatAmount?: string;
     /**
      * ID корзины заказа — транзакции.<br>Заказы в одной корзине покупателя будут иметь одинаковый `orderUid`
      *

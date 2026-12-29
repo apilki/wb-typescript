@@ -309,7 +309,6 @@ function SalesReportsDetailedResFromJSONTyped(json, ignoreDiscriminator) {
         'salePricePromocodeDiscountPrc': json['salePricePromocodeDiscountPrc'],
         'articleSubstitution': json['articleSubstitution'],
         'salePriceAffiliatedDiscountPrc': json['salePriceAffiliatedDiscountPrc'],
-        'agencyVat': json['agencyVat'] == null ? undefined : json['agencyVat'],
         'salePriceWholesaleDiscountPrc': json['salePriceWholesaleDiscountPrc'],
         'b2bCustomerTin': json['b2bCustomerTin'],
         'paidWithSocialCertificate': json['paidWithSocialCertificate'],
@@ -317,6 +316,7 @@ function SalesReportsDetailedResFromJSONTyped(json, ignoreDiscriminator) {
         'buyerTaxRegistrationReasonCode': json['buyerTaxRegistrationReasonCode'],
         'utdUcdNumber': json['utdUcdNumber'],
         'utdUcdDate': (new Date(json['utdUcdDate'])),
+        'agencyVatAmount': json['agencyVatAmount'] == null ? undefined : json['agencyVatAmount'],
         'orderUid': json['orderUid'],
         'srid': json['srid'],
     };
@@ -412,7 +412,6 @@ function SalesReportsDetailedResToJSON(value) {
         'salePricePromocodeDiscountPrc': value['salePricePromocodeDiscountPrc'],
         'articleSubstitution': value['articleSubstitution'],
         'salePriceAffiliatedDiscountPrc': value['salePriceAffiliatedDiscountPrc'],
-        'agencyVat': value['agencyVat'],
         'salePriceWholesaleDiscountPrc': value['salePriceWholesaleDiscountPrc'],
         'b2bCustomerTin': value['b2bCustomerTin'],
         'paidWithSocialCertificate': value['paidWithSocialCertificate'],
@@ -420,6 +419,7 @@ function SalesReportsDetailedResToJSON(value) {
         'buyerTaxRegistrationReasonCode': value['buyerTaxRegistrationReasonCode'],
         'utdUcdNumber': value['utdUcdNumber'],
         'utdUcdDate': ((value['utdUcdDate']).toISOString().substring(0, 10)),
+        'agencyVatAmount': value['agencyVatAmount'],
         'orderUid': value['orderUid'],
         'srid': value['srid'],
     };
