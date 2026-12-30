@@ -247,7 +247,7 @@ export interface SalesReportsDetailedRes {
      */
     spp: number;
     /**
-     * Размер кВВ без НДС, % базовый
+     * Размер кВВ без НДС, % Базовый
      * @type {number}
      * @memberof SalesReportsDetailedRes
      */
@@ -277,7 +277,7 @@ export interface SalesReportsDetailedRes {
      */
     ppvzSalesCommission: string;
     /**
-     * К перечислению продавцу за реализованный товар
+     * К перечислению Продавцу за реализованный Товар
      * @type {string}
      * @memberof SalesReportsDetailedRes
      */
@@ -319,7 +319,7 @@ export interface SalesReportsDetailedRes {
      */
     vw: string;
     /**
-     * НДС с вознаграждения Wildberries
+     * НДС с Вознаграждения Wildberries
      * @type {string}
      * @memberof SalesReportsDetailedRes
      */
@@ -367,7 +367,7 @@ export interface SalesReportsDetailedRes {
      */
     stickerId: string;
     /**
-     * Страна продажи
+     * Страна доставки
      * @type {string}
      * @memberof SalesReportsDetailedRes
      */
